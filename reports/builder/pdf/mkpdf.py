@@ -29,17 +29,18 @@ H = json.load(open(os.path.join(HERE, "hist.json")))
 PX = {t["ticker"]: t for t in P["tickers"]}
 MK = {m["key"]: m for m in P["market"]}
 # EDIT EACH MONTH: TODAY = the edition date (the Monday after the build Sunday); NEXT_SESSION = first trading day.
-TODAY = dt.date(2026, 11, 24)
-NEXT_SESSION = dt.date(2026, 11, 24)
+TODAY = dt.date(2026, 11, 30)
+NEXT_SESSION = dt.date(2026, 11, 30)
 LAST = max(dt.date.fromisoformat(r[-1][0]) for r in H.values())  # last official close in pdf/hist.json
 LIVE_AT = os.environ.get("LIVE_AT", "")  # intraday build: the last row in hist.json is a live, cross-checked price at this time, not a close
 PXLAB = (f"LIVE {LIVE_AT.replace(' PT', '')}" if LIVE_AT else f"CLOSE {LAST:%b} {LAST.day}").upper()
 # EDIT EACH MONTH: Rule 3 data days (FOMC, CPI, PCE, PPI, jobs, GDP) and market holidays for the next ~2 months
 RULE3_DAYS = {dt.date(2026, 10, 28), dt.date(2026, 10, 29), dt.date(2026, 11, 6), dt.date(2026, 11, 10), dt.date(2026, 11, 13),
-              dt.date(2026, 11, 25), dt.date(2026, 12, 4), dt.date(2026, 12, 9), dt.date(2026, 12, 10)}
-HOLIDAYS = {dt.date(2026, 11, 26), dt.date(2026, 12, 25)}
+              dt.date(2026, 11, 25), dt.date(2026, 12, 4), dt.date(2026, 12, 9), dt.date(2026, 12, 10), dt.date(2026, 12, 15),
+              dt.date(2026, 12, 23)}  # Dec: jobs 4th, FOMC 9th, CPI 10th, PPI 15th (one calendar; confirm), PCE 23rd
+HOLIDAYS = {dt.date(2026, 11, 26), dt.date(2026, 12, 25), dt.date(2027, 1, 1)}
 # EDIT EACH MONTH: names that reported after the last close in hist.json: their option prices predate the report
-PRE_REPORT = {"HPE"}
+PRE_REPORT = set()
 POST_LIVE = {}
 NEW_LIVE = ""
 ETFS = getattr(C, "ETFS", set())  # option IV taken intraday after a same-day report
@@ -306,7 +307,7 @@ def spark(t):
 
 # ---------- doc ----------
 M1 = ((TODAY + dt.timedelta(days=7)) if TODAY.day >= 28 else TODAY).replace(day=1); M2 = (M1 + dt.timedelta(days=32)).replace(day=1)  # named for the month the edition mainly covers (a Nov 30 edition is "December")
-EDITION = f"{M1:%B} {M1.year} edition · {TODAY:%A} {fmt_d(TODAY, False)} · final lists"
+EDITION = f"{M1:%B} {M1.year} edition · {TODAY:%A} {fmt_d(TODAY, False)}"
 TITLE = f"{M1:%B} Market Analysis"
 OUT = os.path.join(HERE, f"{M1:%B}_Market_Analysis_{M1.year}.pdf")
 W, Hh = letter
@@ -346,17 +347,17 @@ def box(flows, bg, pad=8, border=None):
 story += [Paragraph("MURO'S INVESTING ANALYSIS · MONTHLY REPORT", S_LAB), Spacer(1, 4),
           Paragraph(X(TITLE), S_T), Spacer(1, 2),
           Paragraph(X(EDITION), st("sub", fontName="DVB", fontSize=15, leading=19, textColor=ACC)), Spacer(1, 6),
-          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order as of Tue Nov 24, each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Your final Nov 24 lists:</b> the Top 5 is now a <b>Top 10: AMZN, NVDA, SPCX, SKHY, ASX, LYTE, HPE, DRAM, EWY, INTC</b>, built around Nvidia's close ecosystem after its board reinstated Jensen Huang as CEO. <b>EWT</b> leads the 2026 Portfolio (17 names); <b>DKS</b> leads the 15–50% Dip (22). New names: EWY, EWT, DKS, ASX, SMCI, P (Everpure). Removed: GOOGL, BAC, WMT, C, TGT, DELL, ALAB, FTNT, STZ. <b>April 2027 calls sized your way:</b> 2–5 contracts for $500–$2,000 in total ($100–$1,000 each), with the current price, cheap-volatility and liquidity checks (see the April 2027 calls pages). Monday's snapback: NVDA closed +31.5%, the biggest one-day gain in market value ever (Seeking Alpha), and the Nasdaq rose 6.5%. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed), and IV checks use intraday Nasdaq option quotes. " if LIVE_AT else f"Prices are official Nasdaq closes through {LAST:%A} {fmt_d(LAST, False)} (cross-checked on a second feed), and IV checks use Nasdaq option quotes at that close. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
+          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your final Nov 24 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: AMZN, NVDA, SPCX, SKHY, ASX, LYTE, HPE, DRAM, EWY, INTC.</b> 2026 Portfolio (17) led by EWT; 15–50% Dip (22) led by DKS. <b>The week:</b> Huang's reinstatement rally (NVDA +31.5% Nov 23), a two-day AI rout (Nasdaq-100 briefly in a bear market Nov 25, Bloomberg), then a record China chip rally and a Black Friday rebound: the Dow and S&amp;P 500 each gained more than 5%, the Dow's best week since Oct 2022 (CNBC). <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (the Black Friday half day), cross-checked on two feeds; IV checks use option quotes at that close. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
           Spacer(1, 5),
           Paragraph("Price targets: Nasdaq consensus (mean, low–high, buy/hold/sell count) for every name, plus named firm targets from your outlets. 2026 capex: spending to date from company SEC filings, with guidance from your outlets where companies give it. Charts show 3 months of daily closes, which shows each stock's trend and how far it has pulled back; the shaded band is the last month. Decision support, not advice. News facts come from CNBC, Bloomberg, Seeking Alpha and Fox Business, plus company releases and SEC filings. Consensus EPS is from Nasdaq. Earnings dates marked \"est.\" are not confirmed by the company.", S_M),
           ]
 # EDIT EACH MONTH (editorial: verified facts only)
 WEEK = [
-    ("Tue Nov 24", "ok", "Clear for trading, and the only clear day this week. DKS reported before the open (options after the report are fine). Dell, HP Inc. and Workday report after the close: their AI-server and PC numbers read through to SMCI, HPE, NVDA, P and SNDK; Workday to NOW and DDOG."),
-    ("Wed Nov 25", "bad", "Q3 GDP (2nd estimate) and October PCE at 5:30 AM PT: no new trades (Rule 3)."),
-    ("Fri Nov 27", "bad", "A Friday, so no new trades (Rule 2); also a half day (closes 10:00 AM PT). Thursday Nov 26 is Thanksgiving: markets closed."),
-    ("Mon Nov 30", "ok", "Clear for trading. Nvidia GTC DC and AWS re:Invent start. MRVL and CRDO report Dec 1 after the close: no new MRVL or CRDO options into those reports."),
-    ("Tue Dec 1", "ok", "Clear for trading. Huang's House interview; MRVL and CRDO report after the close. Huang testifies publicly to Senate Banking Thu Dec 3 (Bloomberg)."),
+    ("Mon Nov 30", "ok", "Clear for trading. Cyber Monday; AWS re:Invent opens. OPEC+ met Sunday: watch crude and yields at the open."),
+    ("Tue Dec 1", "ok", "Clear for trading. MRVL and CRDO report after the close: no new MRVL or CRDO options into them. Huang's House interview; Korea's November exports (EWY, SKHY, DRAM)."),
+    ("Wed Dec 2", "ok", "Clear for trading. Salesforce and Snowflake (NOW, DDOG) and Zscaler (AKAM) report after the close."),
+    ("Thu Dec 3", "ok", "Clear for trading, but heavy headline risk: Huang testifies publicly to Senate Banking during Nvidia's GTC Washington (Nov 30–Dec 3) (Bloomberg, CNBC)."),
+    ("Fri Dec 4", "bad", "No new trades: a Friday (Rule 2) and the November jobs report at 5:30 AM (Rule 3). Trump leads the TSMC Arizona groundbreaking (EWT, ASX)."),
 ]
 TONE = {"ok": (OK, OKBG), "bad": (BAD, BADBG), "warn": (WARN, WARNBG)}
 
@@ -496,18 +497,18 @@ story += [PageBreak(), Paragraph("April 2027 calls: 2–5 contracts for $500 to 
                     + "Rows marked thin trade little: you would give up much of the premium to the bid/ask spread. Option quotes are Nasdaq delayed prices at the last close; recheck live before buying (the morning analysis in chat reruns this screen every trading day). Decision support, not advice.", S_M)]
 
 story += [PageBreak(), Paragraph("Market backdrop", S_H1),
-          box([Paragraph("<font color=\"#13804a\"><b>Monday snapback.</b></font> Nvidia's board reinstated Jensen Huang as CEO after input from senior levels of the US government; NVDA closed +31.5% at $165.05, the biggest one-day gain in market value ever, about $1 trillion (Seeking Alpha). The S&amp;P 500 rose 4.73% to 7,237, the Nasdaq 6.51% and the Dow 3.01%, the best day since April 2025 (MarketWatch; official closes). The whole Nvidia ecosystem ripped: memory (SKHY +20.0%, DRAM +18.6%, Micron +19%), chip equipment (AMAT, LRCX, KLAC, TER +14–15%; TSMC +14%), optics (CRDO +22.6%, LYTE +20.0%), neoclouds (IREN +23.9%, CRWV +22.3%, NBIS +20.3%) and AI servers (HPE +17.4%). Defensives lagged. <font color=\"#b42318\"><b>Still open.</b></font> Lawmakers of both parties vow probes: Huang sits for a House interview Dec 1 and testifies publicly to Senate Banking Dec 3 (Bloomberg); the US moved to blacklist Megaspeed, the firm at the center of the scandal (NYTimes); a Dec 9 Fed hike is priced. HPE beat and guided above consensus after the close but slipped 2.7% after hours (Bloomberg): after a short-covering day, follow-through vs. fade is the question. <font color=\"#8a5a00\"><b>Last week.</b></font> The S&amp;P 500 and Dow entered a correction Thursday and the Nasdaq turned negative for 2026 Friday (−5.28%), with the chip index down about 7% intraday and the VIX at 32 (CNBC, Seeking Alpha). Broadcom fell 12% Friday on a report that Google trimmed 2027 TPU orders (Seeking Alpha) and lagged Monday (+3.0%). Fundamentals under the selloff held: Micron says 2027–28 memory supply will be even tighter than 2026 (CNBC).", S_B)], WARNBG),
+          box([Paragraph("<font color=\"#13804a\"><b>Best week since 2022.</b></font> The Dow and S&amp;P 500 each gained more than 5% in the Thanksgiving week, the Dow's best since Oct 2022 and the S&amp;P's best since Apr 2025; the Nasdaq rose more than 6% and the VIX fell about 30% to 25 (CNBC). Friday's half day closed S&amp;P 500 7,297.49 (+1.60%), Nasdaq +2.31%, Dow 50,774.94 (+1.18%), and all 49 of your names finished green. Drivers: Huang's reinstatement Monday (NVDA +31.5%, the biggest one-day value gain ever, Seeking Alpha); a record China chip rally Friday (CSI Semiconductor +17.6%) after Beijing pledged a bigger 'National Team' role (CNBC); Dell's record $132B AI backlog (Bloomberg); and Black Friday spending (Thanksgiving online sales +10.4%, CNBC). Memory and optics led Friday: SanDisk +16% (the S&amp;P's top stock), LYTE +14.6%, Coherent +14.1%. <font color=\"#b42318\"><b>Headwinds.</b></font> Tue–Wed was a rout: the Nasdaq-100 briefly hit bear-market territory Nov 25 (Bloomberg); core PCE ran hot at 3.3% and Q3 GDP was revised up to 4.3% (FT), so a Dec 9 hike is more than 90% priced and January about 63% (Fox Business). S&amp;P put Nvidia on CreditWatch Negative; Nvidia paused Southeast Asia server shipments under a new US rule (FT) and Blackwell gear surfaced at a Shanghai site tied to Alice Huang (Bloomberg). CoreWeave and Oracle credit-default swaps hit records (Seeking Alpha). The US proposed Section 301 tariffs on 14 economies, with chips exempt (Seeking Alpha, Barron's). Huang testifies to Congress Dec 1 and Dec 3.", S_B)], WARNBG),
           Spacer(1, 6)]
 spx, comp, y10, y30, btc = MK["SPX"], MK["COMP"], MK["US10Y"], MK["US30Y"], MK["BTC"]
 # EDIT EACH MONTH (editorial: verified facts only; the Headwind box above too)
-TILES = [("FED FUNDS", "3.75–4.00%", "Dec 9 hike priced; Waller floated 50 bp (CNBC)", BAD),
-         ("PPI (OCT)", "+0.3% m/m", "+6.5% y/y, the most since Nov 2022 (CNBC)", BAD),
-         ("CPI (OCT)", "+0.4% m/m", "Core +0.3% vs +0.2% expected (CNBC)", BAD),
+TILES = [("FED FUNDS", "3.75–4.00%", "Dec 9 hike >90% priced; Jan ~63% (Fox Business)", BAD),
+         ("CORE PCE (OCT)", "3.3% y/y", "vs 3.2% expected; headline 3.8% (FT, Fox Business)", BAD),
+         ("Q3 GDP (2ND EST.)", "4.3%", "Revised up from 3.4% (FT)", OK),
          ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · " + ("live" if LIVE_AT else f"{LAST:%a} close") + " · fell on a flight to safety", WARN),
-         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · Huang reinstated; 4 upgrades (CNBC)", INK),
+         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · CreditWatch Neg.; Congress Dec 1 & 3", INK),
          ("S&P 500", f"{spx['price']:,.0f}", f"{spx['chg']:+.2f}% " + ("live" if LIVE_AT else f"{LAST:%a}") + f" · Nasdaq {comp['chg']:+.2f}%", INK),
-         ("BITCOIN", f"${btc['price']:,.0f}", ("live" if LIVE_AT else f"{LAST:%a} close") + " · broke below $60K Fri (Bloomberg)", INK),
-         ("NEXT BIG EVENTS", "Nov 24–Dec 3", "Dell/HP/Workday Tue · GDP/PCE Wed · GTC DC Nov 30 · MRVL/CRDO Dec 1 · Huang to Senate Dec 3", INK)]
+         ("BITCOIN", f"${btc['price']:,.0f}", ("live" if LIVE_AT else f"{LAST:%a} close") + " · ETFs' worst month, ~$5B out (Bloomberg)", INK),
+         ("NEXT BIG EVENTS", "Dec 1–10", "MRVL/CRDO Dec 1 · Huang Senate Dec 3 · jobs Dec 4 · FOMC & AVGO Dec 9 · CPI Dec 10", INK)]
 cells = [[Paragraph(X(a), S_LAB), Paragraph(f'<font name="DVB" size="14" color="{c.hexval().replace("0x", "#")}">{X(b)}</font>', st("tv", leading=18)), Paragraph(X(s_), S_M)] for a, b, s_, c in TILES]
 tw = (CW - 3 * 6) / 4
 tt = Table([cells[0:4], cells[4:8]], colWidths=[tw] * 4, rowHeights=None)
@@ -526,11 +527,10 @@ story += [tt, PageBreak()]
 story += [Paragraph(f"{NEXT_SESSION:%A} {fmt_d(NEXT_SESSION, False)} game plan", S_H1),
           Paragraph("What changed this week, what you can and can't trade, and when the system reports in. Facts from CNBC, Bloomberg, Seeking Alpha, Barron's, MarketWatch and Fox Business, plus company releases; " + ("prices are live (" + LIVE_AT + ")." if LIVE_AT else f"prices are {LAST:%A}'s official closes."), S_M), Spacer(1, 6)]
 WKND = [
-    ("Rules", "<b>Tue Nov 24 is the only clear day this week</b>; Wed Nov 25 is out (GDP and PCE, Rule 3), Thu Nov 26 is Thanksgiving and Fri Nov 27 is out (a Friday, half day). Next clear: Mon Nov 30 and Tue Dec 1. No new options held into reports: MRVL and CRDO (Dec 1), AVGO (Dec 9), ORCL (Dec 14). Rule 1 every day: up 25–100%? Sell. April calls (their own page) break Rules 3 and 4 by design; they are a separate, longer-dated screen."),
-    ("Your lists", "Final Nov 24 (49 names). <b>Top 10:</b> AMZN, NVDA, SPCX, SKHY, ASX (new), LYTE, HPE, DRAM, EWY (new), INTC. <b>2026 Portfolio (17):</b> EWT (new), NBIS, BE, VRT, APH, CSCO, ARM, AMAT, ANET, LRCX, AVGO, MRVL, KLAC, CRDO, SNDK, TER, COHR. <b>15–50% Dip (22):</b> DKS (new), DOCN, ORCL, VICR, NCLD, CRWV, VST, QCOM, HOOD, SMCI (new), NOW, DDOG, P (new), IONQ, CBRS, GLW, AKAM, IREN, BABA, COIN, MSTR, CRCL. Removed: GOOGL, BAC, WMT, C, TGT, DELL, ALAB, FTNT, STZ."),
-    ("Nvidia", "<b>Huang is back:</b> reinstated Monday after input from senior US government levels; NVDA +31.5% with upgrades from Melius ($220), Bernstein ($200), StoneX ($270) and Oppenheimer (CNBC, Seeking Alpha). Last week it beat and raised (revenue $115.84B; Q4 guide $130B, CNBC) but sank on the scandal. Open: board investigation, SEC probe, House interview Dec 1, Senate testimony Dec 3 (Bloomberg)."),
-    ("New names", "<b>EWY</b>: Samsung 22% + SK hynix 21% of the fund (iShares). <b>EWT</b>: TSMC 24%, MediaTek, Hon Hai, ASE (iShares). <b>ASX</b>: Q3 revenue +45%, 2026 advanced-packaging revenue target lifted above $4B (SEC 6-K, Seeking Alpha). <b>SMCI</b>: fiscal Q1 revenue $19.9B, FY27 guide $72–82B, but $434M operating cash burn (company). <b>P</b>: Q3 revenue +51%, third guidance raise this year (company). <b>DKS</b>: reports Q3 today before the open; Foot Locker drags (SEC 8-K)."),
-    ("HPE", "Reported Monday after the close: EPS $1.43 (beat by $0.14), revenue $14.55B; FQ1 guide $14.0–14.6B and EPS $1.30–1.40 vs consensus $12.8B and $1.08 (Bloomberg). Fell 2.7% after hours after a 17.4% gain. Dell reports tonight."),
+    ("Rules", "<b>Mon Nov 30 through Thu Dec 3 are clear</b>; Fri Dec 4 is out (Friday and the jobs report). Later Rule 3 days: Dec 9 (FOMC), Dec 10 (CPI), Dec 15 (PPI), Dec 23 (PCE); markets closed Dec 25 and Jan 1. No new options held into reports: MRVL and CRDO (Dec 1), AVGO (Dec 9), ORCL (Dec 14). Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket, outside Rules 3 and 4."),
+    ("Nvidia", "Reinstated Huang Nov 23 (+31.5%), then gave back more than half by Wednesday. S&amp;P put its AA rating on CreditWatch Negative over governance (Seeking Alpha); it paused AI-server shipments to Malaysia, Singapore, Thailand and Indonesia under a new US license rule (FT); Bloomberg found a GB300 Blackwell rack at a Shanghai site tied to Alice Huang. Huang's House interview is Dec 1 and his public Senate Banking testimony Dec 3."),
+    ("Your book", "All 49 names closed green Friday. The leaders were memory and optics (SNDK +16%, LYTE +14.6%, COHR +14.1%, CRDO +8.2%, DRAM +7.9%, SKHY +7.5% on bigger buybacks, Seeking Alpha). Laggards: NVDA +0.8%, NOW +0.7%. DKS beat and raised Nov 24 (WSJ). SpaceX won the first FCC approval for orbital data centers (Bloomberg)."),
+    ("Macro", "Core PCE 3.3% vs 3.2% expected; Q3 GDP revised to 4.3% (FT). A Dec 9 hike is more than 90% priced and January about 63% (Fox Business). The Bank of Korea hiked 25 bp to 3.25% (CNBC). The US proposed Section 301 tariffs on 14 economies (chips exempt, Barron's). Bitcoin about $59.8K, with November ETF outflows near $5B (Bloomberg)."),
 ]
 wk = Table([[Paragraph(f'<font name="DVB">{X(a)}</font>', S_SM), Paragraph(b, S_B)] for a, b in WKND], colWidths=[0.9 * inch, CW - 0.9 * inch])
 wk.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
@@ -587,14 +587,14 @@ story += [KeepTogether([Paragraph("Daily schedule (PT)", S_H2), sc]), PageBreak(
 
 # EDIT EACH MONTH (editorial: verified facts only)
 THEMES = [
-    ("Huang returns: your lists now follow Nvidia's ecosystem", "Nvidia reinstated Jensen Huang Monday and NVDA posted the biggest one-day gain in market value ever (Seeking Alpha). You rebuilt your lists around it: memory (SKHY, DRAM, EWY, SNDK), optics (LYTE, COHR, CRDO), servers (HPE, SMCI), neoclouds (NBIS, NCLD, CRWV) and Asian chip supply (EWT, ASX). That concentration doubles the upside if the rally holds and the downside if the probes bite: one Nvidia headline now moves most of the list.", "NVDA, SKHY, DRAM, EWY, LYTE, HPE, NBIS, SMCI, ASX, EWT, CRWV, NCLD, COHR, CRDO"),
-    ("Washington still matters", "Huang's House interview Dec 1 and public Senate Banking testimony Dec 3 (Bloomberg), the SEC probe and the US blacklisting of Megaspeed (NYTimes) keep headline risk alive. Use clear days only and size small into Dec 1–3.", "NVDA and the whole Top 10"),
-    ("Memory: Korea and the buyout chatter", "SK hynix rose 20% Monday on a report that SoftBank explored a ~$1T buyout, which SoftBank says is no longer under consideration (Seeking Alpha). Micron says 2027–28 supply will be even tighter than 2026 (CNBC). EWY is ~43% Samsung plus SK hynix, so it trades as a memory proxy with won risk.", "SKHY, DRAM, EWY, SNDK, P, LRCX, TER"),
-    ("Taiwan and advanced packaging", "TSMC rose 14% Monday (Seeking Alpha). ASE lifted its 2026 leading-edge packaging revenue target above $4B and sees it roughly doubling in 2027, funded by an $11.5B capex plan (Seeking Alpha). EWT is ~24% TSMC.", "EWT, ASX, AMAT, LRCX, KLAC, TER, NVDA"),
-    ("AI servers: the Dell test tonight", "HPE beat and guided above consensus but slipped after hours (Bloomberg). Dell reports tonight; Super Micro guided fiscal 2027 to $72–82B but burns cash (company). Server margins are thin; watch gross margin, not just revenue.", "HPE, SMCI, NVDA, VRT, P"),
-    ("Rates: a December hike is priced", "A Dec 9 hike is priced after Waller floated 50 bp (CNBC). GDP and PCE Wed Nov 25 (Rule 3). Higher rates hit the highest-multiple names hardest.", "All 49; most exposed IONQ, CRWV, NBIS, CBRS, NOW, DDOG, SMCI"),
-    ("April 2027 calls: time on your side", "Sized your way: 2–5 contracts for $500–$2,000. Long-dated calls cost more in dollars but lose value more slowly and ride through the Dec 1–3 hearings, the Dec 9 FOMC and January–February earnings. On the April calls page most names screen Cheap (April IV below 60-day movement), because the last month's swings were extreme. They do break Rules 3 and 4, so treat them as a separate bucket.", "All 49"),
-    ("Event risk ahead", "Dell, HP Inc. and Workday Nov 24; GDP and PCE Nov 25; Thanksgiving Nov 26 (half day Nov 27); GTC DC and AWS re:Invent from Nov 30; Marvell and Credo Dec 1; Huang to Senate Dec 3; jobs Dec 4; FOMC and Broadcom Dec 9; Oracle Dec 14.", "All 49"),
+    ("Nvidia's ecosystem: demand strong, Washington risk high", "Dell's record $132B AI backlog and raised guidance (Bloomberg) and HP Inc.'s beat (MarketWatch) say AI demand is intact. But Nvidia faces CreditWatch Negative (Seeking Alpha), a Southeast Asia shipment pause (FT), the Shanghai Blackwell report (Bloomberg) and congressional testimony Dec 1 and Dec 3. Your Top 10 is built around Nvidia's ecosystem, so one Nvidia headline moves most of it.", "NVDA, SKHY, ASX, LYTE, HPE, DRAM, EWY, INTC, SMCI, EWT, NBIS"),
+    ("Memory: buybacks vs price cuts", "SK hynix raised and sped up buybacks (Seeking Alpha) and SanDisk led the S&P Friday (+16%, Barron's), but GF Securities cut its 2027 DRAM price forecast (Seeking Alpha), BNP downgraded Micron on oversupply (Seeking Alpha) and Barron's says memory bears the brunt of AI pain. Nvidia is testing Kioxia racks as an alternative to Korean memory (Nikkei Asia).", "SKHY, DRAM, EWY, SNDK, P"),
+    ("Optics into Marvell and Credo (Dec 1)", "Optics led Friday's rebound (LYTE +14.6%, COHR +14.1%). Wedbush says Applied Optoelectronics' hyperscaler deals show strong demand (Seeking Alpha). Marvell's call (Lumentum deal, custom silicon) and Credo's report Dec 1 set the tone; no options into either.", "LYTE, COHR, CRDO, MRVL, GLW, ANET, AVGO"),
+    ("AI credit: neoclouds and Oracle", "CoreWeave and Oracle credit-default swaps hit records; Oracle bonds yield about 9% (Seeking Alpha, Barron's). CoreWeave's banks are selling a $4.5B Meta-backed loan at about 7–7.5% (Bloomberg, Seeking Alpha). Chip sellers won't supply Nvidia GPUs to neoclouds lending capacity to Chinese firms (CNBC).", "CRWV, NBIS, NCLD, IREN, DOCN, ORCL"),
+    ("Asia: China's support pledge, Korea's hike, Taiwan tariffs", "China's chip index posted a record gain after Beijing's market-support pledge (CNBC). The Bank of Korea hiked but raised growth forecasts (CNBC). The US proposed 15% tariffs on Taiwan and Korea, with chips exempt (Barron's). Trump leads the TSMC Arizona groundbreaking Dec 4 (Bloomberg).", "EWY, EWT, ASX, SKHY, BABA"),
+    ("Rates: hikes priced, yields volatile", "Core PCE ran hot and GDP was revised up (FT); a Dec 9 hike is more than 90% priced and another in January about 63% (Fox Business). Yields fell midweek on a flight to safety, then rose Friday. Jobs Dec 4, FOMC Dec 9, CPI Dec 10 (Rule 3 days).", "All 49; most exposed: IONQ, CRWV, NBIS, CBRS, NOW, DDOG, SMCI"),
+    ("April 2027 calls: buy time, size small", "Most names screen Cheap on April volatility vs actual 60-day movement after the swings of the last month. Sized your way (2–5 contracts, $500–$2,000), the liquid, near-the-money picks are on pages 4–5. They ride through the Dec 1–3 hearings, the Dec 9 FOMC and January–February earnings.", "All 49"),
+    ("Consumer and Black Friday", "Thanksgiving online spending rose 10.4% to $7.1B (CNBC). Dick's beat and raised on a Foot Locker turnaround (WSJ). Cyber Monday tallies arrive Nov 30–Dec 1.", "AMZN, DKS"),
 ]
 story.append(Paragraph("Market themes that can move your stocks", S_H1))
 for a, b, c in THEMES:
@@ -603,27 +603,32 @@ for a, b, c in THEMES:
 # Key dates
 # EDIT EACH MONTH (editorial: verified facts only)
 MACRO = [
-    ("2026-11-24", "after close", "Dell, HP Inc. and Workday earnings (read-through: SMCI, HPE, NVDA, P, SNDK; NOW, DDOG)", "r", ""),
-    ("2026-11-25", "5:30 AM", "Q3 GDP (2nd estimate) + October PCE", "m", "rule3"),
-    ("2026-11-26", "all day", "Thanksgiving: markets closed (Fri Nov 27 closes 10:00 AM PT)", "m2", ""),
-    ("2026-11-27", "all day", "Black Friday: holiday-sales read for AMZN and DKS", "r", ""),
-    ("2026-11-30", "all week", "Nvidia GTC DC (Nov 30–Dec 3) and AWS re:Invent (Nov 30–Dec 4)", "r", ""),
-    ("2026-12-01", "TBD", "Jensen Huang's House interview on the Nvidia probe (Bloomberg)", "r", ""),
+    ("2026-11-30", "all week", "Cyber Monday; AWS re:Invent (Nov 30–Dec 4); Nvidia GTC Washington (Nov 30–Dec 3)", "r", ""),
+    ("2026-12-01", "TBD", "Huang's House interview; Korea's November exports (EWY, SKHY, DRAM)", "r", ""),
+    ("2026-12-02", "after close", "Salesforce, Snowflake (NOW, DDOG) and Zscaler (AKAM) earnings", "r", ""),
     ("2026-12-03", "TBD", "Huang testifies publicly to Senate Banking (Bloomberg)", "r", ""),
     ("2026-12-04", "5:30 AM", "November jobs report", "m", "rule3"),
-    ("2026-12-09", "11:00 AM", "FOMC decision", "m", "rule3"),
+    ("2026-12-04", "TBD", "TSMC Arizona groundbreaking with Trump (EWT, ASX, NVDA)", "r", ""),
+    ("2026-12-09", "11:00 AM", "FOMC decision (hike >90% priced)", "m", "rule3"),
+    ("2026-12-10", "5:30 AM", "November CPI", "m", "rule3"),
+    ("2026-12-15", "5:30 AM", "November PPI (one calendar lists this date; confirm)", "m", "rule3"),
+    ("2026-12-16", "5:30 AM", "November retail sales", "r", ""),
+    ("2026-12-23", "5:30 AM", "November PCE", "m", "rule3"),
+    ("2026-12-24", "all day", "Christmas Eve: early close 10:00 AM PT", "m2", ""),
+    ("2026-12-25", "all day", "Christmas: markets closed", "m2", ""),
+    ("2027-01-01", "all day", "New Year's Day: markets closed", "m2", ""),
 ]
 rows = [dict(date=d(a), time=b, what=c, kind=k, flag=f, t=None) for a, b, c, k, f in MACRO]
 for key, label, names in C.LISTS:
     for t in names:
         ei = earn_info(t)
-        if ei["nxt"] and ei["nxt"] <= dt.date(2026, 12, 10):
+        if ei["nxt"] and ei["nxt"] <= dt.date(2027, 1, 8):
             short = "~5:00 PM" if t == "SKHY" else {"AMC": "after close", "BMO": "before open"}.get(K.get(t, {}).get("time") or "", "time TBA")
             eps = f" · est. EPS {eps_s(ei['eps'])}" if ei["eps"] is not None else ""
             rows.append(dict(date=ei["nxt"], time=short, what=f"{C.S[t]['name']} earnings{' (est. date)' if ei['est'] else ''}{eps}", kind="e", flag="earn", t=t))
 TRANK = {"all day": 0, "all week": 0, "5:30 AM": 1, "before open": 2, "7:00 AM": 3, "10:00 AM": 3.5, "11:00 AM": 4, "after close": 5, "~5:00 PM": 6, "time TBA": 7, "TBD": 7}
 rows.sort(key=lambda r: (r["date"], TRANK[r["time"]], {"m": 0, "m2": 1, "e": 2, "r": 3}[r["kind"]]))
-story += [PageBreak(), Paragraph("Key dates through Dec 10 (Pacific Time)", S_H1),
+story += [PageBreak(), Paragraph("Key dates through Jan 8 (Pacific Time)", S_H1),
           Paragraph('"No new X options" means none that would be held into that report (Rule 3). Your names\' earnings, the Rule 3 data days, and outside reports that move your names. "Before open" = before 6:30 AM PT; "after close" = after 1:00 PM PT.', S_M), Spacer(1, 6)]
 data = [[Paragraph("DATE", S_LAB), Paragraph("TIME", S_LAB), Paragraph("EVENT", S_LAB), Paragraph("YOUR RULES", S_LAB)]]
 sty = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 2.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2),

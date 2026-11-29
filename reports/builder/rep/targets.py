@@ -184,3 +184,6 @@ T["NVDA"] = [("Melius Research", "Buy (upgraded)", 220, "Nov 23", "CNBC", CN + "
              ("Bernstein", "Outperform (upgraded)", 200, "Nov 23", "CNBC", CN + "2026/11/23/nvidia-has-reinstated-ceo-jensen-huang-analysts-upgraded-the-stock.html"),
              ("StoneX", "Buy (upgraded)", 270, "Nov 23", "Seeking Alpha", SA_ + "4675565-nvidia-reinstates-jensen-huang-as-ceo")] + T.get("NVDA", [])[:2]
 T["SPCX"] = [("Jefferies", "Buy (initiated)", 210, "Nov 23", "CNBC", CN + "2026/11/23/spacex-jefferies-buy-price-target.html")] + T.get("SPCX", [])[:3]
+# ---- Dec edition (week of Nov 23–27) ----
+T["HPE"] = [("Piper Sandler", "", 54, "Nov 24 (from $70)", "Seeking Alpha", SA_ + "4676038-hpe-shares-slump-on-warning-of-margin-pressure-from-ai-servers")] + T.get("HPE", [])[:3]
+T["MRVL"] = [("Susquehanna", "Positive", 225, "Nov 23 (from $300)", "Seeking Alpha", SA_ + "4675740-marvell-target-lowered-at-susquehanna-ahead-of-earnings")] + T.get("MRVL", [])[:3]

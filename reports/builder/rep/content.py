@@ -1252,3 +1252,103 @@ for _key, _lab, _names in LISTS:
         else:
             _note = f"Moved from the {_old} to {_here} in your final Nov 24 lists"
         S[_t]["catalysts"] = ([_note] if _note else []) + _c
+
+
+# ---------------- DECEMBER EDITION (built Sun Nov 29 on Friday Nov 27's official closes; news from the week's scans, his outlets) ----------------
+def _news(t, items, srcs=()):
+    """Put this week's dated catalysts first (keeping the list-position note at the very top) and add their sources."""
+    cats = S[t].get("catalysts", [])
+    head = [c for c in cats if c.startswith(("New on your lists", "Moved from the", "#")) and "Nov 24" in c]
+    rest = [c for c in cats if c not in head]
+    S[t]["catalysts"] = head + list(items) + rest[: max(0, 4 - len(items))]
+    if srcs:
+        S[t]["src"] = list(srcs) + [s for s in S[t].get("src", []) if s not in srcs][: max(0, 4 - len(srcs))]
+
+BB = "https://www.bloomberg.com/news/articles/"
+_news("AMZN", ["Black Friday: Thanksgiving online spending $7.1B, +10.4% y/y, above Adobe's forecast (CNBC); AMZN +4.0% Nov 27, leading the Dow (MarketWatch)",
+               "Agreed Nov 23 to buy Decart's chip-optimization tech for about $7.5B (Bloomberg); Amazon Autos launches in the UK in early 2027 (WSJ)",
+               "Cyber Monday Nov 30 and AWS re:Invent (Nov 30–Dec 4); workers planned strikes Black Friday and Cyber Monday (CNBC)"],
+      [("MarketWatch · Amazon leads the Dow's rally", "https://www.marketwatch.com/data-news/amazon-com-inc-caterpillar-share-gains-lead-dow-s-538-point-rally-36dfd9c0-91bd8b12ea19")])
+_news("NVDA", ["S&P put Nvidia's AA rating on CreditWatch Negative over governance and key-person risk (Seeking Alpha, Nov 25)",
+               "Halted AI-server shipments to Malaysia, Singapore, Thailand and Indonesia under a new US license rule (FT, The National); a GB300 Blackwell rack turned up at a Shanghai site tied to Alice Huang (Bloomberg, Nov 27)",
+               "Huang: closed-door House interview Tue Dec 1; public Senate Banking testimony Thu Dec 3, the GTC Washington day (Bloomberg, CNBC)"],
+      [("Bloomberg · Blackwell tech at China site tied to Alice Huang", BB + "2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang"),
+       ("Seeking Alpha · S&P CreditWatch Negative", SA + "4676682-nvidias-aa-credit-rating-placed-on-credit-watch-negative-by-sp-global")])
+_news("SPCX", ["FCC authorized up to 1 million 'Starmind' orbital data-center satellites, the first such approval (Bloomberg, Nov 25); Barron's: impossible for rivals to copy",
+               "+4.8% Nov 27 after Musk pledged an annual SpaceX share donation to US children (CNBC); Bloomberg says Anterix 900 MHz spectrum could be next",
+               "Next report Jan 19 (Nasdaq)"],
+      [("Bloomberg · SpaceX wins approval to launch space data centers", BB + "2026-11-25/spacex-receives-government-approval-to-launch-space-data-centers")])
+_news("SKHY", ["Raised and accelerated share buybacks after the skid; ADR +7.5% Nov 27 (Seeking Alpha)",
+               "Fell 11% in Seoul Nov 25 as the Huang boost faded (Bloomberg); Huawei teased a next-gen HBM rival and Nvidia is testing Kioxia memory racks (Bloomberg, Nikkei Asia)"],
+      [("Seeking Alpha · SK hynix increases buybacks", SA + "4677052-sk-hynix-increases-buybacks-following-recent-share-skid-report")])
+_news("ASX", ["Seeking Alpha upgrade: 'Back In The Buy Zone' (Nov 27); +6.3% that day as China's chip index posted a record gain (CNBC)",
+               "Trump leads the TSMC Arizona groundbreaking Fri Dec 4 (Bloomberg); chips exempt from the proposed Section 301 tariffs (Barron's)"],
+      [("Seeking Alpha · ASE back in the buy zone", "https://seekingalpha.com/article/4972451-ase-technology-back-in-buy-zone")])
+_news("LYTE", ["+14.6% Nov 27 as optics led the AI rebound: Coherent +14%, Astera +9% (Seeking Alpha, CNBC)",
+               "Wedbush: Applied Optoelectronics' hyperscaler deals show strong optical demand (Seeking Alpha, Nov 25); Marvell (Lumentum's buyer) reports Dec 1"],
+      [("Seeking Alpha · AAOI hyperscaler deals show strong demand: Wedbush", SA + "4676535-applied-optoelectronics-deals-with-hyperscalers-indicative-of-strong-demand-wedbush")])
+_news("HPE", ["Read-through from Dell (Nov 24): revenue +103% to $54.94B, record $132B AI backlog, FY guidance raised again (Bloomberg); HP Inc. beat (MarketWatch)",
+               "Piper Sandler cut its target to $54 from $70 after the margin warning (Seeking Alpha); Nvidia's Southeast Asia shipment pause names server OEMs (Seeking Alpha)"],
+      [("Bloomberg · Dell raises annual sales forecast again", BB + "2026-11-24/dell-ups-annual-sales-forecast-again-on-rising-ai-server-demand")])
+_news("DRAM", ["+7.9% Nov 27 with SanDisk +16% and SK hynix +7.5%, despite GF Securities cutting its 2027 DRAM price forecast (Seeking Alpha)",
+               "Barron's: memory 'will bear the brunt' of the AI pain (Nov 25); Nvidia testing Kioxia racks as an alternative to Korean memory (Nikkei Asia)"],
+      [("Barron's · memory plays bear the brunt", "https://www.barrons.com/articles/micron-stock-memory-ai-pain-2d9a14da")])
+_news("EWY", ["Bank of Korea hiked 25 bp to 3.25% but raised growth forecasts to 3.9%/4.1% for 2026/27 (CNBC, Nov 26); Kospi +4.3% Nov 27 (CNBC)",
+               "Korea is on the USTR's proposed 15% Section 301 list (Seeking Alpha); Korea's November export data Dec 1"],
+      [("CNBC · BoK hikes, raises growth forecast", "https://www.cnbc.com/2026/11/26/bok-rate-decision-korea-gdp-inflation.html")])
+_news("INTC", ["+5.4% Nov 27 with the chip rebound; Goldman: hedge funds are buying Intel (Seeking Alpha)", "First external 18A foundry customer signed Nov 18 remains the thesis"])
+_news("EWT", ["USTR proposed 15% tariffs on Taiwan (chips exempt per Barron's); Taiex fell as much as 8.6% Nov 25 (Bloomberg) before China's record chip rally Nov 27 (CNBC)",
+               "TSMC Arizona groundbreaking with Trump Fri Dec 4 (Bloomberg)"],
+      [("Bloomberg · Trump to lead TSMC Arizona groundbreaking", BB + "2026-11-25/trump-to-lead-tsmc-groundbreaking-in-arizona-after-nvidia-gambit")])
+_news("NBIS", ["Fell with neocloud credit worries Nov 24–25 (CoreWeave CDS at records, Seeking Alpha); +5.3% Nov 27", "Chip sellers told neoclouds they won't supply Nvidia GPUs if capacity is loaned to Chinese firms (CNBC, Seeking Alpha)"])
+_news("BE", ["Two Seeking Alpha downgrades Nov 25 ('Life After The AI Bust', project delays); +6.6% Nov 27 with the rebound",
+              "Barron's (Nov 23): power is where the AI rally 'looks real'"],
+      [("Seeking Alpha · Bloom: Life After The AI Bust", "https://seekingalpha.com/article/4971753-bloom-energy-stock-life-after-the-ai-bust-rating-downgrade")])
+_news("VRT", ["Texas resumed data-center permitting (FT, Nov 26); AI-power names swung with the AI trade all week", "Dell's record AI backlog supports data-center build-outs (Bloomberg)"])
+_news("APH", ["+2.8% Nov 27; Dell's record $132B AI backlog is a read-through for rack interconnect (Bloomberg)"])
+_news("CSCO", ["Cisco and OpenAI launched 'Shirudo' to protect running Linux systems during patching (WSJ, Nov 23); +3.0% Nov 27"])
+_news("ARM", ["CEO Rene Haas extended through 2033 and becomes SoftBank vice chairman Dec 1 (CNBC, Bloomberg); +6.2% Nov 27"])
+_news("AMAT", ["The US is pushing tighter ASML China curbs and the Netherlands will fight them (Bloomberg, Nov 26): export-control overhang for toolmakers", "+3.5% Nov 27 with chips"])
+_news("ANET", ["+6.6% Nov 27 with networking/optics; Marvell and Credo report Dec 1 (read-through)"])
+_news("LRCX", ["Fell 5.7% Nov 25 on AI-capex fears (Seeking Alpha); a Seeking Alpha writer upgraded it to Buy ('price has caught down the story')", "Proposed US curbs on ASML China sales are an overhang for equipment (Bloomberg)"])
+_news("AVGO", ["Kuo report: Google trimming 2027 TPU orders and shifting some to MediaTek; fell 12% Nov 20 (Seeking Alpha); +3.8% Nov 27", "Reports Wed Dec 9 after the close, the FOMC day"])
+_news("MRVL", ["⚠️ Reports Tue Dec 1 after the close: the Lumentum deal and custom-silicon pipeline are the focus (Seeking Alpha preview)",
+               "Susquehanna cut its target to $225 from $300 but kept Positive (Seeking Alpha, Nov 23); +7.3% Nov 27"],
+      [("Seeking Alpha · Marvell's most important call (preview)", "https://seekingalpha.com/article/4972309-marvells-most-important-earnings-call-has-nothing-to-do-with-earnings")])
+_news("KLAC", ["Held up best of the equipment group Nov 25 (+0.4%) and rose 5.0% Nov 27; ASML export-curb debate is the overhang (Bloomberg)"])
+_news("CRDO", ["⚠️ Reports Tue Dec 1 after the close; ran up 8.2% Nov 27 with Astera Labs +9% (Seeking Alpha)", "Recovered from −10% intraday Nov 25 to close green (Seeking Alpha)"])
+_news("SNDK", ["S&P 500's top stock Nov 27, +16% (Barron's); Seeking Alpha upgraded to Hold ('sell call played out')", "A Seeking Alpha analyst downgraded it Nov 25 on a NAND-cycle-peak view; GF Securities cut its 2027 DRAM price forecast"],
+      [("Barron's · Sandisk led Friday's gains", "https://www.barrons.com/articles/u-s-indexes-moved-upward-friday-sandisk-led-increases-bd5a0755")])
+_news("TER", ["+5.1% Nov 27 with chip test and equipment; Advantest fell 12.9% in Tokyo Nov 25 on AI-capex fears (CNBC)"])
+_news("COHR", ["+14.1% Nov 27 as optics led the AI rebound (CNBC); Lumentum rose more than 8% pre-market", "Marvell (Lumentum's buyer) and Credo report Dec 1"])
+_news("DKS", ["Q3 (Nov 24): adjusted EPS $1.94 vs $1.40 expected, revenue $5.13B, comps +1.8%; FY adjusted EPS guide raised to $11.45–12.30 on a Foot Locker turnaround (WSJ, Barron's)",
+              "Rose 14.8% on the report and kept climbing into Black Friday; Thanksgiving online spending +10.4% (CNBC)"],
+      [("Bloomberg · Dick's surges after Foot Locker rebound", BB + "2026-11-24/dick-s-surges-after-foot-locker-unit-shows-signs-of-turnaround"),
+       ("WSJ · Dick's raises profit outlook", "https://www.wsj.com/business/retail/dicks-sporting-goods-raises-profit-outlook-on-core-business-strength-067edf91")])
+S["DKS"]["results"] = "Q3 fiscal 2026 (quarter to Oct 31, reported Nov 24): adjusted EPS $1.94 vs $1.40 expected; revenue $5.13B, beating by about $50M; comparable sales +1.8%, about double estimates, with the Foot Locker business improving (WSJ, Barron's). Declared a $1.25 quarterly dividend (Bloomberg). Prior quarter: Q2 non-GAAP EPS $3.53 (SEC 8-K)."
+S["DKS"]["guide"] = "Raised full-year fiscal 2026 adjusted EPS guidance to $11.45–12.30 (from $11.00–12.00) on core-business strength and a Foot Locker turnaround (WSJ). Next report about early March (not set)."
+_news("DOCN", ["Fell with neocloud credit worries Nov 24–25 (Bloomberg, Seeking Alpha); +2.5% Nov 27"])
+_news("ORCL", ["Oracle's CDS hit records and its bonds yield about 9% on data-center debt worries (Seeking Alpha, Barron's)", "Reiterated its OpenAI build is fully funded (Seeking Alpha, Nov 23); reports Mon Dec 14 (Nasdaq)"],
+      [("Barron's · Oracle bonds yield 9%", "https://www.barrons.com/articles/oracle-bonds-yield-stock-ai-data-center-496f7d6b")])
+_news("VICR", ["Swung with AI-power names: +13.6% Nov 23, −11.6% Nov 24, +4.6% Nov 27"])
+_news("NCLD", ["CoreWeave's banks are selling a $4.5B Meta-backed loan at about 7–7.5% vs about 18% on its 2031 bonds (Bloomberg, Seeking Alpha)", "Neocloud credit stress: CoreWeave CDS at records (Seeking Alpha)"])
+_news("CRWV", ["Banks to sell a $4.5B Meta-tied loan (Bloomberg, Nov 25); CDS at a record ~1,314 bp (Seeking Alpha)", "Chip sellers won't supply Nvidia GPUs to neoclouds lending capacity to Chinese firms (CNBC, Seeking Alpha)"],
+      [("Bloomberg · CoreWeave's banks to sell $4.5B Meta-tied loan", BB + "2026-11-25/coreweave-s-banks-to-sell-4-5-billion-meta-tied-loan-next-week")])
+_news("VST", ["Texas resumed data-center permitting before Democrats take over (FT, Nov 26)", "Held up better than AI names in the Nov 24–25 selloff (−2.5%, +0.5%)"])
+_news("QCOM", ["+6.3% Nov 27 as China's chip index posted a record gain (CNBC); rose 2.2% in the Nov 25 selloff"])
+_news("HOOD", ["Crypto and retail swung with bitcoin, which tested $58K Nov 25 before recovering to about $59.8K (Seeking Alpha, Bloomberg)"])
+_news("SMCI", ["Named (with Dell) as telling Southeast Asian customers Nvidia won't authorize their orders (The National, FT)", "Dell's record $132B AI backlog confirms AI-server demand (Bloomberg); WSJ on an Nvidia executive's link to a former Super Micro executive"])
+_news("NOW", ["Workday fell 7% on a free-cash-flow miss Nov 25 (CNBC); Salesforce and Snowflake report Dec 2 (read-through)"])
+_news("DDOG", ["Workday's miss weighed on software Nov 25 (CNBC); Snowflake reports Dec 2 (read-through)"])
+_news("P", ["Swung with memory and storage: −8.7% Nov 24, +7.2% Nov 27 (Seeking Alpha); Nvidia testing Kioxia storage racks (Nikkei Asia)", "UBS tech conference Dec 1 (company)"])
+_news("IONQ", ["+5.1% Nov 25 and +6.1% Nov 27, outperforming in the rebound"])
+_news("CBRS", ["Swung with AI chips: −9.9% Nov 24, +5.1% Nov 27; Anthropic fell back below its $83 IPO price (CNBC)"])
+_news("GLW", ["Fell as much as 5% Nov 25 with optics (CNBC), then +4.8% Nov 27; Wedbush sees strong optical demand (Seeking Alpha)"])
+_news("AKAM", ["CrowdStrike's $44B all-stock Zscaler deal re-rated security names (WSJ, Seeking Alpha); Zscaler reports Dec 2"])
+_news("IREN", ["Neocloud credit stress and bitcoin ETF outflows near $5B in November (Bloomberg); +5.9% Nov 27"])
+_news("BABA", ["US blacklisted an Alibaba unit in the Megaspeed crackdown (Bloomberg); lenders halted China data-center loans after chip curbs (Bloomberg)",
+               "Beijing pledged market support; China's chip index posted a record gain and BABA +4.0% Nov 27 (CNBC)"],
+      [("Bloomberg · US blacklists Alibaba-owned company", BB + "2026-11-24/us-blacklists-alibaba-owned-company-in-setback-to-ai-ambitions")])
+_news("COIN", ["Wedbush initiated fintech coverage; COIN +3.2% Nov 27 (CNBC)", "Bitcoin ETFs headed for their worst month, outflows near $5B (Bloomberg)"])
+_news("MSTR", ["Enterprise value fell below its bitcoin holdings (Bloomberg, Nov 23); bought 457 BTC and expanded buyback capacity to $4B (Seeking Alpha)"])
+_news("CRCL", ["Moved with bitcoin and crypto sentiment; bitcoin ETFs on track for their worst month (Bloomberg)"])

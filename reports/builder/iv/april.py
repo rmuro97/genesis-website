@@ -1,4 +1,4 @@
-import json, math, sys, time, subprocess, datetime as dt
+import json, math, os, sys, time, subprocess, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 # APRIL CALL SCREEN for Ricky. Usage: python3 aprilcheck.py TICKER ...   (one JSON line per ticker)
 # Finds the April 2027 monthly call (third Friday, Apr 16, 2027; if a name lists no April expiry, the nearest listed one:
@@ -13,6 +13,12 @@ LO, HI = 1.00, 10.00          # ask per share -> $100 to $1,000 per contract, so
 NMIN, NMAX, TMIN, TMAX = 2, 5, 500, 2000
 R = 0.0385
 ETF = {"LYTE", "DRAM", "NCLD", "IBIT", "EWY", "EWT"}
+# Optional APRIL_PRICES=<prices doc JSON>: Nasdaq history posts a session's row hours (a holiday half-day, days) late,
+# so the verified close in the prices doc is used as the latest close when it is newer than the last history row.
+PXF = None
+if os.environ.get("APRIL_PRICES"):
+    _d = json.load(open(os.environ["APRIL_PRICES"]))
+    PXF = (dt.date.fromisoformat(_d["date"]), {x["ticker"]: x["price"] for x in _d["tickers"] if x.get("price")})
 
 
 def get(u):
@@ -94,6 +100,8 @@ def run(t):
     ac = "etf" if t in ETF else "stocks"
     try:
         h = closes(t, ac)
+        if PXF and t in PXF[1] and PXF[0] > h[-1][0]:
+            h.append((PXF[0], PXF[1][t]))
         S = h[-1][1]
         try:
             q = get(f"https://api.nasdaq.com/api/quote/{t}/info?assetclass={ac}")

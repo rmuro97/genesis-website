@@ -7,7 +7,7 @@
   "status": "",
   "prior": null
  },
- "SPCX": {
+ "NVDA": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -15,7 +15,23 @@
   "status": "",
   "prior": null
  },
- "NVDA": {
+ "SPCX": {
+  "ann": "Jan 19, 2027",
+  "eps": "0.31.",
+  "n": "10",
+  "time": "",
+  "status": "expected",
+  "prior": null
+ },
+ "SKHY": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "ASX": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -31,14 +47,6 @@
   "status": "",
   "prior": null
  },
- "DRAM": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
  "HPE": {
   "ann": "",
   "eps": null,
@@ -47,7 +55,15 @@
   "status": "",
   "prior": null
  },
- "NBIS": {
+ "DRAM": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "EWY": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -63,7 +79,15 @@
   "status": "",
   "prior": null
  },
- "SKHY": {
+ "EWT": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "NBIS": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -72,14 +96,6 @@
   "prior": null
  },
  "BE": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "EWY": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -199,31 +215,7 @@
   "status": "",
   "prior": null
  },
- "NCLD": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
  "DKS": {
-  "ann": "Nov 24, 2026",
-  "eps": null,
-  "n": null,
-  "time": "BMO",
-  "status": "",
-  "prior": null
- },
- "EWT": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "VICR": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -239,7 +231,23 @@
   "status": "",
   "prior": null
  },
- "ASX": {
+ "ORCL": {
+  "ann": "Dec 14, 2026",
+  "eps": "1.56.",
+  "n": "10",
+  "time": "AMC",
+  "status": "expected",
+  "prior": "1.95."
+ },
+ "VICR": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "NCLD": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -262,14 +270,6 @@
   "time": "",
   "status": "",
   "prior": null
- },
- "ORCL": {
-  "ann": "Dec 14, 2026",
-  "eps": "1.56.",
-  "n": "10",
-  "time": "AMC",
-  "status": "expected",
-  "prior": "1.95."
  },
  "QCOM": {
   "ann": "",
