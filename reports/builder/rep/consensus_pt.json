@@ -80,8 +80,8 @@
  "CSCO": {
   "lowPriceTarget": 109.0,
   "highPriceTarget": 150.0,
-  "priceTarget": 128.18,
-  "buy": 12,
+  "priceTarget": 127.75,
+  "buy": 11,
   "sell": 0,
   "hold": 5
  },
@@ -120,7 +120,7 @@
  "AVGO": {
   "lowPriceTarget": 398.0,
   "highPriceTarget": 630.0,
-  "priceTarget": 511.19,
+  "priceTarget": 509.3,
   "buy": 27,
   "sell": 0,
   "hold": 2
@@ -128,7 +128,7 @@
  "MRVL": {
   "lowPriceTarget": 175.0,
   "highPriceTarget": 450.0,
-  "priceTarget": 309.54,
+  "priceTarget": 305.54,
   "buy": 22,
   "sell": 0,
   "hold": 5
@@ -168,8 +168,8 @@
  "COHR": {
   "lowPriceTarget": 228.0,
   "highPriceTarget": 500.0,
-  "priceTarget": 350.87,
-  "buy": 12,
+  "priceTarget": 347.36,
+  "buy": 11,
   "sell": 0,
   "hold": 3
  },
@@ -321,7 +321,7 @@
  "COIN": {
   "lowPriceTarget": 100.0,
   "highPriceTarget": 330.0,
-  "priceTarget": 192.52,
+  "priceTarget": 190.92,
   "buy": 17,
   "sell": 3,
   "hold": 6
@@ -329,15 +329,15 @@
  "MSTR": {
   "lowPriceTarget": 59.0,
   "highPriceTarget": 260.0,
-  "priceTarget": 203.5,
-  "buy": 11,
+  "priceTarget": 202.27,
+  "buy": 10,
   "sell": 1,
   "hold": 0
  },
  "CRCL": {
   "lowPriceTarget": 34.0,
   "highPriceTarget": 243.0,
-  "priceTarget": 104.38,
+  "priceTarget": 101.41,
   "buy": 11,
   "sell": 2,
   "hold": 5

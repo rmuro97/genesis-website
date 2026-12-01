@@ -1352,3 +1352,66 @@ _news("BABA", ["US blacklisted an Alibaba unit in the Megaspeed crackdown (Bloom
 _news("COIN", ["Wedbush initiated fintech coverage; COIN +3.2% Nov 27 (CNBC)", "Bitcoin ETFs headed for their worst month, outflows near $5B (Bloomberg)"])
 _news("MSTR", ["Enterprise value fell below its bitcoin holdings (Bloomberg, Nov 23); bought 457 BTC and expanded buyback capacity to $4B (Seeking Alpha)"])
 _news("CRCL", ["Moved with bitcoin and crypto sentiment; bitcoin ETFs on track for their worst month (Bloomberg)"])
+
+
+# ---------------- DEC 1 UPDATE (rebuilt Mon Nov 30 evening on Monday's official closes; news from the Nov 30 scans, his outlets) ----------------
+_news("AMZN", ["Nov 30: AWS added AI word-processor and spreadsheet apps to its Quick suite to take on Microsoft and Google (MarketWatch, CNBC); Bloomberg says Amazon is building a business selling its Trainium AI chips to outside customers, against Nvidia",
+               "Adobe: record $13.1B Black Friday online spend, +11% y/y; Cyber Monday forecast above $15B (CNBC); AMZN +1.8% to $258.74, 8.9% off its high",
+               "AWS re:Invent through Dec 4: CEO Matt Garman's keynote Tue Dec 1, 8:30 AM PT"],
+      [("Bloomberg · Amazon's AI chip ambitions vs Nvidia", "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia"),
+       ("MarketWatch · Amazon unveils AI-native productivity tools", "https://www.marketwatch.com/story/amazon-unveils-new-ai-native-productivity-tools-for-work-64956a17")])
+_news("NVDA", ["Nov 30: named a chief compliance officer and made its chip-tracking software mandatory for non-US neoclouds (NYTimes, FT); Reuters flagged governance concerns because the new compliance chief reports to Huang",
+               "After the bell Nov 30, WSJ reported Nvidia told partners to pause shipments to Southeast Asia (NVDA −0.6% after hours); the US issued a business advisory on China risk (Bloomberg)",
+               "Morgan Stanley swapped its top chip pick from Nvidia to Broadcom (MarketWatch); Huang: GTC Washington keynote Tue Dec 1 (11:00 AM PT) and closed-door House interview; Senate Banking hearing requested Thu Dec 3"],
+      [("Bloomberg · US business advisory on China", BB + "2026-11-30/us-warns-on-rising-china-risks-as-new-rules-target-supply-c")])
+_news("SPCX", ["WSJ (Nov 29): SpaceX and Tesla are closing in on an all-stock merger (about $3T combined), possibly by year-end or early 2027; prediction-market odds of a deal before Jan 1 rose to 55% (Seeking Alpha); Jefferies reiterated Buy (CNBC)",
+               "Nov 30: SpaceX was cut from the Golden Dome space missile-defense interceptor contest (Bloomberg); a report says it will use Bloom fuel cells at a large Texas data center (Seeking Alpha)",
+               "Next report Jan 19 (Nasdaq)"],
+      [("Bloomberg · SpaceX cut from Golden Dome contest", BB + "2026-11-30/spacex-other-firms-cut-from-golden-dome-space-missile-defen"),
+       ("MarketWatch · A SpaceX–Tesla merger and Musk's control", "https://www.marketwatch.com/story/a-spacex-tesla-merger-would-finally-give-musk-the-control-he-seeks-596cffa6")])
+_news("SKHY", ["Nov 30: +8.8% in Seoul after doubling its daily buyback orders to 700,000 shares and as Korea called in pledged capital for its market-stabilization fund, which may double (Bloomberg, WSJ); ADR +6.7% to $127.46",
+               "Micron +6% in New York (CNBC); risk: Barron's flags a Chinese rival coming for the US memory market"],
+      [("Bloomberg · Korean stocks climb as rescue fund to expand", BB + "2026-11-30/south-korean-stocks-climb-on-potential-doubling-of-rescue-f")])
+_news("ASX", ["Nov 30: +6.2% with no company news as TSMC rose 5.05% in Taipei (CNBC); Nvidia substrate supplier Ibiden is committing $12.5B to AI-chip substrate capacity (Nikkei Asia)",
+               "Risk: the US warned of a 'significant deterioration' in China's investment climate (Bloomberg)"])
+_news("LYTE", ["Nov 30: +6.8% with the optics group (Coherent +8.4%); the test is Tue Dec 1 after the close: Marvell (buyer of top holding Lumentum) and Credo report (Seeking Alpha)",
+               "MarketWatch frames copper vs optics as a multibillion-dollar battleground where Marvell and Credo made different bets"])
+_news("HPE", ["Nov 30: +4.4%; Barron's says its server refresh is lifting the stock as AI worries move to the back burner",
+               "HPE Discover Barcelona Dec 2–3; watch item: WSJ's report of an Nvidia shipment pause to Southeast Asia"],
+      [("Barron's · HPE's server refresh gives its stock a boost", "https://www.barrons.com/articles/hewlett-packard-enterprise-server-refresh-stock-ai-7b617f7f")])
+_news("DRAM", ["Nov 30: +8.9%, the best day on your Top 10: SK hynix +8.8% and Samsung +5% in Seoul, Micron about +6% (CNBC, WSJ); CNBC 'Final Trades' pick",
+               "Still 49% below its high; Barron's flags a new rival for the US memory market, and Morgan Stanley favors compute over memory"])
+_news("EWY", ["Nov 30: Kospi +6.21% to 5,221 as Seoul called in pledged capital to its 10.76T-won ($8B) stabilization fund, which may double (WSJ, Bloomberg); EWY +6.5% to $144.75",
+               "Bloomberg's caution: the Kospi's 116% run turned into a bust with few parallels (Nov 29); Korea's November exports Dec 1"],
+      [("WSJ · Korean stocks surge after capital call", "https://www.wsj.com/finance/stocks/south-korea-initiates-multibillion-dollar-capital-call-to-stabilize-markets-afda5f4b")])
+_news("INTC", ["Nov 30: +3.1% with the chip rally but lagging the AI names; no company news from your outlets; still 58% below its high"])
+_news("EWT", ["Nov 30: +4.9% as TSMC rose 5.05% in Taipei (CNBC); risk: the US business advisory on China (Bloomberg)"])
+_news("NBIS", ["Nov 30: +6.6% with the neoclouds after CoreWeave's $4.3B Meta-tied loan (Bloomberg); Barron's: neoclouds still have debt hurdles to clear; a Seeking Alpha author downgraded it"],
+      [("Barron's · CoreWeave and Nebius jump; hurdles remain", "https://www.barrons.com/articles/coreweave-stock-nebius-neoclouds-debt-nasdaq100-54c71818")])
+_news("BE", ["Nov 30: +18.0% to $192.42, leading the market's gains (Barron's), after a four-week 18% slide; UBS reiterated Buy and sees it more than doubling (MarketWatch, Seeking Alpha)",
+             "After the bell: a report says SpaceX will use Bloom fuel cells at a large Texas data center (Seeking Alpha)"],
+      [("MarketWatch · Bloom could more than double: analyst", "https://www.marketwatch.com/story/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says-ee638"),
+       ("Seeking Alpha · Bloom spikes late on SpaceX report", SA + "4677522-bloom-energy-spikes-late-as-spacex-said-to-use-companys-systems-at-large")])
+_news("AVGO", ["Nov 30: Morgan Stanley named Broadcom its top semiconductor pick in place of Nvidia, calling it defensive at under 12x FY28 earnings (MarketWatch, Barron's); Bernstein's Rasgon also called it attractive (CNBC); +3.8%",
+               "Reports Wed Dec 9 after the close, the FOMC day"],
+      [("MarketWatch · Morgan Stanley's new top chip pick", "https://www.marketwatch.com/story/this-chip-stock-is-morgan-stanleys-new-top-pick-after-nvidia-got-the-boot-05")])
+_news("MRVL", ["Reports Tue Dec 1 after the close (call 1:30 PM PT): consensus about $1.10 EPS on $3.15B, the first report since the Lumentum deal (Seeking Alpha); +3.1% Nov 30 into the print"],
+      [("Seeking Alpha · Marvell Q3 preview", SA + "4677475-marvell-q3-preview-what-to-expect")])
+_news("CRDO", ["Reports Tue Dec 1 after the close (call 2:00 PM PT): Seeking Alpha's preview cites strong estimates but valuation concerns; +4.2% Nov 30 into the print"],
+      [("Seeking Alpha · Credo Q2 preview", SA + "4677423-credo-technology-q2-2027-earnings-preview")])
+_news("SNDK", ["Nov 30: +5.2%; among Barron's AI winners on ChatGPT's birthday; a Seeking Alpha author upgraded it, calling the 50% drop disconnected from fundamentals; NetApp reports Tue after the close"])
+_news("COHR", ["Nov 30: +8.4% leading optics into Tuesday's Marvell and Credo reports (WSJ, Seeking Alpha)"])
+_news("CRWV", ["Nov 30: +8.6% as Morgan Stanley and MUFG began syndicating a six-year $4.3B loan backed by GPUs under its Meta contract, expected investment-grade and far cheaper than its bonds (Bloomberg, Seeking Alpha)",
+               "CFO at the UBS conference Tue Dec 1, 8:35 AM PT; Barron's: neoclouds still have hurdles"],
+      [("Bloomberg · CoreWeave's Meta-tied loan revives high-grade goals", BB + "2026-11-30/coreweave-kicks-off-sale-of-4-3-billion-chip-loan-tied-to-m")])
+_news("DKS", ["Nov 30: −8.4% to $150.55 in a post-Black Friday brick-and-mortar selloff on weaker foot traffic for athletic brands (Bloomberg, CNBC); no company news"])
+_news("QCOM", ["Nov 30: −4.8% to $170.73; no story from your outlets explains the drop, so verify before acting"])
+_news("VICR", ["Nov 30: +5.5%, then about +10% after hours; no outlet story found, so verify before acting"])
+_news("HOOD", ["Nov 30: WSJ reports Robinhood plans to launch weekend trading in stocks and ETFs in January; NYSE and Nasdaq move to 23-hour trading Dec 6 (CNBC)"],
+      [("WSJ · Robinhood plans weekend trading", "https://www.wsj.com/finance/stocks/robinhood-plans-january-launch-of-weekend-trading-in-stocks-and-etfs-87b58e")])
+_news("COIN", ["Nov 30: Jefferies upgraded it to Buy with a $151 target on its 'everything exchange' push (Seeking Alpha, CNBC), but it fell 2.9% as bitcoin hit a new 2026 low (MarketWatch)"],
+      [("Seeking Alpha · Jefferies upgrades Coinbase", SA + "4677276-coinbase-upgraded-to-buy-at-jefferies-as-it-shifts-to-an-everything-exch")])
+_news("IREN", ["Nov 30: +9.4% with the neoclouds on CoreWeave's loan (Bloomberg); a Seeking Alpha author upgraded it"])
+_news("P", ["Nov 30: +4.6% with the memory rally; read-through: NetApp reports Tue after the close and Wedbush expects another beat and raise (Seeking Alpha)"])
+_news("AKAM", ["Nov 30: +3.8% as cybersecurity rallied (Palo Alto +11%, CrowdStrike +8%); CrowdStrike reports Tue, Zscaler Wed after the close (Seeking Alpha)"])
+_news("NOW", ["Nov 30: −2.3%; Salesforce and Snowflake report Wed Dec 2 after the close (read-through); WSJ interviewed CEO McDermott on AI productivity"])
