@@ -29,8 +29,8 @@ H = json.load(open(os.path.join(HERE, "hist.json")))
 PX = {t["ticker"]: t for t in P["tickers"]}
 MK = {m["key"]: m for m in P["market"]}
 # EDIT EACH MONTH: TODAY = the edition date (the Monday after the build Sunday); NEXT_SESSION = first trading day.
-TODAY = dt.date(2026, 12, 1)
-NEXT_SESSION = dt.date(2026, 12, 1)
+TODAY = dt.date(2026, 12, 3)
+NEXT_SESSION = dt.date(2026, 12, 3)
 LAST = max(dt.date.fromisoformat(r[-1][0]) for r in H.values())  # last official close in pdf/hist.json
 LIVE_AT = os.environ.get("LIVE_AT", "")  # intraday build: the last row in hist.json is a live, cross-checked price at this time, not a close
 PXLAB = (f"LIVE {LIVE_AT.replace(' PT', '')}" if LIVE_AT else f"CLOSE {LAST:%b} {LAST.day}").upper()
@@ -324,7 +324,7 @@ def on_page(c, doc):
 
 doc = BaseDocTemplate(OUT, pagesize=letter, leftMargin=M, rightMargin=M, topMargin=0.5 * inch, bottomMargin=0.6 * inch,
                       title=TITLE, author="Muro's Investing Analysis",
-                      subject="Price targets, 2026 capex, earnings, guidance, catalysts and market events for 49 stocks and ETFs")
+                      subject="Price targets, 2026 capex, earnings, guidance, catalysts and market events for every stock and ETF on his lists")
 FRAME_H = Hh - 1.1 * inch
 frame = Frame(M, 0.6 * inch, W - 2 * M, FRAME_H, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPage=on_page)])
@@ -347,17 +347,17 @@ def box(flows, bg, pad=8, border=None):
 story += [Paragraph("MURO'S INVESTING ANALYSIS · MONTHLY REPORT", S_LAB), Spacer(1, 4),
           Paragraph(X(TITLE), S_T), Spacer(1, 2),
           Paragraph(X(EDITION), st("sub", fontName="DVB", fontSize=15, leading=19, textColor=ACC)), Spacer(1, 6),
-          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your final Nov 24 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: AMZN, NVDA, SPCX, SKHY, ASX, LYTE, HPE, DRAM, EWY, INTC.</b> 2026 Portfolio (17) led by EWT; 15–50% Dip (22) led by DKS. <b>The week:</b> Huang's reinstatement rally (NVDA +31.5% Nov 23), a two-day AI rout (Nasdaq-100 briefly in a bear market Nov 25, Bloomberg), then a record China chip rally and a Black Friday rebound: the Dow and S&amp;P 500 each gained more than 5%, the Dow's best week since Oct 2022 (CNBC). <b>Monday Nov 30</b> extended it: Nasdaq +1.45%, memory and optics led after Korea's market-rescue fund (DRAM +8.9%, SKHY +6.7%, EWY +6.5%, COHR +8.4%), BE +18.0%, CRWV +8.6% on a $4.3B Meta-tied loan (Bloomberg); NVDA +1.4% but −0.6% after hours on a reported Southeast Asia shipment pause (WSJ). Even so, the S&amp;P 500 and Nasdaq had their worst Novembers since 2008 (MarketWatch). <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (all 49 cross-checked on Nasdaq's end-of-day record and a second feed); IV checks use option quotes at that close. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
+          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your Dec 2 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: AMZN, HPE, SKHY, LYTE, SPCX, NVDA, AVGO, LRCX, DRAM, MRVL.</b> 2026 Portfolio (13) led by AMAT; 15–50% Dip (18) led by Celestica (CLS), new on your lists. You took out names whose run you missed and whose options are now too expensive (BE, TER, COHR, ANET, SMCI, P, IREN, MSTR, EWY) to focus on names with room to grow. <b>This week:</b> the AI rebound ran two more days (Nasdaq +1.45% Mon, +1.31% Tue) as Nvidia's CFO said growth plans are 'completely still intact' (Fox Business), then chips sold off Wednesday (Nasdaq −0.45%) after lawmakers said Huang admitted under oath that some Nvidia chips were diverted to China (CNBC) and the Dutch prime minister attacked proposed US curbs on ASML (Bloomberg). Marvell and Credo beat Dec 1; Marvell recovered from a 6.7% opening drop, Credo did not. The 10-year yield is back above 5% and a Dec 9 hike is about 91% priced. Huang testifies publicly to Senate Banking Thursday at 7:00 AM PT. <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (all {sum(len(n) for _, _, n in C.LISTS)} cross-checked on Nasdaq's end-of-day record and a second feed); IV checks use option quotes at that close. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
           Spacer(1, 5),
           Paragraph("Price targets: Nasdaq consensus (mean, low–high, buy/hold/sell count) for every name, plus named firm targets from your outlets. 2026 capex: spending to date from company SEC filings, with guidance from your outlets where companies give it. Charts show 3 months of daily closes, which shows each stock's trend and how far it has pulled back; the shaded band is the last month. Decision support, not advice. News facts come from CNBC, Bloomberg, Seeking Alpha and Fox Business, plus company releases and SEC filings. Consensus EPS is from Nasdaq. Earnings dates marked \"est.\" are not confirmed by the company.", S_M),
           ]
 # EDIT EACH MONTH (editorial: verified facts only)
 WEEK = [
-    ("Tue Dec 1", "ok", "Clear for trading (ISM and JOLTS at 7:00 AM PT are not Rule 3 days). Nvidia at UBS 6:35 AM; AWS keynote 8:30 AM; Huang's GTC Washington keynote 11:00 AM and closed-door House interview. MRVL and CRDO report after the close: no new MRVL or CRDO options into them. Korea's November exports (EWY, SKHY, DRAM)."),
-    ("Wed Dec 2", "ok", "Clear for trading. HPE Discover Barcelona (HPE, SMCI); Nvidia's general counsel before House committees. Salesforce and Snowflake (NOW, DDOG) and Zscaler (AKAM) report after the close."),
-    ("Thu Dec 3", "ok", "Clear for trading, but heavy headline risk: Senate Banking requested a public hearing with Huang (CNBC, Fox Business); ISM Services 7:00 AM."),
-    ("Fri Dec 4", "bad", "No new trades: a Friday (Rule 2) and the November jobs report at 5:30 AM (Rule 3). Trump leads the TSMC Arizona groundbreaking (EWT, ASX)."),
-    ("Mon Dec 7", "ok", "Clear for trading. Arista at the Wells Fargo tech conference. Two days before the Dec 9 FOMC and AVGO's report (no AVGO options into it)."),
+    ("Thu Dec 3", "ok", "Clear by your rules, but wait for Huang's public Senate Banking hearing (7:00 AM PT) before buying any Nvidia-ecosystem name. Jobless claims 5:30 AM, ISM Services 7:00 AM (not Rule 3 days); HPE Discover and Nvidia GTC Washington end."),
+    ("Fri Dec 4", "bad", "No new trades: a Friday (Rule 2) and the November jobs report at 5:30 AM (Rule 3). Nvidia's 10-Q is due (MarketWatch); Trump leads the TSMC Arizona groundbreaking (EWT, ASX)."),
+    ("Mon Dec 7", "ok", "Clear for trading. Arista at the Wells Fargo tech conference (read-through to CLS, AVGO, CRDO, MRVL)."),
+    ("Tue Dec 8", "ok", "Clear for trading: the last clear day before the Fed. No new AVGO options (it reports Dec 9)."),
+    ("Wed Dec 9", "bad", "No new trades: FOMC decision at 11:00 AM (Rule 3; a hike is about 91% priced). Broadcom reports after the close (AVGO, MRVL, CRDO, CLS)."),
 ]
 TONE = {"ok": (OK, OKBG), "bad": (BAD, BADBG), "warn": (WARN, WARNBG)}
 
@@ -423,7 +423,7 @@ for i, t in enumerate(SHUT_T, 1):
     if (IVF[t].get("ex") or {}).get("verdict") == "Cheap":
         asty.append(("BACKGROUND", (0, i), (-1, i), OKBG))
 at.setStyle(TableStyle(asty))
-story += [PageBreak(), Paragraph(f"After earnings: the other {len(SHUT_T)} names", S_H1),
+story += [PageBreak(), Paragraph(f"After earnings: the other {len(SHUT_T)} name" + ("" if len(SHUT_T) == 1 else "s") + (f" ({SHUT_T[0]})" if len(SHUT_T) == 1 else ""), S_H1),
           Paragraph("No new options on these until their report is out (Rules 3 and 4). IV here is estimated without the earnings move, from two expiries after the report, "
                     "so you know where each one stands and the first day you can buy (skipping Fridays and Rule 3 data days). Recheck live after the report: IV usually drops once earnings pass.", S_M),
           Spacer(1, 3), at,
@@ -497,18 +497,18 @@ story += [PageBreak(), Paragraph("April 2027 calls: 2–5 contracts for $500 to 
                     + "Rows marked thin trade little: you would give up much of the premium to the bid/ask spread. Option quotes are Nasdaq delayed prices at the last close; recheck live before buying (the morning analysis in chat reruns this screen every trading day). Decision support, not advice.", S_M)]
 
 story += [PageBreak(), Paragraph("Market backdrop", S_H1),
-          box([Paragraph("<font color=\"#13804a\"><b>The rebound extended Monday.</b></font> After the best week since 2022 (the Dow and S&amp;P 500 each gained more than 5% in the Thanksgiving week, CNBC), Monday Nov 30 closed S&amp;P 500 7,344.73 (+0.65%), Nasdaq 24,479.21 (+1.45%), Dow 50,823.73 (+0.10%). Memory and optics led after Seoul called in capital for its market-stabilization fund and SK hynix doubled its buybacks (Kospi +6.21%, WSJ, Bloomberg); Micron rose about 6% (CNBC). CoreWeave launched a $4.3B Meta-tied loan expected to be investment-grade (Bloomberg), lifting the neoclouds; Bloom Energy jumped 18%; Morgan Stanley made Broadcom its top chip pick in place of Nvidia (MarketWatch); cybersecurity rallied (Palo Alto +11%). Brick-and-mortar retail fell after Black Friday (DKS −8.4%) even as online spending set a $13.1B record (CNBC). <font color=\"#b42318\"><b>Headwinds.</b></font> The S&amp;P 500 and Nasdaq still had their worst Novembers since 2008 (MarketWatch). Core PCE ran hot at 3.3% and Q3 GDP was revised up to 4.3% (FT); a Dec 9 hike is about 91% priced and bond traders added bets on more (MarketWatch, Bloomberg). After Monday's close the WSJ reported Nvidia told partners to pause shipments to Southeast Asia, and the US warned of a significant deterioration in China's investment climate (Bloomberg). Bitcoin hit a new 2026 low (MarketWatch). Huang faces Congress this week: a House interview Dec 1 and a requested Senate Banking hearing Dec 3.", S_B)], WARNBG),
+          box([Paragraph("<font color=\"#13804a\"><b>Two up days, then a chip pullback.</b></font> Monday Nov 30 and Tuesday Dec 1 extended the AI rebound (Nasdaq +1.45% and +1.31%): Korea's market-rescue fund and Micron's view that the memory shortage lasts through 2028 (WSJ) lifted memory; CoreWeave's $4.3B Meta-tied loan drew more than $8B of orders (Bloomberg); Nvidia's CFO said growth plans are 'completely still intact' (Fox Business). Wednesday Dec 2 closed S&amp;P 500 7,401.26 (−0.04%), Nasdaq 24,689.01 (−0.45%), Dow 51,257.32 (+0.63%, a 7th straight gain, CNBC) as money rotated from tech into healthcare and financials. <font color=\"#b42318\"><b>Headwinds.</b></font> Lawmakers say Huang admitted under oath that some chips were diverted to China; the DOJ sent subpoenas but says Nvidia is not a target (Bloomberg, CNBC); Chinese tech giants are reportedly shifting 2027 Nvidia budgets to domestic chips (Reuters via Seeking Alpha). The Dutch prime minister called proposed US curbs on ASML 'extremely unwise' (Bloomberg), and chip equipment fell (AMAT −4.2%, LRCX −3.7%, KLAC −3.7%). The 10-year yield is 5.09%, the dollar is at a 21-month high on Fed-hike bets (WSJ), and Citi added a January hike to its Dec 9 call (Reuters). Oil jumped on Iranian attacks on Gulf shipping (WSJ). After Wednesday's close Salesforce's guidance fell short (Seeking Alpha) while Snowflake's forecast was a blowout (MarketWatch).", S_B)], WARNBG),
           Spacer(1, 6)]
 spx, comp, y10, y30, btc = MK["SPX"], MK["COMP"], MK["US10Y"], MK["US30Y"], MK["BTC"]
 # EDIT EACH MONTH (editorial: verified facts only; the Headwind box above too)
-TILES = [("FED FUNDS", "3.75–4.00%", "Dec 9 hike ~91% priced; more hikes priced after (MarketWatch)", BAD),
+TILES = [("FED FUNDS", "3.75–4.00%", "Dec 9 hike ~91% priced; Citi adds January (Reuters)", BAD),
          ("CORE PCE (OCT)", "3.3% y/y", "vs 3.2% expected; headline 3.8% (FT, Fox Business)", BAD),
          ("Q3 GDP (2ND EST.)", "4.3%", "Revised up from 3.4% (FT)", OK),
-         ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · " + ("live" if LIVE_AT else f"{LAST:%a} close") + " · bond traders priced more hikes (MarketWatch)", WARN),
-         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · SE Asia shipment pause (WSJ); Congress Dec 1 & 3", INK),
+         ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · " + ("live" if LIVE_AT else f"{LAST:%a} close") + " · dollar at a 21-month high (WSJ)", WARN),
+         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · China diversion probe; Senate Dec 3", INK),
          ("S&P 500", f"{spx['price']:,.0f}", f"{spx['chg']:+.2f}% " + ("live" if LIVE_AT else f"{LAST:%a}") + f" · Nasdaq {comp['chg']:+.2f}%", INK),
-         ("BITCOIN", f"${btc['price']:,.0f}", ("live" if LIVE_AT else f"{LAST:%a} close") + " · new 2026 low Nov 30 (MarketWatch)", INK),
-         ("NEXT BIG EVENTS", "Dec 1–10", "MRVL/CRDO Dec 1 · Huang Senate Dec 3 · jobs Dec 4 · FOMC & AVGO Dec 9 · CPI Dec 10", INK)]
+         ("BITCOIN", f"${btc['price']:,.0f}", ("live" if LIVE_AT else f"{LAST:%a} close") + " · worst month in 4 years (Bloomberg)", INK),
+         ("NEXT BIG EVENTS", "Dec 3–10", "Huang Senate Dec 3 · jobs Dec 4 · FOMC & AVGO Dec 9 · CPI Dec 10", INK)]
 cells = [[Paragraph(X(a), S_LAB), Paragraph(f'<font name="DVB" size="14" color="{c.hexval().replace("0x", "#")}">{X(b)}</font>', st("tv", leading=18)), Paragraph(X(s_), S_M)] for a, b, s_, c in TILES]
 tw = (CW - 3 * 6) / 4
 tt = Table([cells[0:4], cells[4:8]], colWidths=[tw] * 4, rowHeights=None)
@@ -527,10 +527,11 @@ story += [tt, PageBreak()]
 story += [Paragraph(f"{NEXT_SESSION:%A} {fmt_d(NEXT_SESSION, False)} game plan", S_H1),
           Paragraph("What changed this week, what you can and can't trade, and when the system reports in. Facts from CNBC, Bloomberg, Seeking Alpha, Barron's, MarketWatch and Fox Business, plus company releases; " + ("prices are live (" + LIVE_AT + ")." if LIVE_AT else f"prices are {LAST:%A}'s official closes."), S_M), Spacer(1, 6)]
 WKND = [
-    ("Rules", "<b>Tue Dec 1 through Thu Dec 3 are clear, and Mon Dec 7</b>; Fri Dec 4 is out (Friday and the jobs report). Later Rule 3 days: Dec 9 (FOMC), Dec 10 (CPI), Dec 15 (PPI), Dec 23 (PCE); markets closed Dec 25 and Jan 1. No new options held into reports: MRVL and CRDO (Dec 1), AVGO (Dec 9), ORCL (Dec 14). Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket, outside Rules 3 and 4."),
-    ("Nvidia", "Reinstated Huang Nov 23 (+31.5%), then gave back more than half by Wednesday. S&amp;P put its AA rating on CreditWatch Negative (Seeking Alpha). Monday it named a chief compliance officer and made chip tracking mandatory for non-US neoclouds (NYTimes, FT); Reuters flagged that the compliance chief reports to Huang. After the close the WSJ reported a pause in shipments to Southeast Asia. Morgan Stanley moved its top pick to Broadcom (MarketWatch). Huang: GTC keynote and House interview Dec 1, Senate Banking hearing requested Dec 3."),
-    ("Your book", "Monday: 41 of 49 rose. Leaders: BE +18.0% (UBS reiterated Buy), IREN +9.4%, DRAM +8.9%, CRWV +8.6%, COHR +8.4%, NCLD +7.7%, SKHY +6.7% (doubled buyback, Bloomberg). Laggards: DKS −8.4% (retail selloff), QCOM −4.8% (no outlet story), COIN −2.9% (bitcoin low). SpaceX–Tesla merger talks (WSJ); Robinhood plans weekend trading from January (WSJ)."),
-    ("Macro", "Core PCE 3.3% vs 3.2% expected; Q3 GDP revised to 4.3% (FT). A Dec 9 hike is about 91% priced (MarketWatch). OPEC+ deferred 2027 production talks (WSJ); Brent about $96. Korea's rescue fund may double (Bloomberg). The US issued a China business advisory (Bloomberg). Bitcoin hit a 2026 low near $58.7K (MarketWatch). Jobs Dec 4."),
+    ("Rules", "<b>Thu Dec 3, Mon Dec 7 and Tue Dec 8 are clear</b>; Fri Dec 4 is out (Friday and the jobs report) and Wed Dec 9 is out (FOMC). Later Rule 3 days: Dec 10 (CPI), Dec 15 (PPI), Dec 23 (PCE); markets closed Dec 25 and Jan 1. No new options held into reports: AVGO (Dec 9), ORCL (Dec 14). MRVL and CRDO have reported, so they are open again. Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket, outside Rules 3 and 4."),
+    ("Your lists", "Dec 2 update, 41 names: AVGO, LRCX and MRVL moved up to the Top 10; ASX and INTC moved to the 2026 Portfolio and VICR up from the Dip; Celestica (CLS) is new and leads the Dip. You took out BE, TER, COHR, ANET, SMCI, P, IREN, MSTR and EWY, whose runs you missed and whose options got too expensive; they stay only as read-through peers."),
+    ("Nvidia", "CFO Kress at UBS: growth plans 'completely still intact', 75% growth next fiscal year (Fox Business). After Huang's 11-hour House interview, lawmakers say he admitted some chips were diverted to China; the DOJ sent subpoenas but says Nvidia is not a target (Bloomberg, CNBC). Morgan Stanley moved its top chip pick to Broadcom (MarketWatch). Public Senate Banking hearing Thu Dec 3; 10-Q due Dec 4."),
+    ("Your book", "Wednesday: 12 of 41 rose. Leaders: CBRS +4.7% (Wedbush on its Nvidia deal), VICR +3.6%, IONQ +3.2%, VST +2.4% ($2.3B data-center venture, Bloomberg), HOOD +2.2%, CRWV +2.1%. Laggards: AMAT −4.2%, SNDK −4.1% (falling NAND prices), ASX −3.9%, KLAC −3.7%, LRCX −3.7%, CRDO −3.4%. MRVL beat and raised and closed +0.2% after a 6.7% drop at the open (Seeking Alpha)."),
+    ("Macro", "ADP +76K in November, roughly in line (Fox Business). ISM Manufacturing 55.4; JOLTS openings 7.74M, the most since May 2024 (CNBC). 10-year 5.09%; dollar at a 21-month high (WSJ); Citi now sees a January hike too (Reuters). Oil up on Gulf shipping attacks (WSJ). Bitcoin near $59K after its worst month in four years (Bloomberg). Jobs Dec 4, FOMC Dec 9, CPI Dec 10."),
 ]
 wk = Table([[Paragraph(f'<font name="DVB">{X(a)}</font>', S_SM), Paragraph(b, S_B)] for a, b in WKND], colWidths=[0.9 * inch, CW - 0.9 * inch])
 wk.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
@@ -563,7 +564,7 @@ for t in ALL:
 def tk(xs):
     return ", ".join(xs) if xs else "none"
 OPT = [
-    ("bad", "No new options right now", f"{len(blocked)} names: every 7–60 DTE expiry runs into their report (Rules 3 and 4): {tk(blocked)}."),
+    ("bad", "No new options right now", f"{len(blocked)} name" + ("" if len(blocked) == 1 else "s") + f": every 7–60 DTE expiry runs into " + ("its" if len(blocked) == 1 else "their") + f" report (Rules 3 and 4): {tk(blocked)}."),
     ("warn", "Open, with an earnings cutoff", f"{tk(windowed)}: expiries must end before each report; each stock page lists the allowed Fridays."),
 ]
 ot = Table([[Paragraph(f"<b>{X(a)}</b>", S_B), Paragraph(X(b), S_B)] for _, a, b in OPT], colWidths=[1.6 * inch, CW - 1.6 * inch])
@@ -587,14 +588,15 @@ story += [KeepTogether([Paragraph("Daily schedule (PT)", S_H2), sc]), PageBreak(
 
 # EDIT EACH MONTH (editorial: verified facts only)
 THEMES = [
-    ("Nvidia's ecosystem: demand strong, Washington risk high", "Dell's record $132B AI backlog and raised guidance (Bloomberg) and HP Inc.'s beat (MarketWatch) say AI demand is intact. But Nvidia faces CreditWatch Negative (Seeking Alpha), a Southeast Asia shipment pause (FT), the Shanghai Blackwell report (Bloomberg) and congressional testimony Dec 1 and Dec 3. Your Top 10 is built around Nvidia's ecosystem, so one Nvidia headline moves most of it.", "NVDA, SKHY, ASX, LYTE, HPE, DRAM, EWY, INTC, SMCI, EWT, NBIS"),
-    ("Memory: buybacks vs price cuts", "SK hynix doubled its daily buybacks and Korea's rescue fund may double (Bloomberg); DRAM +8.9% and Micron about +6% Monday (CNBC); SanDisk led the S&P Friday (+16%, Barron's), but GF Securities cut its 2027 DRAM price forecast (Seeking Alpha), BNP downgraded Micron on oversupply (Seeking Alpha) and Barron's says memory bears the brunt of AI pain. Nvidia is testing Kioxia racks as an alternative to Korean memory (Nikkei Asia).", "SKHY, DRAM, EWY, SNDK, P"),
-    ("Optics into Marvell and Credo (Dec 1)", "Optics led Friday's rebound (LYTE +14.6%, COHR +14.1%) and again Monday (COHR +8.4%, LYTE +6.8%). Wedbush says Applied Optoelectronics' hyperscaler deals show strong demand (Seeking Alpha). Marvell's call (Lumentum deal, custom silicon) and Credo's report Dec 1 set the tone; no options into either.", "LYTE, COHR, CRDO, MRVL, GLW, ANET, AVGO"),
-    ("AI credit: neoclouds and Oracle", "CoreWeave and Oracle credit-default swaps hit records; Oracle bonds yield about 9% (Seeking Alpha, Barron's). Morgan Stanley and MUFG launched a six-year $4.3B CoreWeave loan backed by its Meta contract, expected investment-grade (Bloomberg); CRWV +8.6%, IREN +9.4% Monday, but Barron's says the neoclouds still have debt hurdles. Chip sellers won't supply Nvidia GPUs to neoclouds lending capacity to Chinese firms (CNBC).", "CRWV, NBIS, NCLD, IREN, DOCN, ORCL"),
-    ("Asia: China's support pledge, Korea's hike, Taiwan tariffs", "China's chip index posted a record gain after Beijing's market-support pledge (CNBC). The Bank of Korea hiked but raised growth forecasts (CNBC). The US proposed 15% tariffs on Taiwan and Korea, with chips exempt (Barron's). Trump leads the TSMC Arizona groundbreaking Dec 4 (Bloomberg).", "EWY, EWT, ASX, SKHY, BABA"),
-    ("Rates: hikes priced, yields volatile", "Core PCE ran hot and GDP was revised up (FT); a Dec 9 hike is more than 90% priced and another in January about 63% (Fox Business). Yields fell midweek on a flight to safety, then rose Friday. Jobs Dec 4, FOMC Dec 9, CPI Dec 10 (Rule 3 days).", "All 49; most exposed: IONQ, CRWV, NBIS, CBRS, NOW, DDOG, SMCI"),
-    ("April 2027 calls: buy time, size small", "Most names screen Cheap on April volatility vs actual 60-day movement after the swings of the last month. Sized your way (2–5 contracts, $500–$2,000), the liquid, near-the-money picks are on pages 4–5. They ride through the Dec 1–3 hearings, the Dec 9 FOMC and January–February earnings.", "All 49"),
-    ("Consumer and Black Friday", "Thanksgiving online spending rose 10.4% to $7.1B (CNBC). Dick's beat and raised on a Foot Locker turnaround (WSJ). Adobe tallied a record $13.1B Black Friday online (+11%, CNBC), but store traffic was weak for athletic brands (Bloomberg) and DKS fell 8.4% Monday.", "AMZN, DKS"),
+    ("Nvidia in Washington", "Huang's House testimony (a diversion admission, DOJ subpoenas) and Thursday's Senate hearing are the main risk to your Top 10 (Bloomberg, CNBC). Nvidia's CFO says demand is intact and growth plans hold (Fox Business), but Chinese tech giants are reportedly moving 2027 budgets to domestic chips (Reuters via Seeking Alpha). One Nvidia headline still moves most of your book.", "NVDA, HPE, SKHY, LYTE, DRAM, AVGO, MRVL, ASX, EWT, CLS, VRT, CRWV, NBIS"),
+    ("Memory: tight DRAM, softer NAND", "Micron's CEO sees the memory shortage lasting through 2028 (WSJ) and Korea's chip exports pushed annual exports past $1 trillion (FT). But SanDisk's CEO played down falling NAND spot prices (Seeking Alpha) and NetApp says chip costs are squeezing its margins (Barron's).", "SKHY, DRAM, SNDK, LRCX"),
+    ("Networking after Marvell and Credo", "Marvell beat, guided Q4 to about $3.9B and lifted fiscal 2028 to above $22B; its CEO says customers moved to Ethernet for scale-up (CNBC), which favors Ethernet switching such as Celestica's. Credo beat but fell on a lower gross margin (Seeking Alpha). Broadcom reports Dec 9.", "MRVL, AVGO, CRDO, CLS, LYTE, GLW, APH, CSCO"),
+    ("Chip equipment and export curbs", "Proposed US curbs on ASML's China sales drew a rebuke from the Dutch prime minister (Bloomberg) and chip equipment fell Dec 2, although Applied Materials' CEO sees no change in top customers' behavior (Seeking Alpha).", "AMAT, LRCX, KLAC, ASX, EWT"),
+    ("AI credit: neoclouds and Oracle", "CoreWeave's $4.3B loan drew more than $8B of orders (Bloomberg) and Hut 8 signed an 18-year $7.2B AI lease (CNBC); Barron's says neocloud funding fears are fading. Oracle's bonds and credit-default swaps remain the stress gauge (Seeking Alpha, Barron's).", "CRWV, NBIS, NCLD, DOCN, ORCL"),
+    ("AI power", "Vistra's $2.3B West Texas data-center venture (Bloomberg), Vicor's hyperscaler patent license (Barron's) and SpaceX's plan for 4.3 GW of Bloom fuel cells (Bloomberg) show power is a bottleneck customers are paying for.", "VST, VICR, VRT, SPCX"),
+    ("Software after Salesforce and Snowflake", "Salesforce's Q4 guidance fell short (Seeking Alpha) while Snowflake's forecast was a blowout (MarketWatch); MongoDB fell despite a beat and raise. Usage-based software is rewarded, seat-based software questioned.", "NOW, DDOG, AKAM"),
+    ("Rates: above 5%", "The 10-year is above 5%, the dollar is at a 21-month high (WSJ), a Dec 9 hike is about 91% priced and Citi adds January (Reuters). Jobs Dec 4, FOMC Dec 9, CPI Dec 10 are Rule 3 days.", "All 41; most exposed: IONQ, CRWV, NBIS, CBRS, NOW, DDOG, CLS"),
+    ("April 2027 calls: buy time, size small", "Most names screen Cheap on April volatility vs actual 60-day movement. Sized your way (2–5 contracts, $500–$2,000), the liquid, near-the-money picks are on pages 4–5. They ride through the Dec 3 hearing, the Dec 9 FOMC and January–February earnings.", "All 41"),
 ]
 story.append(Paragraph("Market themes that can move your stocks", S_H1))
 for a, b, c in THEMES:
@@ -603,17 +605,13 @@ for a, b, c in THEMES:
 # Key dates
 # EDIT EACH MONTH (editorial: verified facts only)
 MACRO = [
-    ("2026-12-01", "all week", "AWS re:Invent (through Dec 4) and Nvidia GTC Washington (through Dec 3)", "r", ""),
-    ("2026-12-01", "7:00 AM", "ISM Manufacturing and JOLTS (not Rule 3 days)", "r", ""),
-    ("2026-12-01", "11:00 AM", "Huang's GTC keynote; closed-door House interview (time not set); Korea's November exports", "r", ""),
-    ("2026-12-01", "after close", "CrowdStrike (AKAM), NetApp (P, SNDK), MongoDB (DDOG) earnings", "r", ""),
-    ("2026-12-02", "after close", "Salesforce, Snowflake (NOW, DDOG) and Zscaler (AKAM) earnings", "r", ""),
-    ("2026-12-02", "all day", "HPE Discover Barcelona (Dec 2–3); Nvidia's general counsel before House committees", "r", ""),
-    ("2026-12-03", "TBD", "Senate Banking requested a public hearing with Huang (CNBC, Fox Business)", "r", ""),
+    ("2026-12-03", "7:00 AM", "Huang's public Senate Banking hearing (CNBC, Fox Business)", "r", ""),
+    ("2026-12-03", "7:00 AM", "ISM Services (not a Rule 3 day)", "r", ""),
+    ("2026-12-03", "all day", "HPE Discover Barcelona and Nvidia GTC Washington end", "r", ""),
     ("2026-12-04", "5:30 AM", "November jobs report", "m", "rule3"),
-    ("2026-12-04", "TBD", "TSMC Arizona groundbreaking with Trump (EWT, ASX, NVDA)", "r", ""),
+    ("2026-12-04", "TBD", "Nvidia 10-Q due (MarketWatch); TSMC Arizona groundbreaking with Trump (EWT, ASX)", "r", ""),
     ("2026-12-06", "all day", "NYSE and Nasdaq move to 23-hour trading (CNBC) → HOOD", "r", ""),
-    ("2026-12-07", "TBD", "Arista at the Wells Fargo tech conference", "r", ""),
+    ("2026-12-07", "TBD", "Arista at the Wells Fargo tech conference → CLS, AVGO, CRDO, MRVL", "r", ""),
     ("2026-12-09", "11:00 AM", "FOMC decision (hike ~91% priced)", "m", "rule3"),
     ("2026-12-10", "5:30 AM", "November CPI", "m", "rule3"),
     ("2026-12-15", "5:30 AM", "November PPI (one calendar lists this date; confirm)", "m", "rule3"),

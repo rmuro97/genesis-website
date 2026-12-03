@@ -1415,3 +1415,91 @@ _news("IREN", ["Nov 30: +9.4% with the neoclouds on CoreWeave's loan (Bloomberg)
 _news("P", ["Nov 30: +4.6% with the memory rally; read-through: NetApp reports Tue after the close and Wedbush expects another beat and raise (Seeking Alpha)"])
 _news("AKAM", ["Nov 30: +3.8% as cybersecurity rallied (Palo Alto +11%, CrowdStrike +8%); CrowdStrike reports Tue, Zscaler Wed after the close (Seeking Alpha)"])
 _news("NOW", ["Nov 30: −2.3%; Salesforce and Snowflake report Wed Dec 2 after the close (read-through); WSJ interviewed CEO McDermott on AI productivity"])
+
+
+# ---------------- DEC 2 LISTS (his words: "I took out companies that I missed the run and their contracts are too expensive now,
+# that way I can focus on companies that have room for growth"). 41 names. Added CLS; removed BE, TER, COHR, ANET, SMCI, P, IREN, MSTR, EWY. ----------------
+SEC_CLS = "https://www.sec.gov/Archives/edgar/data/1030894/000103089426000049/cls-20260930prcondensedfs.htm"
+S["CLS"] = dict(
+ name="Celestica", what="Builds AI data-center hardware for the largest cloud companies: networking switches it designs itself and AI compute racks.",
+ results="Q3 2026 (reported Oct 26): revenue $5.83B, up 83% y/y, above its $5.25–5.55B guidance; Connectivity & Cloud Solutions (CCS) $4.87B, +102%, including Hardware Platform Solutions of about $2.3B, +70%; Advanced Technology Solutions (ATS) $0.96B, +23%; record adjusted operating margin 8.5%; GAAP EPS $3.26, adjusted EPS $3.30 vs $2.88–3.08 guided (SEC 8-K).",
+ guide="Q4 2026: revenue $6.275–6.575B, adjusted EPS $3.37–3.57. Full-year 2026 raised to $21.0B revenue (+69%) and $11.55 adjusted EPS; free cash flow cut to $460M from $600M on working capital for 2027 growth. First 2027 outlook: revenue $40.0B (+90%), adjusted operating margin 9.0%, adjusted EPS $21.50 (SEC 8-K).",
+ capex="2026: $767M of property, plant and equipment Jan–Sep vs $107M a year earlier ($274M in Q3), per its cash-flow statement (SEC 8-K). 2027 plan: $1.5–2.0B. It completed a $3.45B share offering in 2026, partly to fund capex (SEC 8-K).",
+ partners=["Hyperscale cloud customers for AI networking switches and compute/storage racks", "Hardware Platform Solutions: its own-design switches and platforms", "ATS segment: aerospace and defense, industrial, health tech and capital equipment"],
+ catalysts=["Fell 12% to a new 52-week low of $172.56 on Nov 25, an 18% five-session slide (Seeking Alpha); closed Dec 2 at $229.88, 51% below its $472.40 high (Jun 2)",
+            "Q3 beat and raise (Oct 26): first 2027 outlook of $40.0B revenue and $21.50 adjusted EPS (SEC 8-K)",
+            "Bernstein cut its target to $340 from $495 (Nov 9, CNBC via TipRanks); completed a $3.45B share offering (SEC 8-K)",
+            "Next report: Q4 in late January (date not set); reads through from Arista, Broadcom, Dell and hyperscaler capex"],
+ macro="Hyperscaler AI capex, networking upgrade cycles (Broadcom, Arista), tariffs on Mexico/Asia manufacturing and the Canadian dollar.",
+ risks="Free cash flow under pressure as working capital builds (2026 outlook cut to $460M), customer concentration, dilution from the $3.45B offering, and any slowdown in hyperscaler spending (Seeking Alpha).",
+ src=[("SEC 8-K · Q3 2026 results, Q4 guidance and 2027 outlook", SEC_CLS),
+      ("Seeking Alpha · Celestica falls 12% to new 52-week low", SA + "4676598-celestica-falls-12-to-new-52-week-low")])
+S["CLS"]["profile"] = "Celestica (Toronto; NYSE and TSX: CLS) builds data-center infrastructure for the largest cloud companies through its Connectivity & Cloud Solutions segment: networking switches it designs itself (Hardware Platform Solutions) plus AI compute and storage systems built to customer designs. Its smaller Advanced Technology Solutions segment serves aerospace and defense, industrial, health tech and capital-equipment makers."
+
+_NOV24 = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["AMZN", "HPE", "SKHY", "LYTE", "SPCX", "NVDA", "AVGO", "LRCX", "DRAM", "MRVL"]),
+ ("portfolio", "2026 Portfolio", ["AMAT", "VICR", "CRDO", "SNDK", "CSCO", "INTC", "ARM", "ASX", "NBIS", "VRT", "KLAC", "APH", "EWT"]),
+ ("dips", "15–50% Dip", ["CLS", "VST", "HOOD", "DOCN", "NOW", "DDOG", "QCOM", "CBRS", "NCLD", "ORCL", "GLW", "IONQ", "CRWV", "AKAM", "BABA", "COIN", "CRCL", "DKS"]),
+]
+ETFS = (ETFS | {"EWT"}) - {"EWY"}
+_OLD24 = {t: lab for lab, ns in _NOV24.items() for t in ns}
+_LISTNOTE2 = _re.compile(r"Nov 24|your (?:new )?Top 10|your Top 5|^New on your lists|^Moved (?:up|down|from|to)|^#\d+ of your")
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _c = [x for x in S[_t].get("catalysts", []) if not _LISTNOTE2.search(x)]
+        _old = _OLD24.get(_t)
+        _here = f"your {_lab} (#{_i} of {len(_names)})"
+        if _old is None:
+            _note = f"New on your lists Dec 2: {_here}"
+        elif _old != _lab:
+            _note = f"Moved from the {_old} to {_here} Dec 2"
+        else:
+            _note = None
+        S[_t]["catalysts"] = ([_note] if _note else []) + _c[:4]
+
+
+# ---------------- DEC 3 EDITION NEWS (Dec 1–2, from the day's scans; his outlets) ----------------
+def _news2(t, items, srcs=()):
+    cats = S[t].get("catalysts", [])
+    head = [c for c in cats if c.startswith(("New on your lists", "Moved from the"))]
+    rest = [c for c in cats if c not in head]
+    S[t]["catalysts"] = head + list(items) + rest[: max(0, 4 - len(items))]
+    if srcs:
+        S[t]["src"] = list(srcs) + [s for s in S[t].get("src", []) if s not in srcs][: max(0, 4 - len(srcs))]
+
+_news2("AMZN", ["Dec 1–2: priced $13B of 0.75% convertible notes due 2030, converting at about $341 (Seeking Alpha); at re:Invent AWS launched its Ergo model and a Trainium3SR inference chip (Bloomberg) and put Anthropic's Claude agents in Bedrock (Seeking Alpha)"])
+_news2("HPE", ["HPE Discover Barcelona (Dec 2–3): expanded its rack-scale AI collaboration with AMD (Seeking Alpha) and launched agentic-AI tools with Nvidia (company release)"])
+_news2("SKHY", ["Micron's CEO told UBS (Dec 1) the memory shortage lasts through 2028 (WSJ); Korea's exports passed $1 trillion for the first time on chip demand (FT); SanDisk's CEO played down falling NAND spot prices Dec 2 (Seeking Alpha)"])
+_news2("LYTE", ["Marvell and Credo reported Dec 1: both beat, both fell after hours; Marvell recovered to close +0.2% Dec 2 while optics names slipped (Bloomberg, Barron's)"])
+_news2("SPCX", ["Nvidia's Vera Rubin space computer launches with SpaceX next year (CNBC); SpaceX filed for about 4.3 GW of Bloom fuel cells for a $24B Starbase compute site (Bloomberg); Mizuho reiterated Outperform (CNBC); it lost a Golden Dome interceptor contract (Bloomberg)"])
+_news2("NVDA", ["CFO Kress at UBS (Dec 1): growth plans 'completely still intact', 75% growth next fiscal year (Fox Business)",
+                "Lawmakers say Huang admitted under oath that some chips were diverted to China; the DOJ sent subpoenas but says Nvidia isn't a target (Bloomberg, CNBC); −3.0% Dec 2; public Senate Banking hearing Thu Dec 3"])
+_news2("AVGO", ["Mizuho kept Outperform but cut its target to $475 from $530 (CNBC); Barron's: its Dec 9 report matters more with Nvidia in Washington's crosshairs"])
+_news2("LRCX", ["−3.7% Dec 2 as chip equipment sold off after the Dutch prime minister called proposed US curbs on ASML's China sales 'extremely unwise' (Bloomberg)"])
+_news2("DRAM", ["Micron sees the memory shortage lasting through 2028 (WSJ), but DRAM fell 2.1% Dec 2 as SanDisk addressed falling NAND prices; 48% below its high"])
+_news2("MRVL", ["Reported Dec 1: adj. EPS $1.11 vs $1.09, revenue $3.16B; Q4 guide about $3.9B vs $3.75B consensus; FY2028 revenue above $22B; Lumentum close now targeted by end-2027 (Seeking Alpha)",
+                "Opened −6.7% Dec 2 but closed +0.2%; Morgan Stanley raised its target to $210"])
+_news2("AMAT", ["CEO Dickerson told UBS he sees no change in top customers' behavior (Seeking Alpha); −4.2% Dec 2 in the equipment selloff over US curbs on ASML (Bloomberg)"])
+_news2("VICR", ["Dec 1: licensed its Vertical Power Delivery patents to a major hyperscaler from Jan 1, 2027 (Seeking Alpha); Barron's says it puts AI-chip rivals on the defensive"])
+_news2("CRDO", ["Reported Dec 1: revenue $540.2M (+101.5%), EPS $1.36 vs $1.28; Q3 guide $645–655M; shares fell on a gross margin dipping to about 66% and customer concentration (Seeking Alpha); −3.4% Dec 2"])
+_news2("SNDK", ["CEO told UBS (Dec 2) not to focus on falling NAND spot prices; −4.1% (Seeking Alpha)"])
+_news2("INTC", ["−3.3% Dec 2 on a report of a delay at Musk's Terafab chip plant (Barron's); Tesla reportedly discussed having Intel make some AI chips (Seeking Alpha)"])
+_news2("ASX", ["−3.9% Dec 2 with Taiwan and chip equipment; Reuters (via Seeking Alpha): Tencent, Alibaba and ByteDance are shifting 2027 Nvidia budgets to domestic chips"])
+_news2("KLAC", ["−3.7% Dec 2 in the chip-equipment selloff over proposed US curbs on ASML (Bloomberg)"])
+_news2("NBIS", ["+8.7% Dec 1 after Nvidia's CFO said she sees no AI-spending peak (Barron's)"])
+_news2("VST", ["Dec 2: Vistra, Diamondback and Helix formed a joint venture for a $2.3B West Texas AI data-center campus with a 15-year power contract (Bloomberg, Seeking Alpha)"])
+_news2("HOOD", ["Weekend trading in stocks and ETFs from January (WSJ); Webull is following (Barron's)"])
+_news2("NOW", ["Salesforce's Q4 guidance fell short Dec 2 and NOW fell 2.8% after hours (Seeking Alpha); JPMorgan sees it benefiting from its AWS AI-agent partnership (Seeking Alpha)"])
+_news2("DDOG", ["Snowflake's blowout forecast Dec 2 (MarketWatch) sent DDOG up 2.3% after hours; MongoDB fell despite beating (Seeking Alpha)"])
+_news2("CBRS", ["Dec 1: Nvidia partnership (Nvidia handles prompt processing, Cerebras token generation) sent it up 17.3% (MarketWatch); +4.7% Dec 2 as Wedbush saw a bigger opportunity (Seeking Alpha)"])
+_news2("CRWV", ["Orders for its $4.3B loan topped $8B, so it sped up the sale (Bloomberg); +6.4% Dec 1 and +2.1% Dec 2"])
+_news2("NCLD", ["Hut 8's 18-year $7.2B AI lease (CNBC) and CoreWeave's oversubscribed loan lifted the neocloud basket Dec 1–2"])
+_news2("COIN", ["Bitcoin back near $59–60K after its worst month in four years (Bloomberg)"])
+# Dec 1 reports replace the pre-report results/guidance and the "reports Dec 1" previews
+for _t in ("MRVL", "CRDO"):
+    S[_t]["catalysts"] = [c for c in S[_t]["catalysts"] if "Reports Tue Dec 1" not in c]
+S["MRVL"]["results"] = "Fiscal Q3 2027 (reported Dec 1): revenue $3.16B, in line; adjusted EPS $1.11 vs $1.09 expected; data-center revenue up about 75% y/y (Seeking Alpha, Bloomberg)."
+S["MRVL"]["guide"] = "Fiscal Q4: revenue about $3.9B ±5% and adjusted EPS about $1.47, vs $3.75B and $1.37 expected. Fiscal 2028 revenue above $22B (raised from about $20B); targets closing the Lumentum deal by end of calendar 2027 (Seeking Alpha). Bloomberg: the forecast fell short of the highest estimates."
+S["CRDO"]["results"] = "Fiscal Q2 FY27 (reported Dec 1): revenue $540.2M, up 101.5% y/y, above estimates by $8.25M; non-GAAP EPS $1.36 vs $1.28 expected (Seeking Alpha)."
+S["CRDO"]["guide"] = "Fiscal Q3 revenue $645–655M, with more than 85% growth for fiscal 2027; gross margin dips to about 66% as its ZF Optics business ramps; analysts flagged customer concentration (Seeking Alpha)."

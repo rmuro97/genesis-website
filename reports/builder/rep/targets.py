@@ -178,6 +178,7 @@ T["STZ"] = [("Roth Capital", "Buy", 209, "Oct 7", "CNBC", CN + "2026/10/07/const
 T["P"] = [("Wedbush", "Outperform", 130, "Nov 19 (after Q3)", "Seeking Alpha", SA_ + "4674663-everpure-jumps-as-wedbush-praises-strong-earnings-earnings"),
           ("Piper Sandler", "", 162, "Sep 24 (from $133)", "Seeking Alpha", SA_ + "4646764-wall-street-raises-everpure-targets-after-upbeat-outlook"),
           ("Evercore ISI", "", 145, "Sep 24 (from $130)", "Seeking Alpha", SA_ + "4646764-wall-street-raises-everpure-targets-after-upbeat-outlook")]
+T["CLS"] = [("Bernstein", "", 340, "Nov 9 (from $495)", "CNBC via TipRanks", CN + "quotes/CLS")]
 T["ASX"] = [("BofA", "Buy", 48, "Jun 24 (from $36)", "CNBC via TipRanks", CN + "quotes/ASX")]
 # Nov 23: Huang reinstated — upgrades; SpaceX initiation
 T["NVDA"] = [("Melius Research", "Buy (upgraded)", 220, "Nov 23", "CNBC", CN + "2026/11/23/nvidia-has-reinstated-ceo-jensen-huang-analysts-upgraded-the-stock.html"),
