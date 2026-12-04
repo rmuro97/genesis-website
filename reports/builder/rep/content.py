@@ -1503,3 +1503,22 @@ S["MRVL"]["results"] = "Fiscal Q3 2027 (reported Dec 1): revenue $3.16B, in line
 S["MRVL"]["guide"] = "Fiscal Q4: revenue about $3.9B ±5% and adjusted EPS about $1.47, vs $3.75B and $1.37 expected. Fiscal 2028 revenue above $22B (raised from about $20B); targets closing the Lumentum deal by end of calendar 2027 (Seeking Alpha). Bloomberg: the forecast fell short of the highest estimates."
 S["CRDO"]["results"] = "Fiscal Q2 FY27 (reported Dec 1): revenue $540.2M, up 101.5% y/y, above estimates by $8.25M; non-GAAP EPS $1.36 vs $1.28 expected (Seeking Alpha)."
 S["CRDO"]["guide"] = "Fiscal Q3 revenue $645–655M, with more than 85% growth for fiscal 2027; gross margin dips to about 66% as its ZF Optics business ramps; analysts flagged customer concentration (Seeking Alpha)."
+
+
+# ---------------- DEC 4 LISTS (same 41 names, reordered): NBIS and INTC up to the Top 10; AVGO and LRCX back to the Portfolio; ORCL leads the Dip ----------------
+_DEC2 = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["AMZN", "HPE", "NVDA", "SPCX", "SKHY", "DRAM", "LYTE", "NBIS", "MRVL", "INTC"]),
+ ("portfolio", "2026 Portfolio", ["AVGO", "AMAT", "LRCX", "ASX", "KLAC", "ARM", "CRDO", "VICR", "VRT", "APH", "EWT", "CSCO", "SNDK"]),
+ ("dips", "15–50% Dip", ["ORCL", "CLS", "VST", "HOOD", "NOW", "DOCN", "DDOG", "QCOM", "CBRS", "NCLD", "GLW", "IONQ", "CRWV", "AKAM", "BABA", "COIN", "CRCL", "DKS"]),
+]
+_OLD2 = {t: lab for lab, ns in _DEC2.items() for t in ns}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = S[_t].get("catalysts", [])
+        if _OLD2.get(_t) != _lab:
+            _c = [x for x in _cats if not x.startswith(("Moved from the", "New on your lists"))]
+            S[_t]["catalysts"] = [f"Moved from the {_OLD2[_t]} to your {_lab} (#{_i} of {len(_names)}) Dec 4"] + _c[:4]
+        else:  # same list: refresh the position number in an existing Dec 2 note
+            S[_t]["catalysts"] = [_re.sub(r"\(#\d+ of \d+\) Dec 2$", f"(#{_i} of {len(_names)}) Dec 2", x) if x.startswith(("Moved from the", "New on your lists")) else x for x in _cats]
+            S[_t]["catalysts"] = [_re.sub(r"your 15–50% Dip \(#\d+ of 18\)", f"your 15–50% Dip (#{_i} of 18)", x) for x in S[_t]["catalysts"]]
