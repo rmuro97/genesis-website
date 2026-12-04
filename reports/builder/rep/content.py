@@ -1522,3 +1522,49 @@ for _key, _lab, _names in LISTS:
         else:  # same list: refresh the position number in an existing Dec 2 note
             S[_t]["catalysts"] = [_re.sub(r"\(#\d+ of \d+\) Dec 2$", f"(#{_i} of {len(_names)}) Dec 2", x) if x.startswith(("Moved from the", "New on your lists")) else x for x in _cats]
             S[_t]["catalysts"] = [_re.sub(r"your 15–50% Dip \(#\d+ of 18\)", f"your 15–50% Dip (#{_i} of 18)", x) for x in S[_t]["catalysts"]]
+
+
+# ---------------- DEC 4 EDITION NEWS (Dec 3–4, from the day's scans; his outlets). Dec 4 moves are intraday (midday) ----------------
+def _news3(t, items, srcs=()):
+    cats = S[t].get("catalysts", [])
+    head = [c for c in cats if c.startswith(("New on your lists", "Moved from the"))]
+    rest = [c for c in cats if c not in head]
+    S[t]["catalysts"] = head + list(items) + rest[: max(0, 4 - len(items))]
+    if srcs:
+        S[t]["src"] = list(srcs) + [s for s in S[t].get("src", []) if s not in srcs][: max(0, 4 - len(srcs))]
+
+_news3("AMZN", ["Dec 3: bought 120 more New Glenn launches from Blue Origin, from 2029, to put up 5,000+ next-gen Leo satellites (Bloomberg, CNBC); co-signed Big Tech's statement backing fast post-quantum encryption upgrades"])
+_news3("HPE", ["+4.1% Dec 3 as HPE Discover wrapped and money rotated into AI hardware (WSJ); held up better than Dell (−7%) in the Dec 4 selloff (Seeking Alpha)"])
+_news3("NVDA", ["Dec 3 Senate Banking hearing: Huang apologized for an affair and acknowledged chip smuggling; senators floated subpoenas for the board; Lutnick testifies Dec 17 (Bloomberg)",
+                "Dec 4: fell about 8% after Semafor reported its 10-Q will be delayed (no reason given) and the WSJ said OpenAI ended November about 20% below its revenue target (Bloomberg); Trump said he saw 'nothing criminal'"])
+_news3("SPCX", ["Tesla and SpaceX committees aim to announce a merger by Christmas; the exchange ratio is the key (CNBC); Bernstein reiterated Outperform with a $268 target on orbital data centers (CNBC, Dec 4)",
+                "Barron's: hit by OpenAI's sales slowdown Dec 4"])
+_news3("SKHY", ["+6.9% Dec 3 after Goldman upgraded Micron to Buy, seeing tight DRAM supply into 2027 (Barron's, CNBC)",
+                "Dec 4: its US unit Solidigm dropped a ~$45B New York NAND plant, citing a slowing NAND market and stalled US equipment licenses (Reuters via CNBC)"])
+_news3("DRAM", ["Goldman's Micron upgrade lifted it 6.2% Dec 3; Dec 4 Kioxia filed for a US listing with a ¥2.2T buyback, adding a US-listed memory rival (Barron's, Bloomberg)"])
+_news3("LYTE", ["STMicroelectronics agreed to buy silicon-photonics specialist PICadvanced (WSJ); Dec 4 its holdings fell hard: Coherent −11%, Lumentum −8%, Fabrinet −10% (Seeking Alpha)"])
+_news3("NBIS", ["+12.3% Dec 3, about +23% in five days (Seeking Alpha); Dec 4 fell about 11% after the WSJ's OpenAI revenue report hit the neoclouds (CNBC)"])
+_news3("MRVL", ["+4.9% Dec 3 on post-report upgrades (Seeking Alpha); Dec 4 fell about 5% with chips on the OpenAI report"])
+_news3("INTC", ["Dec 3: CFO Zinsner said some foundry customers are considering investing in Intel (Seeking Alpha); fell about 6% Dec 4 with chips"])
+_news3("AVGO", ["Barron's called it 'Nvidia without the drama' (Dec 3); Dec 4 fell about 8% because OpenAI is a custom-chip customer; reports Wed Dec 9 after the close"])
+_news3("AMAT", ["+3.9% Dec 3 as money rotated from Nvidia into equipment (WSJ); about −6% Dec 4"])
+_news3("LRCX", ["+5.9% Dec 3 on the rotation into equipment (WSJ); about −6% Dec 4; Solidigm's dropped NY NAND plant trims future NAND equipment orders (CNBC)"])
+_news3("KLAC", ["+5.0% Dec 3 with equipment (WSJ); about −5% Dec 4"])
+_news3("ARM", ["Fell about 9.5% Dec 4, among the hardest-hit chip names; parent SoftBank fell 7% in Asia on its OpenAI exposure (CNBC, Seeking Alpha)"])
+_news3("CRDO", ["Fell about 9% Dec 4 in the sector selloff; a Seeking Alpha author called it overdone"])
+_news3("VICR", ["Fell about 9% Dec 4, profit-taking after a five-day rally on its hyperscaler patent license (Seeking Alpha)"])
+_news3("CSCO", ["+7.5% Dec 3 in the cybersecurity rally after the NSA/CISA warning that AI threatens encryption (Barron's, Seeking Alpha); held flat Dec 4"])
+_news3("SNDK", ["+12.3% Dec 3 on Goldman's memory call; Dec 4 its NAND partner Kioxia filed for a US listing (Barron's)"])
+_news3("EWT", ["Foreign ownership of TSMC fell to about 68%, the lowest since 2005, and its ADR premium shrank (Bloomberg, Dec 4)"])
+_news3("ORCL", ["Dec 4: fell about 9% to below $100, its lowest since May 2023, with credit-default swaps at a record, on its OpenAI exposure (CNBC, Barron's); reports Dec 14"])
+_news3("CLS", ["Fell about 11% Dec 4 with AI hardware (Dell −7%); no company news; its $40B 2027 outlook is unchanged (Seeking Alpha)"])
+_news3("CRWV", ["Dec 3: cut pricing on its $4.3B loan as orders topped $10B (Bloomberg); Dec 4 fell about 12% as the neocloud most exposed to OpenAI (Barron's)"])
+_news3("CBRS", ["Fell about 15% Dec 4: as an OpenAI inference partner it is directly exposed to the WSJ's revenue report (Seeking Alpha)"])
+_news3("NCLD", ["Fell about 10% Dec 4 as the OpenAI report hit neocloud holdings (CNBC)"])
+_news3("IONQ", ["+20.3% Dec 3 after the NSA warned AI advances threaten encryption (Barron's); held gains Dec 4"])
+_news3("AKAM", ["+6.8% Dec 3 and about +5% Dec 4 on the encryption warning; Barron's: 'Encryption Panic Made It a Buy'"])
+_news3("COIN", ["Bitcoin hit a two-year low near $50K on fears that AI and quantum advances threaten crypto encryption (FT, WSJ); −9.9% Dec 3"])
+_news3("CRCL", ["−9.5% Dec 3 as the encryption warning hit digital-asset infrastructure (FT)"])
+_news3("HOOD", ["−2.9% Dec 3 and lower Dec 4 with crypto (WSJ)"])
+_news3("NOW", ["Salesforce's Q4 guidance fell short (Seeking Alpha); NOW −2.6% Dec 3"])
+_news3("DDOG", ["Snowflake raised its product-revenue outlook (Bloomberg, CNBC); DDOG +1.4% Dec 3"])

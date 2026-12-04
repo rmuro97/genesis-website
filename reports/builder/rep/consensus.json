@@ -15,15 +15,7 @@
   "status": "",
   "prior": null
  },
- "SKHY": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "LYTE": {
+ "NVDA": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -34,28 +26,12 @@
  "SPCX": {
   "ann": "Jan 19, 2027",
   "eps": "0.31.",
-  "n": "10",
+  "n": "9",
   "time": "",
   "status": "expected",
   "prior": null
  },
- "NVDA": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "AVGO": {
-  "ann": "Dec 09, 2026",
-  "eps": "3.45.",
-  "n": "10",
-  "time": "AMC",
-  "status": "expected",
-  "prior": "1.61."
- },
- "LRCX": {
+ "SKHY": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -71,71 +47,7 @@
   "status": "",
   "prior": null
  },
- "MRVL": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "AMAT": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "VICR": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "CRDO": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "SNDK": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "CSCO": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "INTC": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "ARM": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "ASX": {
+ "LYTE": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -151,7 +63,47 @@
   "status": "",
   "prior": null
  },
- "VRT": {
+ "MRVL": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "INTC": {
+  "ann": "Jan 28, 2027",
+  "eps": "0.15.",
+  "n": "12",
+  "time": "",
+  "status": "expected",
+  "prior": "0.04."
+ },
+ "AVGO": {
+  "ann": "Dec 09, 2026",
+  "eps": "3.45.",
+  "n": "11",
+  "time": "AMC",
+  "status": "expected",
+  "prior": "1.61."
+ },
+ "AMAT": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "LRCX": {
+  "ann": "Jan 27, 2027",
+  "eps": "2.34.",
+  "n": "9",
+  "time": "",
+  "status": "expected",
+  "prior": "1.27."
+ },
+ "ASX": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -167,13 +119,45 @@
   "status": "",
   "prior": null
  },
- "APH": {
+ "ARM": {
   "ann": "",
   "eps": null,
   "n": null,
   "time": "",
   "status": "",
   "prior": null
+ },
+ "CRDO": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "VICR": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "VRT": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "APH": {
+  "ann": "Jan 27, 2027",
+  "eps": "0.82.",
+  "n": "3",
+  "time": "",
+  "status": "expected",
+  "prior": "0.49."
  },
  "EWT": {
   "ann": "",
@@ -183,13 +167,37 @@
   "status": "",
   "prior": null
  },
- "CLS": {
+ "CSCO": {
   "ann": "",
   "eps": null,
   "n": null,
   "time": "",
   "status": "",
   "prior": null
+ },
+ "SNDK": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "ORCL": {
+  "ann": "Dec 14, 2026",
+  "eps": "1.56.",
+  "n": "10",
+  "time": "AMC",
+  "status": "expected",
+  "prior": "1.95."
+ },
+ "CLS": {
+  "ann": "Jan 27, 2027",
+  "eps": "3.46.",
+  "n": "3",
+  "time": "",
+  "status": "expected",
+  "prior": "1.8."
  },
  "VST": {
   "ann": "",
@@ -207,15 +215,15 @@
   "status": "",
   "prior": null
  },
- "DOCN": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
  "NOW": {
+  "ann": "Jan 27, 2027",
+  "eps": "0.62.",
+  "n": "14",
+  "time": "",
+  "status": "expected",
+  "prior": "0.52."
+ },
+ "DOCN": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -255,21 +263,13 @@
   "status": "",
   "prior": null
  },
- "ORCL": {
-  "ann": "Dec 14, 2026",
-  "eps": "1.56.",
-  "n": "10",
-  "time": "AMC",
-  "status": "expected",
-  "prior": "1.95."
- },
  "GLW": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+  "ann": "Jan 27, 2027",
+  "eps": "0.98.",
+  "n": "5",
   "time": "",
-  "status": "",
-  "prior": null
+  "status": "expected",
+  "prior": "0.72."
  },
  "IONQ": {
   "ann": "",
