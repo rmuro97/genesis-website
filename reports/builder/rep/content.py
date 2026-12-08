@@ -1570,3 +1570,14 @@ _news3("CRCL", ["−9.5% Dec 3 as the encryption warning hit digital-asset infra
 _news3("HOOD", ["−2.9% Dec 3 and −5.7% Dec 4 with crypto (WSJ)"])
 _news3("NOW", ["Salesforce's Q4 guidance fell short (Seeking Alpha); NOW −2.6% Dec 3"])
 _news3("DDOG", ["Snowflake raised its product-revenue outlook (Bloomberg, CNBC); DDOG +1.4% Dec 3"])
+
+
+# ---------------- DEC 8 TOP 10 REORDER (same 10 names): DRAM #3, LYTE #4, SKHY #5, SPCX #6, NBIS #7, MRVL #8, NVDA #9 ----------------
+_DEC4T = list(LISTS[0][2])
+LISTS = [("top5", "Top 10", ["AMZN", "HPE", "DRAM", "LYTE", "SKHY", "SPCX", "NBIS", "MRVL", "NVDA", "INTC"])] + LISTS[1:]
+for _i, _t in enumerate(LISTS[0][2], 1):
+    _j = _DEC4T.index(_t) + 1
+    _cats = list(S[_t].get("catalysts", []))
+    if _i != _j:
+        _cats = [f"Moved within your Top 10 to #{_i} of 10 (from #{_j}) Dec 8"] + _cats[:4]
+    S[_t]["catalysts"] = _cats
