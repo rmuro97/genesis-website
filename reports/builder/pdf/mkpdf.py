@@ -29,8 +29,8 @@ H = json.load(open(os.path.join(HERE, "hist.json")))
 PX = {t["ticker"]: t for t in P["tickers"]}
 MK = {m["key"]: m for m in P["market"]}
 # EDIT EACH MONTH: TODAY = the edition date (the Monday after the build Sunday); NEXT_SESSION = first trading day.
-TODAY = dt.date(2026, 12, 8)
-NEXT_SESSION = dt.date(2026, 12, 8)
+TODAY = dt.date(2026, 12, 9)
+NEXT_SESSION = dt.date(2026, 12, 14)
 LAST = max(dt.date.fromisoformat(r[-1][0]) for r in H.values())  # last official close in pdf/hist.json
 LIVE_AT = os.environ.get("LIVE_AT", "")  # intraday build: the last row in hist.json is a live, cross-checked price at this time, not a close
 PXLAB = (f"LIVE {LIVE_AT.replace(' PT', '')}" if LIVE_AT else f"CLOSE {LAST:%b} {LAST.day}").upper()
@@ -347,17 +347,17 @@ def box(flows, bg, pad=8, border=None):
 story += [Paragraph("MURO'S INVESTING ANALYSIS · MONTHLY REPORT", S_LAB), Spacer(1, 4),
           Paragraph(X(TITLE), S_T), Spacer(1, 2),
           Paragraph(X(EDITION), st("sub", fontName="DVB", fontSize=15, leading=19, textColor=ACC)), Spacer(1, 6),
-          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your Dec 8 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: AMZN, HPE, DRAM, LYTE, SKHY, SPCX, NBIS, MRVL, NVDA, INTC</b> (reordered Dec 8: DRAM up to #3, NVDA down to #9). <b>2026 Portfolio (15)</b> now led by Bloom Energy (BE, back on your lists), with IonQ (IONQ) moved up from the Dip. <b>15–50% Dip (19)</b> now led by Modexus Solutions (MOD, new; Samsung is reported to be nearing a ~$15B takeover), with IREN back. <b>Last week:</b> chips, optics and neoclouds fell 5–18% Friday after the WSJ reported OpenAI ended November about 20% below its revenue target and Semafor said Nvidia will delay its 10-Q (Bloomberg); November payrolls fell 6,000 (CNBC). <b>Monday</b> was a second AI selloff (S&amp;P 500 −1.02%, Nasdaq −1.49%): Nvidia confirmed material weaknesses in its controls (MarketWatch), Bernstein's Micron downgrade hit memory, Bloomberg Intelligence cut its neocloud capex outlook about 40%, and Tesla–SpaceX merger talks ended (CNBC). <b>Today, Tuesday, is your last clear day this week:</b> the Fed decides Wednesday (Broadcom reports that night), CPI is Thursday and Friday is Rule 2. <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (all {sum(len(n) for _, _, n in C.LISTS)} cross-checked on Nasdaq's end-of-day record and a second feed); IV checks use option quotes at that close. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
+          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your Dec 8 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: AMZN, HPE, DRAM, LYTE, SKHY, SPCX, NBIS, MRVL, NVDA, INTC</b> (reordered Dec 8: DRAM up to #3, NVDA down to #9). <b>2026 Portfolio (15)</b> now led by Bloom Energy (BE, back on your lists), with IonQ (IONQ) moved up from the Dip. <b>15–50% Dip (19)</b> now led by Modexus Solutions (MOD, new; Samsung is reported to be nearing a ~$15B takeover), with IREN back. <b>Last week:</b> chips, optics and neoclouds fell 5–18% Friday after the WSJ reported OpenAI ended November about 20% below its revenue target and Semafor said Nvidia will delay its 10-Q (Bloomberg); November payrolls fell 6,000 (CNBC). <b>Monday</b> was a second AI selloff (S&amp;P 500 −1.02%, Nasdaq −1.49%): Nvidia confirmed material weaknesses in its controls (MarketWatch), Bernstein's Micron downgrade hit memory, Bloomberg Intelligence cut its neocloud capex outlook about 40%, and Tesla–SpaceX merger talks ended (CNBC). <b>Tuesday</b> rebounded (S&amp;P 500 +0.48%, Nasdaq +0.84%) as software and cybersecurity rallied, while Nvidia slipped on a DOJ chip-smuggling case (WSJ, CNBC). <b>No trades Wednesday through Friday:</b> the Fed decides today (Broadcom reports tonight), CPI is Thursday and Friday is Rule 2; your next clear day is Mon Dec 14. <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (all {sum(len(n) for _, _, n in C.LISTS)} cross-checked on Nasdaq's end-of-day record and a second feed); IV checks use option quotes at that close. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
           Spacer(1, 5),
           Paragraph("Price targets: Nasdaq consensus (mean, low–high, buy/hold/sell count) for every name, plus named firm targets from your outlets. 2026 capex: spending to date from company SEC filings, with guidance from your outlets where companies give it. Charts show 3 months of daily closes, which shows each stock's trend and how far it has pulled back; the shaded band is the last month. Decision support, not advice. News facts come from CNBC, Bloomberg, Seeking Alpha and Fox Business, plus company releases and SEC filings. Consensus EPS is from Nasdaq. Earnings dates marked \"est.\" are not confirmed by the company.", S_M),
           ]
 # EDIT EACH MONTH (editorial: verified facts only)
 WEEK = [
-    ("Tue Dec 8", "ok", "Clear for trading, and the last clear day this week (Fed meeting day 1 only). SpaceX lockup expires; 10-year auction 10:00 AM. No new AVGO options (it reports Dec 9). Anything opened today rides through the Fed and CPI."),
-    ("Wed Dec 9", "bad", "No new trades: FOMC decision at 11:00 AM (Rule 3); Nvidia's 10-Q deadline. Broadcom reports after the close (AVGO, MRVL, CRDO, CLS, GLW, APH, LYTE)."),
-    ("Thu Dec 10", "bad", "No new trades: November CPI at 5:30 AM (Rule 3). Ciena reports before the open (LYTE, GLW); Huang at a classified House Intelligence hearing."),
-    ("Fri Dec 11", "bad", "No new trades: a Friday (Rule 2). Government-funding deadline."),
-    ("Mon Dec 14", "ok", "Clear for trading. First AVGO buy day after its report. No new ORCL options (it reports after the close)."),
+    ("Wed Dec 9", "bad", "No new trades: FOMC decision at 11:00 AM, a 25 bp hike ~95% priced (Rule 3); Nvidia's 10-Q deadline. Broadcom and Adobe report after the close (AVGO, MRVL, CRDO, CLS, GLW, APH, CSCO, LYTE; NOW, DDOG)."),
+    ("Thu Dec 10", "bad", "No new trades: November CPI at 5:30 AM (Rule 3). Ciena reports before the open (LYTE, GLW); Huang at a classified House hearing; Costco after the close."),
+    ("Fri Dec 11", "bad", "No new trades: a Friday (Rule 2). Government-funding deadline; Nasdaq-100 reconstitution."),
+    ("Mon Dec 14", "ok", "Clear for trading: your next buy day. First AVGO buy day after its report. No new ORCL options (it reports after the close)."),
+    ("Tue Dec 15", "bad", "No new trades: November PPI at 5:30 AM (Rule 3; one calendar lists this date, so confirm)."),
 ]
 TONE = {"ok": (OK, OKBG), "bad": (BAD, BADBG), "warn": (WARN, WARNBG)}
 
@@ -497,15 +497,15 @@ story += [PageBreak(), Paragraph("April 2027 calls: 2–5 contracts for $500 to 
                     + "Rows marked thin trade little: you would give up much of the premium to the bid/ask spread. Option quotes are Nasdaq delayed prices at the last close; recheck live before buying (the morning analysis in chat reruns this screen every trading day). Decision support, not advice.", S_M)]
 
 story += [PageBreak(), Paragraph("Market backdrop", S_H1),
-          box([Paragraph("<font color=\"#13804a\"><b>What held up.</b></font> Amazon rose Monday while the Nasdaq fell 1.5%: Stifel started it at Buy with a $325 target and TD Cowen raised its target to $360 (CNBC, MarketWatch). Coinbase gained 7.9% as bitcoin rebounded from a near three-year low (CNBC), and Cisco, Akamai and Datadog held up. Tuesday morning futures firmed as Nvidia bounced after a four-day, ~16.5% slide (Bloomberg, Seeking Alpha). Bernstein's Mark Newman sees little evidence of AI spending being pushed out (Seeking Alpha), and Micron's bigger buybacks start Dec 9 (Barron's). <font color=\"#b42318\"><b>Headwinds.</b></font> Monday closed S&amp;P 500 7,222.54 (−1.02%), Nasdaq 23,826.04 (−1.49%), Dow 50,420.61 (−0.67%): Nvidia fell 5.7% after confirming material weaknesses in its controls behind the delayed 10-Q, with a filing deadline on Fed day; UBS cut its target to $170 (MarketWatch, CNBC). Bernstein cut Micron to Market Perform on a DRAM/NAND price peak in 6–12 months, sinking SanDisk 11.4% (CNBC, Barron's). Bloomberg Intelligence cut its neocloud capex outlook about 40% (Bloomberg). The Taiex fell 4.2% on Nvidia's shipment review (Bloomberg). AI power sold off (Vertiv −8.8%, Bloom about −9%) after JPMorgan cut GE Vernova on peaking power orders (CNBC). Samsung is reported to be nearing a ~$15B deal for cooling maker Modexus (Bloomberg). Federal funding runs out Fri Dec 11.", S_B)], WARNBG),
+          box([Paragraph("<font color=\"#13804a\"><b>What held up.</b></font> Amazon rose Monday while the Nasdaq fell 1.5%: Stifel started it at Buy with a $325 target and TD Cowen raised its target to $360 (CNBC, MarketWatch). Coinbase gained 7.9% as bitcoin rebounded from a near three-year low (CNBC), and Cisco, Akamai and Datadog held up. Tuesday closed S&amp;P 500 7,257.08 (+0.48%), Nasdaq 24,026.10 (+0.84%), Dow 50,738.80 (+0.63%), snapping a three-day slide, as software and cybersecurity led (Microsoft +4%, CrowdStrike ~+5%, Okta +10%; CNBC); Cisco led the Dow (MarketWatch). After the close, Synopsys rose 8% on a strong guide (CNBC). Bernstein's Mark Newman sees little evidence of AI spending being pushed out (Seeking Alpha), and Micron's bigger buybacks start Dec 9 (Barron's). <font color=\"#b42318\"><b>Headwinds.</b></font> Monday closed S&amp;P 500 7,222.54 (−1.02%), Nasdaq 23,826.04 (−1.49%), Dow 50,420.61 (−0.67%): Nvidia fell 5.7% after confirming material weaknesses in its controls behind the delayed 10-Q, with a filing deadline on Fed day; UBS cut its target to $170 (MarketWatch, CNBC). Bernstein cut Micron to Market Perform on a DRAM/NAND price peak in 6–12 months, sinking SanDisk 11.4% (CNBC, Barron's). Bloomberg Intelligence cut its neocloud capex outlook about 40% (Bloomberg). The Taiex fell 4.2% on Nvidia's shipment review (Bloomberg). AI power sold off (Vertiv −8.8%, Bloom about −9%) after JPMorgan cut GE Vernova on peaking power orders (CNBC). Samsung is reported to be nearing a ~$15B deal for cooling maker Modexus (Bloomberg). On Tuesday the DOJ charged a Chinese executive with helping Megaspeed divert Nvidia chips to China (WSJ), and Lululemon fell about 7% after hours on its outlook (CNBC). Federal funding runs out Fri Dec 11.", S_B)], WARNBG),
           Spacer(1, 6)]
 spx, comp, y10, y30, btc = MK["SPX"], MK["COMP"], MK["US10Y"], MK["US30Y"], MK["BTC"]
 # EDIT EACH MONTH (editorial: verified facts only; the Headwind box above too)
-TILES = [("FED FUNDS", "3.75–4.00%", "Dec 9: 25 bp hike ~95% priced", BAD),
+TILES = [("FED FUNDS", "3.75–4.00%", "Decision today: 25 bp hike ~95% priced", BAD),
          ("CORE PCE (OCT)", "3.3% y/y", "vs 3.2% expected; headline 3.8% (FT, Fox Business)", BAD),
          ("NOV PAYROLLS", "−6K", "vs +86K expected; unemployment 4.0% (CNBC)", WARN),
-         ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · " + ("live" if LIVE_AT else f"{LAST:%a} close") + " · fell after the jobs miss", WARN),
-         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · material weaknesses; 10-Q due Dec 9", INK),
+         ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · " + ("live" if LIVE_AT else f"{LAST:%a} close") + " · up 2 bp Tuesday before the Fed", WARN),
+         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · 10-Q due today; DOJ Megaspeed case", INK),
          ("S&P 500", f"{spx['price']:,.0f}", f"{spx['chg']:+.2f}% " + ("live" if LIVE_AT else f"{LAST:%a}") + f" · Nasdaq {comp['chg']:+.2f}%", INK),
          ("BITCOIN", f"${btc['price']:,.0f}", ("live" if LIVE_AT else f"{LAST:%a} close") + " · near a three-year low Dec 5 (CNBC)", INK),
          ("NEXT BIG EVENTS", "Dec 9–17", "FOMC & AVGO Dec 9 · CPI & Ciena Dec 10 · ORCL Dec 14 · Micron & Lutnick Dec 17", INK)]
@@ -527,17 +527,17 @@ story += [tt, PageBreak()]
 story += [Paragraph(f"{NEXT_SESSION:%A} {fmt_d(NEXT_SESSION, False)} game plan", S_H1),
           Paragraph("What changed last week, what you can and can't trade, and when the system reports in. Facts from CNBC, Bloomberg, Seeking Alpha, Barron's, MarketWatch and Fox Business, plus company releases; " + ("prices are live (" + LIVE_AT + ")." if LIVE_AT else f"prices are {LAST:%A}'s official closes."), S_M), Spacer(1, 6)]
 WKND = [
-    ("Rules", "<b>Today, Tue Dec 8, is your only clear day until Mon Dec 14</b>: Wed Dec 9 is out (FOMC), Thu Dec 10 is out (CPI) and Fri Dec 11 is a Friday. Later Rule 3 days: Dec 15 (PPI), Dec 23 (PCE); markets closed Dec 25 and Jan 1. No new options held into reports: AVGO (Dec 9), ORCL (Dec 14). IV is rising into the Fed, so small size and defined risk. Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket."),
-    ("Your lists", "<b>Dec 8, 44 names.</b> Top 10 reordered: AMZN, HPE, DRAM, LYTE, SKHY, SPCX, NBIS, MRVL, NVDA, INTC. 2026 Portfolio (15): Bloom Energy back on top, IonQ up from the Dip. 15–50% Dip (19): Modexus (MOD) new at #1, IREN back. BE and IREN were among the names you removed Dec 2; TER, COHR, ANET, SMCI, P, MSTR and EWY stay off (read-through only)."),
-    ("Nvidia", "Monday: confirmed material weaknesses in its controls; the 10-Q deadline is Wednesday and Semafor says the board is weighing a further delay (Seeking Alpha). Its general counsel's testimony contradicted Huang; Huang faces a classified House Intelligence hearing Thursday (MarketWatch). An investor sued the board; UBS cut its target to $170 (Bloomberg, CNBC). A clean filing would remove one overhang."),
-    ("Your book", "Monday: 33 of 41 fell. SNDK −11.4%, VRT −8.8%, CLS −8.0%, NBIS −7.8%, CRDO −7.1%, CBRS −6.7%, DRAM −6.3%, NVDA −5.7%; COIN +7.9%, CRCL +1.9%, BABA +1.3%, CSCO +1.1%, AMZN +0.3%. Tuesday early: DDOG, NOW, CSCO, HPE and AKAM up; CRDO, IONQ, SNDK and BE down."),
-    ("Macro", "Fed decision Wed 11:00 AM PT, a 25 bp hike ~95% priced; CPI Thu 5:30 AM PT. The 10-year is about 5.0%. Bitcoin about $46K after a near three-year low near $40.9K Saturday (CNBC). Federal funding expires Fri Dec 11 (shutdown risk from Dec 12)."),
+    ("Rules", "<b>No new trades Wed Dec 9 through Fri Dec 11</b>: FOMC today, CPI Thursday, Friday is Rule 2. <b>Next clear day: Mon Dec 14</b> (ORCL reports after the close: no new ORCL options); Tue Dec 15 is PPI (Rule 3). Later: PCE Dec 23; markets closed Dec 25 and Jan 1. AVGO becomes buyable again Mon Dec 14, after its report. Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket."),
+    ("Your lists", "<b>Dec 8, 44 names.</b> Top 10 reordered: AMZN, HPE, DRAM, LYTE, SKHY, SPCX, NBIS, MRVL, NVDA, INTC. 2026 Portfolio (15): Bloom Energy back on top, IonQ up from the Dip. 15–50% Dip (19): Modexus (MOD) new at #1, IREN back. TER, COHR, ANET, SMCI, P, MSTR and EWY stay off (read-through only)."),
+    ("Nvidia", "Monday it confirmed material weaknesses in its controls (−5.7%); UBS cut its target to $170 (MarketWatch, CNBC). Tuesday the DOJ charged a Chinese executive with helping Megaspeed divert Nvidia chips to China; none of the accused work for Nvidia (WSJ). The 10-Q is due today and the board is weighing a further delay (Seeking Alpha); Huang faces a classified House hearing Thursday (MarketWatch)."),
+    ("Your book", "Monday: 33 of 41 fell (SNDK −11.4%, VRT −8.8%, CLS −8.0%, NBIS −7.8%; COIN +7.9%). Tuesday: 28 of 44 rose. MOD +8.2%, DDOG +8.2%, HPE +7.3%, AKAM +6.0%, CSCO +5.8%, SPCX +5.4% on lockup day; CRDO −4.4%, BE −3.4%, CBRS −2.1%, NVDA −0.8%."),
+    ("Macro", "Fed decision today 11:00 AM PT (press conference 11:30), a 25 bp hike ~95% priced; CPI Thu 5:30 AM PT. The 10-year closed about 5.02%. Q3 productivity rose 4.9% with unit labor costs −2%. The House votes today on a stopgap before Friday's funding deadline. Bitcoin about $47.5K."),
 ]
 wk = Table([[Paragraph(f'<font name="DVB">{X(a)}</font>', S_SM), Paragraph(b, S_B)] for a, b in WKND], colWidths=[0.9 * inch, CW - 0.9 * inch])
 wk.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
                         ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
                         ("BACKGROUND", (0, 0), (-1, 0), OKBG), ("LINEBEFORE", (0, 0), (0, 0), 3, OK)]))
-story += [Paragraph("Last week in review", S_H2), wk, Spacer(1, 8)]
+story += [Paragraph("This week so far", S_H2), wk, Spacer(1, 8)]
 
 # Tuesday's biggest movers on his lists, from official closes
 mv = sorted(((t, ST[t]["day"]) for _, _, ns in C.LISTS for t in ns), key=lambda x: x[1])
@@ -555,6 +555,9 @@ ALL = [t for _, _, ns in C.LISTS for t in ns]
 blocked, windowed, cheap = [], [], []
 for t in ALL:
     tone, _ = rule_note(t, earn_info(t))
+    _ei = earn_info(t)
+    if _ei["nxt"] and _ei["nxt"] < NEXT_SESSION:
+        continue  # reports before the next clear day: buyable again after its report
     if tone == "bad" or IVF[t]["verdict"] == "Blocked":
         blocked.append(t)
     elif tone == "warn":
@@ -596,8 +599,8 @@ THEMES = [
     ("Encryption and quantum", "The NSA/CISA warning that AI advances threaten encryption, backed by Amazon, Google, Microsoft and others, lifted cybersecurity and quantum stocks and sank bitcoin to a two-year low (CNBC, Barron's, WSJ).", "AKAM, CSCO, IONQ (up) · COIN, CRCL, HOOD (down)"),
     ("Software after Salesforce and Snowflake", "Salesforce's Q4 guidance fell short (Seeking Alpha) while Snowflake raised its outlook (Bloomberg, CNBC). Usage-based software is rewarded; seat-based software is questioned.", "NOW, DDOG, AKAM"),
     ("Rates: the jobs miss vs the Fed", "Payrolls fell 6,000 and the 10-year fell to about 5.0%, but claims were the lowest since 1969 and Fed officials signal a Dec 9 hike anyway. FOMC Dec 9 and CPI Dec 10 are Rule 3 days.", "All 44; most exposed: IONQ, CRWV, NBIS, CBRS, NOW, DDOG, CLS"),
-    ("AI cooling and power: a takeover vs a selloff", "Samsung is reported to be nearing a ~$15B deal for Modexus (Bloomberg), a high price that Bloomberg says shows a heated race for AI cooling, yet AI power sold off Monday (Vertiv −8.8%, Bloom −9%) after JPMorgan cut GE Vernova on peaking power orders (CNBC).", "MOD, VRT, BE, VICR, VST"),
-    ("April 2027 calls: buy the dip, size small", "The selloff has moved in-budget strikes closer to the money on many names. Sized your way (2–5 contracts, $500–$2,000), the liquid picks are on pages 4–5. They ride through the Dec 9 FOMC, Dec 10 CPI, Dec 17 Micron and January–February earnings.", "All 44"),
+    ("AI cooling and power: a takeover vs a selloff", "Samsung is reported to be nearing a ~$15B deal for Modexus (Bloomberg), a high price that Bloomberg says shows a heated race for AI cooling, yet AI power sold off Monday (Vertiv −8.8%, Bloom −9%) after JPMorgan cut GE Vernova on peaking power orders (CNBC). Seeking Alpha estimates the Modexus deal at $265–275 a share, unsigned (MOD closed $204.57 Tuesday).", "MOD, VRT, BE, VICR, VST"),
+    ("April 2027 calls: buy the dip, size small", "The selloff has moved in-budget strikes closer to the money on many names. Sized your way (2–5 contracts, $500–$2,000), the liquid picks are on pages 4–5. Next buy day is Mon Dec 14; they ride through the Dec 9 FOMC, Dec 10 CPI, Dec 17 Micron and January–February earnings.", "All 44"),
 ]
 story.append(Paragraph("Market themes that can move your stocks", S_H1))
 for a, b, c in THEMES:
@@ -606,10 +609,9 @@ for a, b, c in THEMES:
 # Key dates
 # EDIT EACH MONTH (editorial: verified facts only)
 MACRO = [
-    ("2026-12-06", "all day", "NYSE and Nasdaq move to 23-hour trading (CNBC) → HOOD", "r", ""),
-    ("2026-12-07", "TBD", "Arista at the Wells Fargo tech conference → CLS, AVGO, CRDO, MRVL", "r", ""),
     ("2026-12-09", "11:00 AM", "FOMC decision (a hike was ~92% priced before payrolls)", "m", "rule3"),
     ("2026-12-09", "after close", "Adobe earnings → NOW, DDOG", "r", ""),
+    ("2026-12-09", "TBD", "Nvidia 10-Q deadline; House vote on a stopgap funding bill", "r", ""),
     ("2026-12-10", "5:30 AM", "November CPI", "m", "rule3"),
     ("2026-12-10", "TBD", "Ciena earnings → LYTE, GLW, CRDO, MRVL", "r", ""),
     ("2026-12-11", "all day", "Government-funding deadline (CNBC)", "r", ""),

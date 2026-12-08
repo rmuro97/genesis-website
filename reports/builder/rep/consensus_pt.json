@@ -38,8 +38,8 @@
  "NVDA": {
   "lowPriceTarget": 130.0,
   "highPriceTarget": 350.0,
-  "priceTarget": 229.74,
-  "buy": 33,
+  "priceTarget": 228.55,
+  "buy": 34,
   "sell": 1,
   "hold": 9
  },
@@ -127,7 +127,7 @@
   "lowPriceTarget": 187.0,
   "highPriceTarget": 376.0,
   "priceTarget": 300.76,
-  "buy": 14,
+  "buy": 15,
   "sell": 1,
   "hold": 3
  },
@@ -272,7 +272,7 @@
  "CRWV": {
   "lowPriceTarget": 39.0,
   "highPriceTarget": 200.0,
-  "priceTarget": 106.54,
+  "priceTarget": 105.18,
   "buy": 20,
   "sell": 3,
   "hold": 7
@@ -280,7 +280,7 @@
  "COIN": {
   "lowPriceTarget": 85.0,
   "highPriceTarget": 330.0,
-  "priceTarget": 183.15,
+  "priceTarget": 178.85,
   "buy": 18,
   "sell": 3,
   "hold": 6
@@ -288,7 +288,7 @@
  "CRCL": {
   "lowPriceTarget": 34.0,
   "highPriceTarget": 243.0,
-  "priceTarget": 98.21,
+  "priceTarget": 99.17,
   "buy": 13,
   "sell": 2,
   "hold": 6

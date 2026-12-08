@@ -1624,3 +1624,33 @@ for _t in ("BE", "IREN"):
     _c = S[_t]["catalysts"]
     _h = [x for x in _c if x.startswith("Back on your lists")]
     S[_t]["catalysts"] = _h + [x for x in _c if x not in _h][:4]
+
+# ---------------- DEC 9 EDITION NEWS (Dec 7–8, from the day's scans; his outlets) ----------------
+_news3("MOD", ["Dec 8: +8.2% to $204.57; Seeking Alpha estimates the reported Samsung deal at $265–275 a share, unsigned, with $142–148 downside if talks collapse"])
+_news3("AMZN", ["Dec 8: Stifel started it at Buy with a $325 target and a top pick, seeing AWS growth accelerate to 42% in 2027 (CNBC); TD Cowen raised its target to $360 Dec 7 (CNBC); +1.6% Dec 8"])
+_news3("HPE", ["Dec 8: +7.3% with Super Micro, which said it 'has never been a target' of the DOJ chip-smuggling probe (CNBC); no HPE news"])
+_news3("NVDA", ["Dec 7: −5.7% after confirming material weaknesses in its controls; UBS cut its target to $170 (MarketWatch, CNBC). Dec 8: the DOJ charged a Chinese executive with helping Megaspeed divert Nvidia chips to China; none of the accused work for Nvidia (WSJ). 10-Q due Dec 9"])
+_news3("SPCX", ["Dec 7: Tesla merger talks ended over valuation (WSJ, Bloomberg). Dec 8: +5.4% on lockup-expiry day (~797.6M shares); Wolfe reiterated Outperform (CNBC)"])
+_news3("SKHY", ["Dec 7: −5.8% after Bernstein cut Micron to Market Perform on a memory price peak in 6–12 months (CNBC); Dec 8 +2.5% as Micron's bigger buybacks near (MarketWatch)"])
+_news3("DRAM", ["Dec 7: −6.3% on Bernstein's Micron downgrade (CNBC); Micron's stepped-up buybacks start Dec 9 and it reports Dec 17 (Barron's)"])
+_news3("SNDK", ["Dec 7: −11.4%, the S&P 500's worst, on Bernstein's memory call (Barron's)"])
+_news3("NBIS", ["Dec 7: −7.8% after Bloomberg Intelligence cut its neocloud capex outlook ~40% (Bloomberg); Dec 8: Cloudflare partnership on AI security and traffic (Seeking Alpha)"])
+_news3("CRWV", ["Dec 7: Jane Street put another $3B in at $60 a share, funding its backlog through 2027, but it also filed a shelf (Bloomberg, WSJ)"])
+_news3("ORCL", ["Citi cut its target to $270 from $330 but expects stable results and reaffirmed guidance (Seeking Alpha); reports Mon Dec 14 after the close"])
+_news3("DDOG", ["Dec 8: +8.2% with the software rebound (Seeking Alpha); presents at Barclays Dec 9, Adobe reports that night"])
+_news3("CSCO", ["Dec 8: +5.8%, leading the Dow in the cybersecurity rally (MarketWatch)"])
+_news3("AKAM", ["Dec 8: +6.0% as cybersecurity rallied (Okta +10%, CrowdStrike +6%; CNBC, Seeking Alpha)"])
+_news3("CRDO", ["Dec 8: −4.4%, extending its post-report slide on customer-concentration worries (Seeking Alpha)"])
+_news3("ARM", ["Dec 8: Synopsys rose 8%+ after hours on a strong guide, a chip-design demand signal (CNBC)"])
+_news3("VRT", ["Dec 7: −8.8% as AI power sold off after JPMorgan cut GE Vernova on peaking power orders (CNBC); +2.3% Dec 8"])
+_news3("DKS", ["Dec 8: Lululemon fell about 7% after hours on its Q4 outlook (CNBC); Academy Sports raised its outlook (MarketWatch)"])
+for _t in ("MOD", "BE", "IREN"):
+    _c = S[_t]["catalysts"]
+    _h = [x for x in _c if x.startswith(("Back on your lists", "New on your lists"))]
+    S[_t]["catalysts"] = _h + [x for x in _c if x not in _h][:4]
+for _key, _lab, _names in LISTS:
+    for _t in _names:
+        _c = S[_t].get("catalysts", [])
+        _h = [x for x in _c if x.startswith(("Moved within", "Back on your lists", "New on your lists", "Moved from the"))]
+        _h = sorted(_h, key=lambda x: 0 if "Dec 8" in x else 1)
+        S[_t]["catalysts"] = _h + [x for x in _c if x not in _h][: max(1, 5 - len(_h))]
