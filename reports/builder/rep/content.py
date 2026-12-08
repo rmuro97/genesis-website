@@ -1572,12 +1572,55 @@ _news3("NOW", ["Salesforce's Q4 guidance fell short (Seeking Alpha); NOW −2.6%
 _news3("DDOG", ["Snowflake raised its product-revenue outlook (Bloomberg, CNBC); DDOG +1.4% Dec 3"])
 
 
-# ---------------- DEC 8 TOP 10 REORDER (same 10 names): DRAM #3, LYTE #4, SKHY #5, SPCX #6, NBIS #7, MRVL #8, NVDA #9 ----------------
-_DEC4T = list(LISTS[0][2])
-LISTS = [("top5", "Top 10", ["AMZN", "HPE", "DRAM", "LYTE", "SKHY", "SPCX", "NBIS", "MRVL", "NVDA", "INTC"])] + LISTS[1:]
-for _i, _t in enumerate(LISTS[0][2], 1):
-    _j = _DEC4T.index(_t) + 1
-    _cats = list(S[_t].get("catalysts", []))
-    if _i != _j:
-        _cats = [f"Moved within your Top 10 to #{_i} of 10 (from #{_j}) Dec 8"] + _cats[:4]
-    S[_t]["catalysts"] = _cats
+# ---------------- DEC 8 LISTS (44 names): Top 10 reordered; Portfolio 15 (BE back, leads it; IONQ up from the Dip); Dip 19 (MOD new, leads it; IREN back) ----------------
+_DEC4L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["AMZN", "HPE", "DRAM", "LYTE", "SKHY", "SPCX", "NBIS", "MRVL", "NVDA", "INTC"]),
+ ("portfolio", "2026 Portfolio", ["BE", "LRCX", "AVGO", "AMAT", "CRDO", "ARM", "ASX", "KLAC", "VICR", "VRT", "APH", "EWT", "IONQ", "SNDK", "CSCO"]),
+ ("dips", "15–50% Dip", ["MOD", "ORCL", "CLS", "CBRS", "AKAM", "NOW", "HOOD", "DOCN", "DDOG", "QCOM", "IREN", "NCLD", "VST", "GLW", "CRWV", "COIN", "CRCL", "BABA", "DKS"]),
+]
+_OLD4 = {t: (lab, i) for lab, ns in _DEC4L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        if _t not in S:
+            continue  # new names get their entry below
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(("Moved within", "In your Top 5"))]
+        if _t not in _OLD4:
+            _cats = [x for x in _cats if not x.startswith(("Moved from the", "New on your lists"))]
+            _cats = [f"Back on your lists Dec 8: {_lab} #{_i} of {len(_names)} (you had removed it Dec 2)"] + _cats[:4]
+        elif _OLD4[_t][0] != _lab:
+            _cats = [x for x in _cats if not x.startswith(("Moved from the", "New on your lists"))]
+            _cats = [f"Moved from the {_OLD4[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 8"] + _cats[:4]
+        elif _OLD4[_t][1] != _i:
+            _cats = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD4[_t][1]}) Dec 8"] + _cats[:4]
+        S[_t]["catalysts"] = _cats
+
+# ---------------- DEC 8: MOD (Modexus Solutions) new; BE and IREN back with fresh news ----------------
+SEC_MOD = "https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm"
+S["MOD"] = dict(
+ name="Modexus Solutions", what="Thermal management: cooling systems for AI data centers plus commercial HVAC and refrigeration (formerly Modine).",
+ results="Fiscal Q2 2027 (quarter to Sep 30, reported Nov 3): net sales $994.4M, +35% y/y; Data Centers $439.7M, +95% on hyperscale demand in North America, with record orders and backlog; Commercial HVAC $285.5M, +23%; gross margin 20.7% (−160 bp on material, component and tariff costs); adjusted EBITDA $136.2M, +31%; GAAP EPS $0.56 (incl. $29.5M spin-off tax), adjusted EPS $1.35, +27% (SEC 8-K).",
+ guide="Fiscal 2027 (to March 2027), continuing business after the Oct 1 spin-off of Performance Technologies to Gentherm: net sales $3.1–3.2B (+50–55%), adjusted EBITDA $470–500M (+50%+); longer-term targets were set out at its Nov 18 investor day (SEC 8-K).",
+ capex="Fiscal 2027: $88.5M of property, plant and equipment in the six months to Sep 30 vs $59.4M a year earlier, to add Data Centers capacity; free cash flow was −$145.6M and net debt rose to $573.7M (SEC 8-K). $500M buyback authorized Nov 18 (SEC 8-K).",
+ partners=["Hyperscale data-center customers in North America (Data Centers segment)", "Gentherm: took over Performance Technologies and the Modine brand Oct 1; Modexus licenses the brand back for its HVAC businesses (SEC 8-K)", "Long-term supply agreements with strategic component suppliers (SEC 8-K)"],
+ catalysts=["New on your lists Dec 8: leads your 15–50% Dip (#1 of 19)",
+            "Dec 4: Bloomberg reported Samsung is nearing a ~$15B cash deal (including debt) to buy it, possibly announced as soon as this week; not confirmed by either company. The stock jumped about 53% (Bloomberg, Seeking Alpha)",
+            "Bloomberg (Dec 7): Samsung's 'pricey' bid shows a heated race for AI cooling; Barron's called it worrying for the AI trade",
+            "Activist Jana pushed for a sale; $500M buyback announced Nov 18 (Seeking Alpha, SEC 8-K)",
+            "Next report: fiscal Q3 in early February (date not set)"],
+ macro="Hyperscaler data-center buildouts and liquid-cooling adoption, tariffs on metals and components, commercial construction cycles and US interest rates.",
+ risks="Deal risk cuts both ways: an announced cash deal would pin the stock near the offer price (calls above it lose value), while collapsed talks would likely erase much of the 53% jump. Margins are under pressure from material and tariff costs; free cash flow is negative while it builds capacity (SEC 8-K). Prices before the Oct 1 spin-off (including the June high) include the vehicle business it no longer owns, so the from-high figure overstates the dip.",
+ src=[("SEC 8-K · fiscal Q2 2027 results and outlook (Nov 3)", SEC_MOD),
+      ("Bloomberg · Samsung nears $15 billion acquisition of Modexus", "https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions"),
+      ("Seeking Alpha · Modexus jumps on report Samsung near $15B takeover", SA + "4679723-modexus-jumps-on-report-samsung-near-15b-takeover"),
+      ("Seeking Alpha · activist Jana pushes for sale; $500M buyback", SA + "4674324-modexus-solutions-gains-as-activist-jana-pushes-for-sale-500m-share-repurchase-announced")])
+S["MOD"]["profile"] = "Modexus Solutions (Racine, Wisconsin; NYSE: MOD), until October known as Modine, is a 110-year-old thermal-management company. Its fastest-growing business makes cooling systems for AI and cloud data centers, mostly for hyperscalers in North America; its Commercial HVAC segment makes coils, heating, ventilation and refrigeration products. It spun off its vehicle-cooling business to Gentherm on Oct 1, 2026."
+_news3("BE", ["Dec 7: fell about 9–10% after a 32% five-day rally, profit-taking as AI-power names slid and JPMorgan downgraded GE Vernova (Seeking Alpha, CNBC); down again Dec 8",
+              "Early December: rallied more than 60% on a Bloomberg report of a potential SpaceX power project (CNBC, Dec 3)"],
+       [("Seeking Alpha · Bloom Energy retreats 9% as five-day rally cools", SA + "4679990-bloom-energy-retreats-9-percent-as-five-day-rally-cools")])
+_news3("IREN", ["Dec 7: Bloomberg Intelligence cut its 2027–30 neocloud capex outlook about 40% and named IREN with CoreWeave, Nebius and Nscale (Bloomberg); Dec 4 it closed −11.2% on the OpenAI revenue report (CNBC)",
+                "Said about $4B of annualized revenue is being delayed at a customer's request (CNBC, November)"])
+for _t in ("BE", "IREN"):
+    _c = S[_t]["catalysts"]
+    _h = [x for x in _c if x.startswith("Back on your lists")]
+    S[_t]["catalysts"] = _h + [x for x in _c if x not in _h][:4]

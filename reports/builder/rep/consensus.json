@@ -15,30 +15,6 @@
   "status": "",
   "prior": null
  },
- "NVDA": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "SPCX": {
-  "ann": "Jan 19, 2027",
-  "eps": "0.31.",
-  "n": "9",
-  "time": "",
-  "status": "expected",
-  "prior": null
- },
- "SKHY": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
  "DRAM": {
   "ann": "",
   "eps": null,
@@ -53,6 +29,22 @@
   "n": null,
   "time": "",
   "status": "",
+  "prior": null
+ },
+ "SKHY": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "SPCX": {
+  "ann": "Jan 19, 2027",
+  "eps": "0.31.",
+  "n": "9",
+  "time": "",
+  "status": "expected",
   "prior": null
  },
  "NBIS": {
@@ -71,6 +63,14 @@
   "status": "",
   "prior": null
  },
+ "NVDA": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
  "INTC": {
   "ann": "Jan 28, 2027",
   "eps": "0.15.",
@@ -78,6 +78,22 @@
   "time": "",
   "status": "expected",
   "prior": "0.04."
+ },
+ "BE": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "LRCX": {
+  "ann": "Jan 27, 2027",
+  "eps": "2.34.",
+  "n": "9",
+  "time": "",
+  "status": "expected",
+  "prior": "1.27."
  },
  "AVGO": {
   "ann": "Dec 09, 2026",
@@ -95,23 +111,7 @@
   "status": "",
   "prior": null
  },
- "LRCX": {
-  "ann": "Jan 27, 2027",
-  "eps": "2.34.",
-  "n": "9",
-  "time": "",
-  "status": "expected",
-  "prior": "1.27."
- },
- "ASX": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "KLAC": {
+ "CRDO": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -127,7 +127,15 @@
   "status": "",
   "prior": null
  },
- "CRDO": {
+ "ASX": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "KLAC": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -167,7 +175,7 @@
   "status": "",
   "prior": null
  },
- "CSCO": {
+ "IONQ": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -176,6 +184,22 @@
   "prior": null
  },
  "SNDK": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "CSCO": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "MOD": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -199,7 +223,7 @@
   "status": "expected",
   "prior": "1.8."
  },
- "VST": {
+ "CBRS": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -207,7 +231,7 @@
   "status": "",
   "prior": null
  },
- "HOOD": {
+ "AKAM": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -222,6 +246,14 @@
   "time": "",
   "status": "expected",
   "prior": "0.52."
+ },
+ "HOOD": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
  },
  "DOCN": {
   "ann": "",
@@ -247,7 +279,7 @@
   "status": "",
   "prior": null
  },
- "CBRS": {
+ "IREN": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -263,6 +295,14 @@
   "status": "",
   "prior": null
  },
+ "VST": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
  "GLW": {
   "ann": "Jan 27, 2027",
   "eps": "0.98.",
@@ -271,31 +311,7 @@
   "status": "expected",
   "prior": "0.72."
  },
- "IONQ": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
  "CRWV": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "AKAM": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "BABA": {
   "ann": "",
   "eps": null,
   "n": null,
@@ -312,6 +328,14 @@
   "prior": null
  },
  "CRCL": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
+ },
+ "BABA": {
   "ann": "",
   "eps": null,
   "n": null,
