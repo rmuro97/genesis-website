@@ -1654,3 +1654,66 @@ for _key, _lab, _names in LISTS:
         _h = [x for x in _c if x.startswith(("Moved within", "Back on your lists", "New on your lists", "Moved from the"))]
         _h = sorted(_h, key=lambda x: 0 if "Dec 8" in x else 1)
         S[_t]["catalysts"] = _h + [x for x in _c if x not in _h][: max(1, 5 - len(_h))]
+
+# ---------------- DEC 10 LISTS (45 names): AVGO up to the Top 10 (#2); Portfolio 16 (DOCN up, TER back, INTC down); Dip 19 (ALAB new #1, SNDK down, MOD out) ----------------
+_DEC8L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["AMZN", "AVGO", "HPE", "DRAM", "LYTE", "SKHY", "NBIS", "SPCX", "NVDA", "MRVL"]),
+ ("portfolio", "2026 Portfolio", ["BE", "DOCN", "TER", "CRDO", "ASX", "LRCX", "AMAT", "ARM", "VRT", "KLAC", "IONQ", "INTC", "VICR", "APH", "EWT", "CSCO"]),
+ ("dips", "15–50% Dip", ["ALAB", "DDOG", "NOW", "SNDK", "CBRS", "CLS", "ORCL", "AKAM", "HOOD", "QCOM", "CRWV", "IREN", "NCLD", "VST", "GLW", "COIN", "CRCL", "BABA", "DKS"]),
+]
+_OLD8 = {t: (lab, i) for lab, ns in _DEC8L.items() for i, t in enumerate(ns, 1)}
+_NOTE = ("Moved within", "Back on your lists", "New on your lists", "Moved from the", "In your Top 5")
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _t not in _OLD8:
+            _h = [f"Back on your lists Dec 10: {_lab} #{_i} of {len(_names)} (you had removed it Dec 2)"] if _t == "TER" else [f"New on your lists Dec 10: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD8[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD8[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 10"]
+        elif _OLD8[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD8[_t][1]}) Dec 10"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]
+
+# AVGO: Dec 9 fiscal Q4 report
+S["AVGO"]["results"] = "Fiscal Q4 2026 (reported Dec 9): revenue $35.44B, $550M above estimates; adjusted EPS $3.91 vs $3.83 expected; AI chip revenue $22.3B, up 245%; semiconductor sales +140% y/y and software $8.9B (Seeking Alpha, MarketWatch)."
+S["AVGO"]["guide"] = "Fiscal Q1 2027 revenue $38.7B vs $37.2B expected, with about $26B from AI chips; fiscal 2027 AI revenue target raised to $125B from $115B; new $20B buyback (WSJ) and the quarterly dividend raised 10.8% to $0.72 (Seeking Alpha, Bloomberg)."
+S["AVGO"]["catalysts"] = [c for c in S["AVGO"]["catalysts"] if c.startswith(_NOTE)][:1] + [
+    "Dec 9 beat and raise: Broadcom touted gains against Nvidia GPUs in its AI outlook (Bloomberg); the stock rose about 8% intraday Dec 10 on a down day (Seeking Alpha)",
+    "Citi named it a top semiconductor pick for 2027 (Barron's, Seeking Alpha)",
+    "Reported Dec 9, so new options no longer run into a report until early March",
+    "Read-through for MRVL, CRDO, CLS, GLW, APH, CSCO, LYTE: custom-ASIC and AI-networking demand"]
+S["AVGO"]["src"] = [("Seeking Alpha · Broadcom raises FY27 AI target to $125B", SA + "broadcom-fiscal-2027-ai-125b"), ("Bloomberg · Broadcom touts gains against Nvidia chips", "https://www.bloomberg.com/news/articles/2026-12-09/broadcom-forecast-tops-estimates")][:0] + S["AVGO"].get("src", [])[:4]
+# TER and ALAB: December news
+_news3("TER", ["Dec 4: fell 8% with chips (Seeking Alpha); Dec 8 GF Securities highlighted it among equipment names despite sector worries, while a Seeking Alpha author flagged tough competition and over-optimistic expectations",
+               "Next report: about Feb 1 (Nasdaq estimate, not confirmed)"])
+_news3("ALAB", ["Dec 2: fell after its chairman sold stock (Seeking Alpha); Barron's (Nov 30) named it a possible S&P 500 addition",
+                "Presented at Raymond James (Dec 8) and Barclays (Dec 9); Broadcom's Dec 9 AI beat supports AI-rack connectivity, while Nscale's data-center pause weighed Dec 10",
+                "Next report: early February (date not set)"])
+for _t in ("TER", "ALAB"):
+    _c = S[_t]["catalysts"]; _h = [x for x in _c if x.startswith(_NOTE)]
+    S[_t]["catalysts"] = _h + [x for x in _c if x not in _h][: 5 - len(_h)]
+S["TER"]["risks"] = "Revenue swings with concentrated AI test orders; tough competition (Advantest); about 56% off its high, so it moves hard with chip-equipment sentiment (Seeking Alpha)."
+S["ALAB"]["risks"] = "Customer concentration; insider selling (its chairman sold stock Dec 2, Seeking Alpha); a high valuation; about 62% off its high, so it swings hard with AI-hardware sentiment."
+# Dec 9–10 news
+_news3("NVDA", ["Dec 9: filed its delayed 10-Q with no restatement but warned export-control fines tied to Taiwan deliveries and one customer could be 'material'; grand jury subpoena over Megaspeed; Huang's salary cut to $1 (Bloomberg, WSJ). Canaccord started it at Buy, $180 (CNBC)"])
+_news3("NBIS", ["Dec 10: Nvidia-backed Nscale paused its ~$45B Anthropic data center in West Virginia over a funding holdup (WSJ, FT), hitting the neoclouds; Dec 9 it rose 8% after Canaccord started CoreWeave at Buy (CNBC)"])
+_news3("CRWV", ["Dec 9: Canaccord started it at Buy, $80 target (CNBC); Dec 10 proposed a 192.5 MW Florida campus (Seeking Alpha) as Nscale's pause hit the group"])
+_news3("LYTE", ["Dec 10: top holding Ciena beat on revenue ($1.8B) but missed on EPS by $0.19 and announced a $5B buyback; it fell ~6% (Seeking Alpha)"])
+_news3("GLW", ["Dec 10: fell ~6% after Ciena's mixed quarter amid the AI selloff (Barron's)"])
+_news3("EWT", ["Dec 10: TSMC's November revenue rose ~64% y/y on AI demand (Bloomberg)"])
+_news3("ASX", ["Dec 9: November revenue rose 61.6% y/y to NT$95.03B on AI advanced packaging (Seeking Alpha)"])
+_news3("MRVL", ["Dec 9: CEO Matt Murphy said the combined Marvell–Lumentum targets >$35 EPS by FY2031 (CNBC); presented at Barclays; Broadcom's beat is a custom-ASIC read-through"])
+_news3("DRAM", ["Dec 9: Micron +10% as a CHIPS Act buyback restriction lifted, freeing $35.16B of buyback capacity (Seeking Alpha, CNBC); Micron reports Dec 17"])
+_news3("SKHY", ["Dec 9: +4.7% with Micron's buyback jump; Bloomberg says it keeps its China plant while reviewing packaging operations"])
+_news3("COIN", ["Dec 9: +8.8% as a Google quantum paper eased encryption fears and bitcoin reclaimed $50K (CNBC); Dec 10 bitcoin slid back below $48K on the Fed's hike path"])
+_news3("SPCX", ["Dec 10: an Arizona county zoning commission cleared its $50B, 6 GW Colossus 3 data-center site (Bloomberg); an analyst Sell targets $100 (Barron's)"])
+_news3("ORCL", ["Dec 9: Truist started it at Buy, $150 target (Seeking Alpha); reports Mon Dec 14 after the close"])
+_news3("DOCN", ["Dec 9: Morgan Stanley called the selloff an attractive entry point (Seeking Alpha); presented at Barclays Dec 10"])
+_news3("HOOD", ["Dec 9: Piper Sandler called the 40% three-month drop overdone, target $110 (CNBC)"])
+for _key, _lab, _names in LISTS:
+    for _t in _names:
+        _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
+        S[_t]["catalysts"] = _h[:1] + [x for x in _c if x not in _h][: 5 - len(_h[:1])]
