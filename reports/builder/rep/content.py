@@ -1718,18 +1718,40 @@ for _key, _lab, _names in LISTS:
         _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
         S[_t]["catalysts"] = _h[:1] + [x for x in _c if x not in _h][: 5 - len(_h[:1])]
 
-# ---------------- DEC 11 LISTS (45 names): Top 10 reordered (BE and LRCX up; AVGO #3, SKHY #4); Portfolio 16 (NVDA #1 and NBIS #10 down from the Top 10); Dip 19 unchanged ----------------
+# ---------------- TSM (new on his Dip list Dec 11) ----------------
+SEC_TSM = "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm"
+S["TSM"] = dict(
+ name="Taiwan Semiconductor (TSMC)", what="World's largest contract chipmaker (Taiwan ADR): builds the leading-edge chips for Nvidia, AMD, Broadcom and Apple, plus CoWoS advanced packaging for AI accelerators.",
+ results="Q3 2026 (reported Oct 15): revenue US$46.72B, up 41.2% y/y and 16.2% q/q (NT$1,494.24B, +50.9%); gross margin 66.4%, operating margin 58.7%; net income NT$763.06B (about US$23.9B), +68.7%; EPS US$4.60 per ADR. 3nm was 33% of wafer revenue and 2nm 8%; 7nm-and-below 79%. Free cash flow NT$476.56B (about US$14.9B) (SEC 6-K). November sales NT$561.91B (about US$17.7B), +63.5% y/y; January–November +45.3% (SEC 6-K, Dec 10).",
+ guide="Q4 2026: revenue US$52.3–54.3B (+14% q/q and +58% y/y at the midpoint, CNBC), gross margin 65–67%, operating margin 56.5–58.5%. Full-year 2026 revenue growth raised to about 44% in US dollars, from 'slightly above 40%' in July (SEC 6-K). It says demand remains well above its capacity (CNBC). Q3 dividend NT$9.0 a share.",
+ capex="2026: NT$1,289.97B (about US$40.7B) in the first 9 months: Q1 US$11.1B, Q2 US$15.7B, Q3 US$13.9B (company cash-flow statements, SEC 6-Ks). On Nov 10 the board approved about US$40.93B of new capital appropriations (SEC 6-K). Nikkei Asia reported a record plan of up to US$56B for 2026 in January, and TSMC expects 2026–2028 capex to be significantly higher than the previous three years (CNBC).",
+ partners=["Builds Nvidia's GPUs, Broadcom's and Marvell's custom AI chips, AMD and Apple processors", "Nov 10 board: up to US$500M in Anthropic shares at its IPO price and up to US$500M of OpenAI preferred stock (SEC 6-K)", "Arizona fabs (groundbreaking with Trump Dec 4; US investment pledge raised to $365B, Bloomberg); ASML high-NA EUV photomask initiative; Sony image-sensor joint venture"],
+ catalysts=["November sales +63.5% y/y (Dec 10), the read-through that lifted chip equipment Dec 11 (Seeking Alpha, Wedbush)",
+            "Dec 11: the ADR rose 2.1% to $330.97 even as Taiwan's market fell 5.1% (CNBC)",
+            "Next report: Q4 about Thu Jan 21 (est.); December sales about Jan 10",
+            "Micron Dec 17 and Nvidia/Broadcom AI demand reads"],
+ macro="AI-accelerator demand, the Taiwan dollar, US tariffs on chips, export controls and cross-strait risk; it is about a quarter of your EWT and sets the pace for ASX.",
+ risks="Taiwan geopolitical risk; customer concentration in Nvidia and Apple; AI-financing stress at data-center builders (Nscale's pause); margin dilution from higher-cost overseas fabs; a leak of employee data (SEC 6-K, Nov 12); about 32% off its Oct 5 high.",
+ src=[("SEC 6-K · Q3 2026 results and Q4 guidance", SEC_TSM),
+      ("SEC 6-K · November 2026 revenue", "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"),
+      ("SEC 6-K · Nov 10 board: capex, Anthropic and OpenAI stakes", "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000797/tsm-boardx202611xx.htm"),
+      ("CNBC · TSMC posts record profit, raises outlook", "https://www.cnbc.com/2026/10/15/tsmc-third-quarter-profit-global-ai-.html")])
+S["TSM"]["profile"] = "Taiwan Semiconductor Manufacturing Co. (Hsinchu, Taiwan; NYSE ADRs) pioneered the pure-play foundry model in 1987 and makes most of the world's leading-edge chips, including Nvidia's AI GPUs and the custom AI chips Broadcom and Marvell design. Its 3nm and new 2nm processes and CoWoS packaging are the bottleneck of the AI build-out; it is building fabs in Arizona, Japan and Germany."
+
+# ---------------- DEC 11 LISTS (46 names): Top 10 reordered (BE and LRCX up; AVGO #3, SKHY #4); Portfolio 16 (NVDA #1 and NBIS #10 down from the Top 10); Dip 20 (TSM new #2) ----------------
 _DEC10L = {lab: list(ns) for _, lab, ns in LISTS}
 LISTS = [
  ("top5", "Top 10", ["AMZN", "BE", "AVGO", "SKHY", "LRCX", "HPE", "MRVL", "DRAM", "LYTE", "SPCX"]),
  ("portfolio", "2026 Portfolio", ["NVDA", "AMAT", "KLAC", "ASX", "TER", "DOCN", "EWT", "CRDO", "ARM", "NBIS", "VRT", "APH", "IONQ", "INTC", "VICR", "CSCO"]),
- ("dips", "15–50% Dip", ["ALAB", "DDOG", "NOW", "SNDK", "CBRS", "CLS", "ORCL", "AKAM", "HOOD", "QCOM", "CRWV", "IREN", "NCLD", "VST", "GLW", "COIN", "CRCL", "BABA", "DKS"]),
+ ("dips", "15–50% Dip", ["ALAB", "TSM", "CLS", "DDOG", "NOW", "HOOD", "SNDK", "CBRS", "ORCL", "AKAM", "QCOM", "CRWV", "IREN", "NCLD", "VST", "GLW", "COIN", "CRCL", "BABA", "DKS"]),
 ]
 _OLD10 = {t: (lab, i) for lab, ns in _DEC10L.items() for i, t in enumerate(ns, 1)}
 for _key, _lab, _names in LISTS:
     for _i, _t in enumerate(_names, 1):
         _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
-        if _OLD10[_t][0] != _lab:
+        if _t not in _OLD10:
+            _h = [f"New on your lists Dec 11: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD10[_t][0] != _lab:
             _h = [f"Moved from the {_OLD10[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 11"]
         elif _OLD10[_t][1] != _i:
             _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD10[_t][1]}) Dec 11"]
