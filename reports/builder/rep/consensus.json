@@ -215,6 +215,22 @@
   "status": "",
   "prior": null
  },
+ "TSM": {
+  "ann": "Jan 21, 2027",
+  "eps": "5.17.",
+  "n": "6",
+  "time": "",
+  "status": "expected",
+  "prior": "3.14."
+ },
+ "CLS": {
+  "ann": "Jan 27, 2027",
+  "eps": "3.46.",
+  "n": "3",
+  "time": "",
+  "status": "expected",
+  "prior": "1.8."
+ },
  "DDOG": {
   "ann": "",
   "eps": null,
@@ -230,6 +246,14 @@
   "time": "",
   "status": "expected",
   "prior": "0.52."
+ },
+ "HOOD": {
+  "ann": "",
+  "eps": null,
+  "n": null,
+  "time": "",
+  "status": "",
+  "prior": null
  },
  "SNDK": {
   "ann": "Feb 4, 2027",
@@ -247,14 +271,6 @@
   "status": "",
   "prior": null
  },
- "CLS": {
-  "ann": "Jan 27, 2027",
-  "eps": "3.46.",
-  "n": "3",
-  "time": "",
-  "status": "expected",
-  "prior": "1.8."
- },
  "ORCL": {
   "ann": "Dec 14, 2026",
   "eps": "1.56.",
@@ -264,14 +280,6 @@
   "prior": "1.95."
  },
  "AKAM": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "HOOD": {
   "ann": "",
   "eps": null,
   "n": null,

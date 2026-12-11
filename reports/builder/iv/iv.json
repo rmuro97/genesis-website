@@ -13,7 +13,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $252.22 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $252.22 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-14": {
     "k": 252.5,
@@ -533,7 +533,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $42.14 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $42.14 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-18": {
     "k": 42.0,
@@ -875,7 +875,7 @@
   "post_move": 14.0,
   "post_straddle": 20.25,
   "post_k": 145.0,
-  "lastTrade": "LAST TRADE: $144.88 (AS OF DEC 11, 2026)",
+  "lastTrade": "LAST TRADE: $144.88 (AS OF DEC 11, 2026 5:08 PM ET)",
   "exps": {
    "2026-12-14": {
     "k": 145.0,
@@ -1307,7 +1307,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $31.18 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $31.18 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-18": {
     "k": 30.0,
@@ -1559,7 +1559,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $88.48 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $88.48 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-18": {
     "k": 88.0,
@@ -1999,7 +1999,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $28.97 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $28.97 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-18": {
     "k": 29.0,
@@ -2175,7 +2175,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $127.08 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $127.08 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-18": {
     "k": 125.0,
@@ -2375,6 +2375,182 @@
    }
   }
  },
+ "TSM": {
+  "S": 330.97,
+  "hv": 78.3,
+  "bench": "2027-01-08",
+  "bench_iv": 46.4,
+  "bench_dte": 28,
+  "ratio": 0.59,
+  "verdict": "Cheap",
+  "bench_has_earn": false,
+  "hv_has_earn": false,
+  "post": "2027-01-22",
+  "post_move": 12.7,
+  "post_straddle": 41.95,
+  "post_k": 330.0,
+  "lastTrade": "LAST TRADE: $330.83 (AS OF DEC 11, 2026)",
+  "exps": {
+   "2026-12-18": {
+    "k": 330.0,
+    "c": 10.48,
+    "p": 9.27,
+    "straddle": 19.75,
+    "move": 6.0,
+    "iv": 54.1,
+    "spread": 8.6,
+    "dte": 7
+   },
+   "2026-12-24": {
+    "k": 330.0,
+    "c": 13.38,
+    "p": 11.62,
+    "straddle": 25.0,
+    "move": 7.6,
+    "iv": 50.2,
+    "spread": 8.8,
+    "dte": 13
+   },
+   "2026-12-31": {
+    "k": 330.0,
+    "c": 15.55,
+    "p": 13.5,
+    "straddle": 29.05,
+    "move": 8.8,
+    "iv": 47.1,
+    "spread": 9.6,
+    "dte": 20
+   },
+   "2027-01-08": {
+    "k": 330.0,
+    "c": 17.95,
+    "p": 15.9,
+    "straddle": 33.85,
+    "move": 10.2,
+    "iv": 46.4,
+    "spread": 10.6,
+    "dte": 28
+   },
+   "2027-01-15": {
+    "k": 330.0,
+    "c": 20.95,
+    "p": 18.23,
+    "straddle": 39.18,
+    "move": 11.8,
+    "iv": 48.1,
+    "spread": 7.5,
+    "dte": 35
+   },
+   "2027-01-22": {
+    "k": 330.0,
+    "c": 22.4,
+    "p": 19.55,
+    "straddle": 41.95,
+    "move": 12.7,
+    "iv": 47.0,
+    "spread": 8.6,
+    "dte": 42
+   },
+   "2027-01-29": {
+    "k": 330.0,
+    "c": 24.0,
+    "p": 21.02,
+    "straddle": 45.02,
+    "move": 13.6,
+    "iv": 46.7,
+    "spread": 9.0,
+    "dte": 49
+   }
+  }
+ },
+ "CLS": {
+  "S": 202.33,
+  "hv": 102.2,
+  "bench": "2027-01-08",
+  "bench_iv": 83.5,
+  "bench_dte": 28,
+  "ratio": 0.82,
+  "verdict": "Cheap",
+  "bench_has_earn": false,
+  "hv_has_earn": false,
+  "post": "2027-01-29",
+  "post_move": 26.2,
+  "post_straddle": 53.1,
+  "post_k": 200.0,
+  "lastTrade": "LAST TRADE: $202.37 (AS OF DEC 11, 2026)",
+  "exps": {
+   "2026-12-18": {
+    "k": 202.5,
+    "c": 10.15,
+    "p": 10.45,
+    "straddle": 20.6,
+    "move": 10.2,
+    "iv": 92.2,
+    "spread": 8.7,
+    "dte": 7
+   },
+   "2026-12-24": {
+    "k": 202.5,
+    "c": 13.2,
+    "p": 13.6,
+    "straddle": 26.8,
+    "move": 13.2,
+    "iv": 88.1,
+    "spread": 51.5,
+    "dte": 13
+   },
+   "2026-12-31": {
+    "k": 200.0,
+    "c": 17.55,
+    "p": 14.75,
+    "straddle": 32.3,
+    "move": 16.0,
+    "iv": 86.0,
+    "spread": 35.3,
+    "dte": 20
+   },
+   "2027-01-08": {
+    "k": 200.0,
+    "c": 19.9,
+    "p": 17.15,
+    "straddle": 37.05,
+    "move": 18.3,
+    "iv": 83.5,
+    "spread": 37.0,
+    "dte": 28
+   },
+   "2027-01-15": {
+    "k": 200.0,
+    "c": 21.55,
+    "p": 18.95,
+    "straddle": 40.5,
+    "move": 20.0,
+    "iv": 81.7,
+    "spread": 30.6,
+    "dte": 35
+   },
+   "2027-01-22": {
+    "k": 200.0,
+    "c": 23.9,
+    "p": 20.85,
+    "straddle": 44.75,
+    "move": 22.1,
+    "iv": 82.5,
+    "spread": 34.6,
+    "dte": 42
+   },
+   "2027-01-29": {
+    "k": 200.0,
+    "c": 28.2,
+    "p": 24.9,
+    "straddle": 53.1,
+    "move": 26.2,
+    "iv": 90.8,
+    "spread": 30.9,
+    "dte": 49
+   }
+  }
+ },
  "DDOG": {
   "S": 165.35,
   "hv": 76.1,
@@ -2477,7 +2653,7 @@
   "post_move": 19.4,
   "post_straddle": 14.68,
   "post_k": 76.0,
-  "lastTrade": "LAST TRADE: $75.55 (AS OF DEC 11, 2026)",
+  "lastTrade": "LAST TRADE: $75.55 (AS OF DEC 11, 2026 5:15 PM ET)",
   "exps": {
    "2026-12-18": {
     "k": 76.0,
@@ -2547,6 +2723,94 @@
     "move": 19.4,
     "iv": 66.6,
     "spread": 26.9,
+    "dte": 49
+   }
+  }
+ },
+ "HOOD": {
+  "S": 67.13,
+  "hv": 77.9,
+  "bench": "2027-01-08",
+  "bench_iv": 68.5,
+  "bench_dte": 28,
+  "ratio": 0.88,
+  "verdict": "Cheap",
+  "bench_has_earn": false,
+  "hv_has_earn": false,
+  "post": null,
+  "post_move": null,
+  "post_straddle": null,
+  "post_k": null,
+  "lastTrade": "LAST TRADE: $67.08 (AS OF DEC 11, 2026)",
+  "exps": {
+   "2026-12-18": {
+    "k": 67.0,
+    "c": 2.8,
+    "p": 2.65,
+    "straddle": 5.45,
+    "move": 8.1,
+    "iv": 73.5,
+    "spread": 3.1,
+    "dte": 7
+   },
+   "2026-12-24": {
+    "k": 67.0,
+    "c": 3.55,
+    "p": 3.5,
+    "straddle": 7.05,
+    "move": 10.5,
+    "iv": 69.9,
+    "spread": 17.0,
+    "dte": 13
+   },
+   "2026-12-31": {
+    "k": 67.0,
+    "c": 4.53,
+    "p": 4.45,
+    "straddle": 8.98,
+    "move": 13.4,
+    "iv": 71.8,
+    "spread": 22.8,
+    "dte": 20
+   },
+   "2027-01-08": {
+    "k": 67.0,
+    "c": 5.2,
+    "p": 4.92,
+    "straddle": 10.12,
+    "move": 15.1,
+    "iv": 68.5,
+    "spread": 40.0,
+    "dte": 28
+   },
+   "2027-01-15": {
+    "k": 65.0,
+    "c": 6.83,
+    "p": 4.58,
+    "straddle": 11.4,
+    "move": 17.0,
+    "iv": 69.1,
+    "spread": 8.8,
+    "dte": 35
+   },
+   "2027-01-22": {
+    "k": 67.0,
+    "c": 6.22,
+    "p": 6.35,
+    "straddle": 12.57,
+    "move": 18.7,
+    "iv": 69.6,
+    "spread": 16.3,
+    "dte": 42
+   },
+   "2027-01-29": {
+    "k": 67.0,
+    "c": 7.35,
+    "p": 5.7,
+    "straddle": 13.05,
+    "move": 19.4,
+    "iv": 66.9,
+    "spread": 35.2,
     "dte": 49
    }
   }
@@ -2727,94 +2991,6 @@
    }
   }
  },
- "CLS": {
-  "S": 202.33,
-  "hv": 102.2,
-  "bench": "2027-01-08",
-  "bench_iv": 83.5,
-  "bench_dte": 28,
-  "ratio": 0.82,
-  "verdict": "Cheap",
-  "bench_has_earn": false,
-  "hv_has_earn": false,
-  "post": "2027-01-29",
-  "post_move": 26.2,
-  "post_straddle": 53.1,
-  "post_k": 200.0,
-  "lastTrade": "LAST TRADE: $202.37 (AS OF DEC 10, 2026)",
-  "exps": {
-   "2026-12-18": {
-    "k": 202.5,
-    "c": 10.15,
-    "p": 10.45,
-    "straddle": 20.6,
-    "move": 10.2,
-    "iv": 92.2,
-    "spread": 8.7,
-    "dte": 7
-   },
-   "2026-12-24": {
-    "k": 202.5,
-    "c": 13.2,
-    "p": 13.6,
-    "straddle": 26.8,
-    "move": 13.2,
-    "iv": 88.1,
-    "spread": 51.5,
-    "dte": 13
-   },
-   "2026-12-31": {
-    "k": 200.0,
-    "c": 17.55,
-    "p": 14.75,
-    "straddle": 32.3,
-    "move": 16.0,
-    "iv": 86.0,
-    "spread": 35.3,
-    "dte": 20
-   },
-   "2027-01-08": {
-    "k": 200.0,
-    "c": 19.9,
-    "p": 17.15,
-    "straddle": 37.05,
-    "move": 18.3,
-    "iv": 83.5,
-    "spread": 37.0,
-    "dte": 28
-   },
-   "2027-01-15": {
-    "k": 200.0,
-    "c": 21.55,
-    "p": 18.95,
-    "straddle": 40.5,
-    "move": 20.0,
-    "iv": 81.7,
-    "spread": 30.6,
-    "dte": 35
-   },
-   "2027-01-22": {
-    "k": 200.0,
-    "c": 23.9,
-    "p": 20.85,
-    "straddle": 44.75,
-    "move": 22.1,
-    "iv": 82.5,
-    "spread": 34.6,
-    "dte": 42
-   },
-   "2027-01-29": {
-    "k": 200.0,
-    "c": 28.2,
-    "p": 24.9,
-    "straddle": 53.1,
-    "move": 26.2,
-    "iv": 90.8,
-    "spread": 30.9,
-    "dte": 49
-   }
-  }
- },
  "ORCL": {
   "S": 97.18,
   "hv": 74.5,
@@ -2987,94 +3163,6 @@
     "move": 15.7,
     "iv": 54.1,
     "spread": 34.9,
-    "dte": 49
-   }
-  }
- },
- "HOOD": {
-  "S": 67.13,
-  "hv": 77.9,
-  "bench": "2027-01-08",
-  "bench_iv": 68.5,
-  "bench_dte": 28,
-  "ratio": 0.88,
-  "verdict": "Cheap",
-  "bench_has_earn": false,
-  "hv_has_earn": false,
-  "post": null,
-  "post_move": null,
-  "post_straddle": null,
-  "post_k": null,
-  "lastTrade": "LAST TRADE: $67.08 (AS OF DEC 10, 2026)",
-  "exps": {
-   "2026-12-18": {
-    "k": 67.0,
-    "c": 2.8,
-    "p": 2.65,
-    "straddle": 5.45,
-    "move": 8.1,
-    "iv": 73.5,
-    "spread": 3.1,
-    "dte": 7
-   },
-   "2026-12-24": {
-    "k": 67.0,
-    "c": 3.55,
-    "p": 3.5,
-    "straddle": 7.05,
-    "move": 10.5,
-    "iv": 69.9,
-    "spread": 17.0,
-    "dte": 13
-   },
-   "2026-12-31": {
-    "k": 67.0,
-    "c": 4.53,
-    "p": 4.45,
-    "straddle": 8.98,
-    "move": 13.4,
-    "iv": 71.8,
-    "spread": 22.8,
-    "dte": 20
-   },
-   "2027-01-08": {
-    "k": 67.0,
-    "c": 5.2,
-    "p": 4.92,
-    "straddle": 10.12,
-    "move": 15.1,
-    "iv": 68.5,
-    "spread": 40.0,
-    "dte": 28
-   },
-   "2027-01-15": {
-    "k": 65.0,
-    "c": 6.83,
-    "p": 4.58,
-    "straddle": 11.4,
-    "move": 17.0,
-    "iv": 69.1,
-    "spread": 8.8,
-    "dte": 35
-   },
-   "2027-01-22": {
-    "k": 67.0,
-    "c": 6.22,
-    "p": 6.35,
-    "straddle": 12.57,
-    "move": 18.7,
-    "iv": 69.6,
-    "spread": 16.3,
-    "dte": 42
-   },
-   "2027-01-29": {
-    "k": 67.0,
-    "c": 7.35,
-    "p": 5.7,
-    "straddle": 13.05,
-    "move": 19.4,
-    "iv": 66.9,
-    "spread": 35.2,
     "dte": 49
    }
   }
@@ -3395,7 +3483,7 @@
   "post_move": null,
   "post_straddle": null,
   "post_k": null,
-  "lastTrade": "LAST TRADE: $125.46 (AS OF DEC 10, 2026)",
+  "lastTrade": "LAST TRADE: $125.46 (AS OF DEC 11, 2026)",
   "exps": {
    "2026-12-18": {
     "k": 125.0,

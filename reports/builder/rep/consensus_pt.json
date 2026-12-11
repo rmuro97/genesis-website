@@ -100,14 +100,7 @@
   "hold": 2
  },
  "EWT": null,
- "CRDO": {
-  "lowPriceTarget": 125.0,
-  "highPriceTarget": 300.0,
-  "priceTarget": 195.0,
-  "buy": 13,
-  "sell": 0,
-  "hold": 1
- },
+ "CRDO": null,
  "ARM": {
   "lowPriceTarget": 212.0,
   "highPriceTarget": 480.0,
@@ -180,6 +173,22 @@
   "sell": 0,
   "hold": 5
  },
+ "TSM": {
+  "lowPriceTarget": 440.0,
+  "highPriceTarget": 670.0,
+  "priceTarget": 550.0,
+  "buy": 9,
+  "sell": 0,
+  "hold": 1
+ },
+ "CLS": {
+  "lowPriceTarget": 340.0,
+  "highPriceTarget": 535.0,
+  "priceTarget": 446.87,
+  "buy": 15,
+  "sell": 0,
+  "hold": 0
+ },
  "DDOG": {
   "lowPriceTarget": 171.0,
   "highPriceTarget": 335.0,
@@ -195,6 +204,14 @@
   "buy": 30,
   "sell": 1,
   "hold": 1
+ },
+ "HOOD": {
+  "lowPriceTarget": 70.0,
+  "highPriceTarget": 170.0,
+  "priceTarget": 120.0,
+  "buy": 20,
+  "sell": 0,
+  "hold": 4
  },
  "SNDK": {
   "lowPriceTarget": 162.5,
@@ -212,14 +229,6 @@
   "sell": 0,
   "hold": 1
  },
- "CLS": {
-  "lowPriceTarget": 340.0,
-  "highPriceTarget": 535.0,
-  "priceTarget": 446.87,
-  "buy": 15,
-  "sell": 0,
-  "hold": 0
- },
  "ORCL": {
   "lowPriceTarget": 100.0,
   "highPriceTarget": 400.0,
@@ -235,14 +244,6 @@
   "buy": 13,
   "sell": 1,
   "hold": 7
- },
- "HOOD": {
-  "lowPriceTarget": 70.0,
-  "highPriceTarget": 170.0,
-  "priceTarget": 120.0,
-  "buy": 20,
-  "sell": 0,
-  "hold": 4
  },
  "QCOM": {
   "lowPriceTarget": 150.0,
@@ -270,14 +271,7 @@
   "sell": 0,
   "hold": 0
  },
- "GLW": {
-  "lowPriceTarget": 120.0,
-  "highPriceTarget": 220.0,
-  "priceTarget": 169.83,
-  "buy": 10,
-  "sell": 0,
-  "hold": 4
- },
+ "GLW": null,
  "COIN": {
   "lowPriceTarget": 85.0,
   "highPriceTarget": 330.0,

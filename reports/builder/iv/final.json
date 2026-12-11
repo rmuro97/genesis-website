@@ -404,6 +404,43 @@
   "n_allowed": 6,
   "ex": null
  },
+ "TSM": {
+  "S": 330.97,
+  "hv": 78.3,
+  "exp": "2027-01-15",
+  "dte": 32,
+  "iv": 48.1,
+  "spread": 7.5,
+  "ratio": 0.61,
+  "verdict": "Cheap",
+  "hv_has_earn": false,
+  "wide": false,
+  "em": null,
+  "n_allowed": 4,
+  "ex": {
+   "iv": 44.9,
+   "ratio": 0.57,
+   "verdict": "Cheap",
+   "jump": 4.8,
+   "e1": "2027-01-22",
+   "e2": "2027-01-29"
+  }
+ },
+ "CLS": {
+  "S": 202.33,
+  "hv": 102.2,
+  "exp": "2027-01-15",
+  "dte": 32,
+  "iv": 81.7,
+  "spread": 30.6,
+  "ratio": 0.8,
+  "verdict": "Cheap",
+  "hv_has_earn": false,
+  "wide": true,
+  "em": null,
+  "n_allowed": 5,
+  "ex": null
+ },
  "DDOG": {
   "S": 165.35,
   "hv": 76.1,
@@ -434,6 +471,21 @@
   "n_allowed": 5,
   "ex": null
  },
+ "HOOD": {
+  "S": 67.13,
+  "hv": 77.9,
+  "exp": "2027-01-15",
+  "dte": 32,
+  "iv": 69.1,
+  "spread": 8.8,
+  "ratio": 0.89,
+  "verdict": "Cheap",
+  "hv_has_earn": false,
+  "wide": false,
+  "em": null,
+  "n_allowed": 6,
+  "ex": null
+ },
  "SNDK": {
   "S": 85.59,
   "hv": 132.5,
@@ -462,21 +514,6 @@
   "wide": true,
   "em": null,
   "n_allowed": 6,
-  "ex": null
- },
- "CLS": {
-  "S": 202.33,
-  "hv": 102.2,
-  "exp": "2027-01-15",
-  "dte": 32,
-  "iv": 81.7,
-  "spread": 30.6,
-  "ratio": 0.8,
-  "verdict": "Cheap",
-  "hv_has_earn": false,
-  "wide": true,
-  "em": null,
-  "n_allowed": 5,
   "ex": null
  },
  "ORCL": {
@@ -517,21 +554,6 @@
   "verdict": "Cheap",
   "hv_has_earn": false,
   "wide": true,
-  "em": null,
-  "n_allowed": 6,
-  "ex": null
- },
- "HOOD": {
-  "S": 67.13,
-  "hv": 77.9,
-  "exp": "2027-01-15",
-  "dte": 32,
-  "iv": 69.1,
-  "spread": 8.8,
-  "ratio": 0.89,
-  "verdict": "Cheap",
-  "hv_has_earn": false,
-  "wide": false,
   "em": null,
   "n_allowed": 6,
   "ex": null
