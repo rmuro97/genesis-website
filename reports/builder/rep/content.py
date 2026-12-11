@@ -1717,3 +1717,50 @@ for _key, _lab, _names in LISTS:
     for _t in _names:
         _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
         S[_t]["catalysts"] = _h[:1] + [x for x in _c if x not in _h][: 5 - len(_h[:1])]
+
+# ---------------- DEC 11 LISTS (45 names): Top 10 reordered (BE and LRCX up; AVGO #3, SKHY #4); Portfolio 16 (NVDA #1 and NBIS #10 down from the Top 10); Dip 19 unchanged ----------------
+_DEC10L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["AMZN", "BE", "AVGO", "SKHY", "LRCX", "HPE", "MRVL", "DRAM", "LYTE", "SPCX"]),
+ ("portfolio", "2026 Portfolio", ["NVDA", "AMAT", "KLAC", "ASX", "TER", "DOCN", "EWT", "CRDO", "ARM", "NBIS", "VRT", "APH", "IONQ", "INTC", "VICR", "CSCO"]),
+ ("dips", "15–50% Dip", ["ALAB", "DDOG", "NOW", "SNDK", "CBRS", "CLS", "ORCL", "AKAM", "HOOD", "QCOM", "CRWV", "IREN", "NCLD", "VST", "GLW", "COIN", "CRCL", "BABA", "DKS"]),
+]
+_OLD10 = {t: (lab, i) for lab, ns in _DEC10L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _OLD10[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD10[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 11"]
+        elif _OLD10[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD10[_t][1]}) Dec 11"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]
+
+_CN11 = ("CNBC · Friday's biggest analyst calls", "https://www.cnbc.com/2026/12/11/fridays-biggest-analyst-calls.html")
+_NS11 = ("CNBC · Nscale is scrambling for financing", "https://cnbc.com/2026/12/11/the-tech-download-nscale-financing.html")
+_news3("AMZN", ["Dec 11: plans a $3B Ohio data center (Seeking Alpha); headwind: a New York City bill would upend its delivery business and other cities may follow (WSJ). +1.0% Friday"],
+       [("Seeking Alpha · Amazon to invest $3B for data center in Ohio", "https://seekingalpha.com/news/4681682")])
+_news3("BE", ["Dec 11: −2.4% on an up day as Nscale's financing scramble hit AI-power names (CNBC); a Seeking Alpha author upgraded it ('I may have underestimated the upside')"], [_NS11])
+_news3("AVGO", ["Dec 11: +8.7% to $350.80, a 4th straight gain after the beat; investors bought it as the AI leader in the selloff (CNBC)"])
+_news3("SKHY", ["Dec 11: will build a chip-packaging plant in Malaysia to meet AI demand (Nikkei Asia); fell more than 8% in Seoul on the Nscale scare, but the US shares rose 3.4%"],
+       [("Nikkei Asia · SK Hynix to build chip-packaging plant in Malaysia", "https://asia.nikkei.com/business/tech/semiconductors/south-korea-s-sk-hynix-to-build-chip-packaging-plant-in-malaysia")])
+_news3("LRCX", ["Dec 11: +2.4% as TSMC's November sales (+64%) showed AI spending continues (Seeking Alpha, Wedbush); Micron's Dec 17 report is the next memory-capex read"])
+_news3("HPE", ["Dec 11: −3.7% on an up day as Dell fell about 8% on Nvidia's supply shift and a weaker PC outlook (Seeking Alpha, Barron's)"],
+       [("Seeking Alpha · Dell falls nearly 8% amid Nvidia's supply shift", "https://seekingalpha.com/news/4681740-dell-falls-nearly-8-amid-nvidias-supply-shift-weakened-pc-market-outlook")])
+_news3("SPCX", ["Dec 11: Morgan Stanley reiterated Overweight (under 12x 2028 earnings) and Barron's said it is behaving like a haven in the AI selloff; +4.0% to $144.76"],
+       [_CN11, ("Barron's · Why SpaceX stock is behaving like a haven", "https://www.barrons.com/articles/spacex-stock-haven-ai-selloff-d1e1c179")])
+_news3("TER", ["Dec 11: led the chip-equipment rebound, +6.8%, on TSMC's November sales (+64%) (Seeking Alpha, Wedbush)"])
+_news3("NBIS", ["Dec 11: −6.6% as Nscale's financing scramble kept hitting the neoclouds (CNBC, FT)"], [_NS11])
+_news3("CRWV", ["Dec 11: −7.2%; Nscale paused its 8 GW campus pending financing and Wells Fargo said credit risk is turning into project delays (CNBC)"], [_NS11])
+_news3("IREN", ["Dec 11: −12.2%, the weakest on your lists; the FT says indebted AI builders face a financing squeeze"],
+       [("FT · Low tide approaches for indebted AI builders", "https://www.ft.com/content/691b8278-63bc-494b-94fd-1854e84d4357")])
+_news3("AKAM", ["Dec 11: Jefferies upgraded peer Cloudflare to Buy on an AI-inference inflection (CNBC); AKAM +1.3%"], [_CN11])
+_news3("ORCL", ["Reports Mon Dec 14 after the close: guide adj EPS $1.85–$1.93, revenue +30–34%; cloud revenue and cash burn in focus (Seeking Alpha)"],
+       [("Seeking Alpha · Oracle Q2 earnings on deck", "https://seekingalpha.com/news/4681656-oracle-q2-earnings-on-deck-cloud-revenue-cash-burn-in-focus")])
+_news3("COIN", ["Dec 11: reported delays on some wire and direct-deposit transactions (Seeking Alpha); −3.0% with bitcoin near $46.7K"])
+for _key, _lab, _names in LISTS:
+    for _t in _names:
+        _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
+        _h = sorted(_h, key=lambda x: 0 if "Dec 11" in x else 1)[:1]
+        S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
