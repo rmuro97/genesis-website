@@ -1786,3 +1786,66 @@ for _key, _lab, _names in LISTS:
         _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
         _h = sorted(_h, key=lambda x: 0 if "Dec 11" in x else 1)[:1]
         S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
+
+# ---------------- NOK (new on his Dip list Dec 15) ----------------
+SEC_NOK = "https://www.sec.gov/Archives/edgar/data/924613/000110465926117972/tm2628115d1_6k.htm"
+S["NOK"] = dict(
+ name="Nokia", what="Network equipment (Finland; NYSE ADR): IP routing, optical networking (Infinera) and fixed access for AI data centers and telecoms, plus mobile radio (5G, AI-RAN).",
+ results="Q3 2026 (reported Oct 22): net sales EUR 5.15B (about US$5.88B), +10% (+9% in constant currency); Network Infrastructure +15%, led by IP Networks +43% and Optical +18%; sales to AI & Cloud customers +123% and orders +118% (EUR 1.5B of new AI & Cloud orders). Comparable operating margin 11.7% (+220 bp); comparable EPS EUR 0.09 (reported EUR 0.03 after restructuring). Operating cash flow only EUR 95M vs EUR 597M a year ago; net cash EUR 2.58B (SEC 6-K). US$ at Nokia's 1.14 planning rate.",
+ guide="2026 comparable operating profit EUR 2.1–2.6B (about US$2.4–3.0B), with the full year above the midpoint and Q4 sales +20–24% q/q; Network Infrastructure +12–14%. Free-cash-flow conversion cut to 35–55% as it adds EUR 400M of working capital and accelerates restructuring (EUR 1.1B of charges). Expects combined Optical and IP Networks to grow 25–30% in 2027 (SEC 6-K).",
+ capex="2026 plan: EUR 750–850M (about US$855–970M), lowered on real-estate changes and timing; optical manufacturing expansion on track. Spent EUR 476M (about US$543M) in the first 9 months vs EUR 458M a year ago (SEC 6-K cash-flow statement).",
+ partners=["Nvidia: AI-RAN platform; first AI-RAN call on a live network with T-Mobile and Nvidia (SEC 6-K)", "Google: optical and IP networks for its EUR 13B investment in Finland", "Infinera (acquired): integration done by end-2026, a year early, EUR 200M of net synergies"],
+ catalysts=["Q4 report Thu Jan 28 (confirmed in Nokia's 2027 financial calendar, SEC 6-K Dec 1)",
+            "Fell about 15% after its Oct 22 report on weak free cash flow (Seeking Alpha); among Europe's biggest losers Dec 11 on AI-chip worries (Bloomberg)",
+            "Hyperscaler AI-networking orders; Ciena, Coherent and Arista reads"],
+ macro="AI data-center networking spend, telecom operator capex, the euro, and US–China tariffs and export controls.",
+ risks="Weak cash conversion and heavy restructuring; mobile radio is low-growth; telecom capex cycles; about 55% off its June high, so sentiment is fragile.",
+ src=[("SEC 6-K · Q3 2026 interim report and 2026 outlook", SEC_NOK),
+      ("SEC 6-K · 2027 financial calendar", "https://www.sec.gov/Archives/edgar/data/924613/000110465926132970/tm2630981d1_6k.htm"),
+      ("Seeking Alpha · Nokia: crashing below the buy zone", "https://seekingalpha.com/article/4975722-nokia-crashing-below-the-buy-zone")])
+S["NOK"]["profile"] = "Nokia (Espoo, Finland; NYSE ADRs) is one of the big three telecom-equipment makers. After buying Infinera it is repositioning around AI data-center connectivity: IP routers and optical links for hyperscalers, which more than doubled its AI & Cloud sales in 2026, alongside its legacy mobile-radio business, where it is building AI-RAN with Nvidia."
+
+# ---------------- DEC 15 LISTS (47 names): Top 10 (LRCX #3, SPCX #5, NVDA up; HPE down); Portfolio 16 (NBIS #1, HPE #2); Dip 21 (NOK new #5, QCOM #4) ----------------
+_DEC11L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["AMZN", "BE", "LRCX", "AVGO", "SPCX", "SKHY", "NVDA", "DRAM", "LYTE", "MRVL"]),
+ ("portfolio", "2026 Portfolio", ["NBIS", "HPE", "AMAT", "KLAC", "TER", "ASX", "DOCN", "ARM", "VRT", "EWT", "APH", "CRDO", "INTC", "IONQ", "VICR", "CSCO"]),
+ ("dips", "15–50% Dip", ["ALAB", "TSM", "CLS", "QCOM", "NOK", "DDOG", "NOW", "HOOD", "SNDK", "CBRS", "ORCL", "AKAM", "CRWV", "IREN", "NCLD", "VST", "GLW", "COIN", "CRCL", "BABA", "DKS"]),
+]
+_OLD11 = {t: (lab, i) for lab, ns in _DEC11L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _t not in _OLD11:
+            _h = [f"New on your lists Dec 15: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD11[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD11[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 15"]
+        elif _OLD11[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD11[_t][1]}) Dec 15"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]
+
+_news3("ORCL", ["Dec 14 after the close: FQ2 revenue $22.1B vs $21.32B expected, adj. EPS $2.04 vs $1.89 (helped by a $2.7B Ampere-stake gain), cloud +80%, OCI +146%, Q3 guide above; about +6% after hours (CNBC). RPO $638B missed ~$692B; it says FY2030 plans are fully funded (WSJ)"],
+       [("CNBC · Oracle beats, shares rise after hours", "https://www.cnbc.com/quotes/ORCL")][:0])
+_news3("MRVL", ["Dec 14: BofA upgraded it to Buy with a $200 target, calling it a share gainer and saying the slide overcompensated for Lumentum-deal risk (CNBC, Seeking Alpha; Barron's: 'Why BofA loves Marvell after a 41% slide')"])
+_news3("AMZN", ["Dec 14: Wells Fargo raised its target to $360 from $326 (Overweight) and sees hyperscaler capex accelerating in 2027 (CNBC); expanding data-center capacity in Singapore (MarketWatch)"])
+_news3("SPCX", ["Dec 14: Wells Fargo kept Overweight but cut its target to $240 from $275 (CNBC); EU budget cuts may delay Europe's push to replace Starlink (Bloomberg); Starship Flight 16 targeted Dec 16 (FAA pending)"])
+_news3("NVDA", ["Dec 14: BofA cut its target to $180 from $280 (Buy) and Evercore to $151; senators want Lutnick to revoke export licenses before his Dec 17 hearing (Washington Post, MarketWatch). −3.1%"])
+_news3("CRWV", ["Dec 14: closed a $4.3B investment-grade financing facility backed by contracted demand (Barron's); leaves the Nasdaq-100 at the Dec 18 close"])
+_news3("SKHY", ["Dec 14: −3.7% on a report that Samsung will start HBM4E production about three months early (Seeking Alpha); Nikkei Asia flags peak memory prices and China's CXMT as threats"])
+_news3("DDOG", ["Dec 14: +6.4% as money rotated into software from chips, with no company news (Seeking Alpha)"])
+for _t in ("LRCX", "AMAT", "KLAC"):
+    _news3(_t, ["Dec 14: chip equipment led the selloff (LRCX −4.2%, AMAT −4.1%, KLAC −4.8%) on export-control pressure, the MATCH Act over ASML's China sales and the G20 (CNBC, MarketWatch)"])
+for _key, _lab, _names in LISTS:
+    for _t in _names:
+        _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
+        _h = sorted(_h, key=lambda x: 0 if "Dec 15" in x else 1)[:1]
+        S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
+_news3("QCOM", ["Dec 14: −4.7% with the chip selloff on export-control headlines and the Nvidia license fight (CNBC, MarketWatch)"])
+S["ORCL"]["results"] = "Fiscal Q2 2027 (reported Dec 14 after the close): revenue $22.1B (+38%) vs $21.32B expected; adjusted EPS $2.04 vs $1.89, helped by a $2.7B gain on its Ampere stake; cloud revenue $14.3B (+80%) and OCI infrastructure +146% (CNBC). Remaining performance obligations $638B vs about $692B expected (WSJ). Shares rose about 6% after hours (CNBC)."
+S["ORCL"]["guide"] = "Fiscal Q3 guidance above estimates on revenue and cloud (CNBC). Oracle says its investment plans through fiscal 2030 are fully funded with no new capital needed, and its Texas data center is complete (WSJ)."
+for _t in ("QCOM", "ORCL"):
+    _c = S[_t]["catalysts"]; _h = [x for x in _c if x.startswith(_NOTE)][:1]
+    S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
+S["ORCL"]["catalysts"] = [c for c in S["ORCL"]["catalysts"] if not c.startswith("Reports Mon Dec 14")]
