@@ -1849,3 +1849,4 @@ for _t in ("QCOM", "ORCL"):
     _c = S[_t]["catalysts"]; _h = [x for x in _c if x.startswith(_NOTE)][:1]
     S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
 S["ORCL"]["catalysts"] = [c for c in S["ORCL"]["catalysts"] if not c.startswith("Reports Mon Dec 14")]
+S["NOK"]["risks"] += " Nasdaq's consensus target ($16, 5 analysts) looks stale against a $7.49 price after the selloff, so treat it with caution."

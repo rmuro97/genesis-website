@@ -423,11 +423,16 @@ for i, t in enumerate(SHUT_T, 1):
     if (IVF[t].get("ex") or {}).get("verdict") == "Cheap":
         asty.append(("BACKGROUND", (0, i), (-1, i), OKBG))
 at.setStyle(TableStyle(asty))
-story += [PageBreak(), Paragraph(f"After earnings: the other {len(SHUT_T)} name" + ("" if len(SHUT_T) == 1 else "s") + (f" ({SHUT_T[0]})" if len(SHUT_T) == 1 else ""), S_H1),
-          Paragraph("No new options on these until their report is out (Rules 3 and 4). IV here is estimated without the earnings move, from two expiries after the report, "
-                    "so you know where each one stands and the first day you can buy (skipping Fridays and Rule 3 data days). Recheck live after the report: IV usually drops once earnings pass.", S_M),
-          Spacer(1, 3), at,
-          Spacer(1, 12), Paragraph("The next 5 sessions: when you can trade", S_H1)]
+if SHUT_T:
+    story += [PageBreak(), Paragraph(f"After earnings: the other {len(SHUT_T)} name" + ("" if len(SHUT_T) == 1 else "s") + (f" ({SHUT_T[0]})" if len(SHUT_T) == 1 else ""), S_H1),
+              Paragraph("No new options on these until their report is out (Rules 3 and 4). IV here is estimated without the earnings move, from two expiries after the report, "
+                        "so you know where each one stands and the first day you can buy (skipping Fridays and Rule 3 data days). Recheck live after the report: IV usually drops once earnings pass.", S_M),
+              Spacer(1, 3), at,
+              Spacer(1, 12), Paragraph("The next 5 sessions: when you can trade", S_H1)]
+else:
+    story += [PageBreak(), Paragraph("No names blocked by earnings", S_H1),
+              Paragraph("Every name on your lists has at least one allowed expiry (7–60 DTE, ending before its next report), so nothing is shut out by Rule 3 this week. Oracle reported Dec 14; its first buy day is Wed Dec 16.", S_M),
+              Spacer(1, 12), Paragraph("The next 5 sessions: when you can trade", S_H1)]
 wt = Table([[Paragraph(f"<b>{a}</b>", S_B), Paragraph(X(b), S_B)] for a, _, b in WEEK], colWidths=[1.05 * inch, CW - 1.05 * inch])
 ws = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
       ("LINEBELOW", (0, 0), (-1, -2), 0.5, colors.white)]
