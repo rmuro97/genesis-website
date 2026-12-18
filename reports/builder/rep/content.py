@@ -1850,3 +1850,67 @@ for _t in ("QCOM", "ORCL"):
     S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
 S["ORCL"]["catalysts"] = [c for c in S["ORCL"]["catalysts"] if not c.startswith("Reports Mon Dec 14")]
 S["NOK"]["risks"] += " Nasdaq's consensus target ($16, 5 analysts) looks stale against a $7.49 price after the selloff, so treat it with caution."
+
+# ---------------- SAP and BKNG (new on his Dip list Dec 18) ----------------
+SEC_SAP = "https://www.sec.gov/Archives/edgar/data/1000184/000110465926118617/tm2628113d1_ex99-1.htm"
+S["SAP"] = dict(
+ name="SAP", what="The largest enterprise-software maker (Walldorf, Germany; NYSE ADR): cloud ERP (RISE/GROW with SAP), finance, supply-chain and HR apps, plus Business AI (Joule).",
+ results="Q3 2026 (reported Oct 21): total revenue EUR 10.27B (about US$11.7B), +13% (+12% constant currency), the first quarter above EUR 10B; cloud revenue EUR 6.67B, +26%; Cloud ERP Suite +29%; current cloud backlog EUR 24.1B, +28%. Non-IFRS operating profit EUR 3.03B, +18% (margin 29.5%); free cash flow EUR 1.72B, +36% (SEC 6-K). US$ at about $1.14 per euro.",
+ guide="2026: cloud revenue toward the upper end of EUR 25.8–26.2B (+23–25% constant currency); cloud and software revenue toward the upper end of EUR 36.3–36.8B; non-IFRS operating profit EUR 11.8–12.2B; free cash flow about EUR 10B. Expects total revenue growth to accelerate in 2027 (SEC 6-K).",
+ capex="2026: EUR 521M (about US$0.6B) on intangible assets and property in the first 9 months vs EUR 559M a year ago (SEC 6-K cash-flow statement). Light, software-style capex; it spent EUR 1.83B on acquisitions and EUR 4.12B on buybacks in the same period.",
+ partners=["Business AI (Joule agents) across its cloud ERP suite", "Hyperscaler partners for RISE with SAP cloud hosting", "Acquisitions: EUR 1.83B of business combinations in the first 9 months of 2026"],
+ catalysts=["Q4 report late January (date not set; est.)", "Cloud backlog growth and 2027 guidance", "The AI-agents-vs-software-seats debate weighing on enterprise apps (see NOW)"],
+ macro="Enterprise IT budgets, the euro, and fears that AI agents reduce software seat demand.",
+ risks="Support revenue is shrinking as customers move to the cloud; AI-disruption worries for seat-based software; currency; about 20% off its 1-year high.",
+ src=[("SEC 6-K · Q3 2026 quarterly statement and 2026 outlook", SEC_SAP)])
+S["SAP"]["profile"] = "SAP SE (Walldorf, Germany; NYSE ADRs) makes the enterprise resource planning (ERP) software that runs finance, supply chains and HR at most large companies. It is moving customers to cloud subscriptions (RISE with SAP), where revenue grows about 25% a year, and adding Joule AI agents across the suite."
+
+SEC_BKNG = "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000044/q3-26bkngearningsrelease.htm"
+S["BKNG"] = dict(
+ name="Booking Holdings", what="The largest online-travel company: Booking.com, Priceline, Agoda, Kayak and OpenTable.",
+ results="Q3 2026 (reported Nov 3): gross bookings $54.5B, +10%; room nights 345M, +7%; revenue $8.9B, −1% after a $900M FTC-related reduction (adjusted revenue $9.8B, +9%); adjusted EPS $4.66, +17%; adjusted EBITDA $4.6B, +9%; free cash flow $1.1B, −22% (SEC 8-K). Shares split 25-for-1 on Apr 2, 2026.",
+ guide="Q4 2026: room nights +1–3%, gross bookings +2–4%, adjusted revenue +0–2%, adjusted EBITDA about flat; full-year 2026 gross bookings and adjusted revenue up high single digits, adjusted EPS up low-to-mid teens. Demand moderated late in Q3 and October was hit by Middle East disruptions and higher airfares (SEC 8-K).",
+ capex="2026: $251M of property and equipment in the first 9 months vs $249M a year ago (SEC 8-K cash-flow statement). Asset-light; it returned $2.1B in buybacks in Q3 with $12.4B left, plus a $0.42 quarterly dividend.",
+ partners=["AI trip-planning tools and collaborations with leading AI platforms (company release)", "Hotel, airline and restaurant partners across Booking.com, Priceline, Agoda, OpenTable"],
+ catalysts=["Q4 report about late February (est.)", "Nov 13: issued new senior notes (SEC 8-K)", "Travel demand vs the Middle East conflict and airfares"],
+ macro="Consumer travel spending, the dollar, oil and airfares, and Middle East disruption.",
+ risks="Softer international travel and the Middle East conflict (company guidance); an FTC matter ($900M revenue reduction plus a $100M accrued loss); AI agents could disintermediate online travel agencies; about 30% off its 1-year high.",
+ src=[("SEC 8-K · Q3 2026 results and Q4 guidance", SEC_BKNG)])
+S["BKNG"]["profile"] = "Booking Holdings (Norwalk, Connecticut) runs Booking.com, the world's largest hotel and lodging marketplace, plus Priceline, Agoda, Kayak and OpenTable. It earns commissions on about $200B a year of travel bookings and is building AI trip-planning into its apps."
+
+# ---------------- DEC 18 LISTS (42 names) ----------------
+_DEC15L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["NVDA", "AVGO", "BE", "SKHY", "HPE", "NBIS", "DOCN", "LRCX", "MRVL", "LYTE"]),
+ ("portfolio", "2026 Portfolio", ["AMZN", "SPCX", "CRDO", "DRAM", "ARM", "QCOM", "INTC", "AMAT", "KLAC", "ASX", "VRT", "APH", "IONQ", "IREN", "EWT"]),
+ ("dips", "15–50% Dip", ["TER", "VICR", "NOK", "HOOD", "CRWV", "NOW", "SAP", "ORCL", "TSM", "CLS", "SNDK", "NCLD", "VST", "COIN", "BABA", "GLW", "BKNG"]),
+]
+_OLD15 = {t: (lab, i) for lab, ns in _DEC15L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _t not in _OLD15:
+            _h = [f"New on your lists Dec 18: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD15[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD15[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 18"]
+        elif _OLD15[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD15[_t][1]}) Dec 18"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]
+
+_news3("NVDA", ["Dec 17: +11.8%, its best day since Huang's reinstatement, after Lutnick told the Senate Huang should not be indicted (CNBC); later Lutnick said Nvidia risks penalties (Bloomberg); senators want its board to testify by Jan 29"])
+_news3("AVGO", ["Dec 17: +7.9% as Wells Fargo named it a top 2027 chip pick (Seeking Alpha, MarketWatch); Musk denied a Reuters report that SpaceX is building an AI chip with Broadcom (Bloomberg)"])
+_news3("SKHY", ["Dec 17–18: Micron beat (revenue $63.61B) and guided Q2 to $68B ±$1.5B, a narrow beat; memory sold off Friday (CNBC), though Micron says HBM is sold out for 2027"])
+_news3("LRCX", ["Dec 16–17: Samsung's up-to-$133B Texas plan, TSMC's $22.6B Texas fab and Micron's $25B New York site are equipment demand (Bloomberg, NYTimes, WSJ)"])
+_news3("MRVL", ["Dec 17: +11% as Barron's named it a leader of the Anthropic-driven AI rally"])
+_news3("AMZN", ["Dec 17: NYC passed the delivery-worker bill 41–8; Amazon warned of price increases (Bloomberg, WSJ)"])
+_news3("SPCX", ["Dec 18: TD Cowen reiterated Buy ahead of Sunday's Starship launch window (CNBC)"])
+_news3("CRDO", ["Dec 17: +15.7%, leading the S&P 500 (Barron's), after Piper's Overweight initiation"])
+_news3("IREN", ["Dec 18: won ERCOT base-load classification for 3.2 GW of Texas projects (Seeking Alpha)"])
+_news3("DRAM", ["Dec 18: −5% pre-market as memory fell after Micron's narrow guide beat (CNBC)"])
+for _key, _lab, _names in LISTS:
+    for _t in _names:
+        _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
+        _h = sorted(_h, key=lambda x: 0 if "Dec 18" in x else 1)[:1]
+        S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
