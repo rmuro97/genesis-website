@@ -733,5 +733,20 @@
   "em": null,
   "n_allowed": 0,
   "ex": null
+ },
+ "OKLO": {
+  "S": 21.89,
+  "hv": 93.2,
+  "exp": null,
+  "dte": null,
+  "iv": null,
+  "spread": null,
+  "ratio": null,
+  "verdict": "Error",
+  "hv_has_earn": false,
+  "wide": false,
+  "em": null,
+  "n_allowed": 0,
+  "ex": null
  }
 }

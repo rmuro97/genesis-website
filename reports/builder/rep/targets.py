@@ -188,3 +188,9 @@ T["SPCX"] = [("Jefferies", "Buy (initiated)", 210, "Nov 23", "CNBC", CN + "2026/
 # ---- Dec edition (week of Nov 23–27) ----
 T["HPE"] = [("Piper Sandler", "", 54, "Nov 24 (from $70)", "Seeking Alpha", SA_ + "4676038-hpe-shares-slump-on-warning-of-margin-pressure-from-ai-servers")] + T.get("HPE", [])[:3]
 T["MRVL"] = [("Susquehanna", "Positive", 225, "Nov 23 (from $300)", "Seeking Alpha", SA_ + "4675740-marvell-target-lowered-at-susquehanna-ahead-of-earnings")] + T.get("MRVL", [])[:3]
+# ---- Dec 19: SAP, BKNG (added Dec 18) and OKLO (added Dec 19) ----
+T["OKLO"] = [("Guggenheim", "Buy (upgraded)", 38, "Nov 20", "CNBC", CN + "2026/11/20/fridays-biggest-analyst-calls-like-anthropic.html"),
+             ("JPMorgan", "", 34, "Dec 11 (from $83)", "CNBC via TipRanks", CN + "quotes/OKLO")]
+T["BKNG"] = [("Guggenheim", "Buy (initiated)", 195, "Dec 8", "CNBC", CN + "2026/12/08/booking-holdings-guggenheim-ai-travel.html"),
+             ("Jefferies", "", 170, "Dec 14 (from $180)", "CNBC via TipRanks", CN + "quotes/BKNG")]
+T["SAP"] = [("BofA", "Buy, top pick", 282, "Dec 7: EUR 247 (from EUR 244), about $282", "CNBC via TipRanks", CN + "quotes/SAP")]

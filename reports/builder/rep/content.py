@@ -1914,3 +1914,51 @@ for _key, _lab, _names in LISTS:
         _c = S[_t].get("catalysts", []); _h = [x for x in _c if x.startswith(_NOTE)]
         _h = sorted(_h, key=lambda x: 0 if "Dec 18" in x else 1)[:1]
         S[_t]["catalysts"] = _h + [x for x in _c if x not in _h and not x.startswith(_NOTE)][: 5 - len(_h)]
+
+# ---------------- OKLO (new on his Dip list Dec 19) ----------------
+SEC_OKLO = "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm"
+SEC_OKLO8K = "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm"
+S["OKLO"] = dict(
+ name="Oklo", what="Advanced-nuclear developer (Santa Clara, California): Aurora metal-fueled fast-reactor powerhouses (15–75 MWe each), plus nuclear fuel recycling and fabrication and radioisotope production.",
+ results="Q3 2026 (10-Q filed Nov 6): revenue $1.9M (radioisotopes; no power revenue yet); operating expenses $84.3M (R&D $41.6M, G&A $41.6M); loss from operations $71.0M; net loss $41.7M ($0.22 a share) after $27.9M of interest income. Cash, cash equivalents and marketable securities about $3.13B at Sep 30 (plus $81.9M restricted), up from $1.41B at Dec 31, after $2.25B net raised by selling 32.6M shares at the market this year at an average $70 (SEC 10-Q).",
+ guide="No revenue or earnings guidance. Targets its first Aurora powerhouse (Aurora-ID, at Idaho National Laboratory) in 2028–2029, and says its cash covers at least the next 12 months (SEC 10-Q).",
+ capex="2026: $280.9M of property, plant and equipment in the first 9 months vs $6.3M a year ago, plus $46.0M accrued but not yet paid at Sep 30 (SEC 10-Q cash-flow statement), for Aurora-ID, the Groves test reactor and fuel facilities. Spending ramps as Aurora-ID and the 1.2 GW Meta campus in Ohio move into construction.",
+ partners=["Meta: Jan 5 prepayment agreement for a 1.2 GW power campus in Pike County, Ohio (SEC 10-Q)",
+           "Switch: 12 GW master power agreement (Dec 2024); letters of intent with Equinix, Diamondback Energy and Prometheus Hyperscale",
+           "Centrus: HALEU fuel deals Sep 30 (for Meta) and Nov 11 ($35M of prepayments, take-or-pay deliveries 2029–2031) (SEC 8-K)",
+           "Kiewit, lead constructor for Aurora-ID; DOE and Los Alamos on fuel and reactor work; Lightbridge fuel collaboration (expanded Dec 17)"],
+ catalysts=["Dec 17–18: +8.7% then +8.3% to $21.89 after an expanded Lightbridge collaboration on uranium supply, fuel testing at the Groves reactor, isotope-reactor fuel and recycling (Seeking Alpha)",
+            "Groves Isotope Test Reactor (Lockhart, Texas) reached first criticality Aug 5, the first reactor under DOE's Reactor Pilot Program (SEC 10-Q)",
+            "Aurora-ID approvals so far: DOE nuclear safety design (Feb), NRC principal design criteria (Apr), DOE preliminary safety analysis (Jun) (SEC 10-Q)",
+            "Analysts: Guggenheim upgraded to Buy, $38 (Nov 20, CNBC); JPMorgan cut its target to $34 from $83 (Dec 11, CNBC via TipRanks)",
+            "Q4 results and 10-K: date not set"],
+ macro="AI data-center power demand, DOE and NRC licensing speed, HALEU fuel supply and interest rates: a long-dated, pre-revenue story.",
+ risks="No power revenue until its first plant (2028–2029 target): first-of-a-kind cost and schedule risk, plus fuel supply. Heavy dilution (32.6M shares sold this year) and frequent insider sales (Form 4 and 144 filings through Dec 18). About $3.1B of cash backs a market value near $4.3B (195M shares). Down 79% from its Jan 9 high close of $105.31.",
+ src=[("SEC 10-Q · Q3 2026", SEC_OKLO), ("SEC 8-K · Centrus HALEU agreement, Nov 17", SEC_OKLO8K),
+      ("Seeking Alpha · Oklo posts another gain, climbs 9% (Dec 18)", "https://seekingalpha.com/news/4684755-oklo-posts-another-gain-climbs-9"),
+      ("CNBC · Friday's biggest analyst calls (Nov 20)", "https://www.cnbc.com/2026/11/20/fridays-biggest-analyst-calls-like-anthropic.html")])
+S["OKLO"]["profile"] = "Oklo (Santa Clara, California) is developing Aurora, small metal-fueled fast-reactor power plants of 15–75 megawatts each, to sell electricity to data centers, the military and industry under long-term contracts. It also recycles used nuclear fuel and makes radioisotopes. No plant runs yet: the first is targeted for 2028–2029 at Idaho National Laboratory, and Meta is backing a 1.2 GW campus in Ohio."
+
+# Names added while Nasdaq's feed is down: no Nasdaq consensus, option data or earnings date yet
+NOFEED = {"SAP", "BKNG", "OKLO"}
+
+# ---------------- DEC 19 LISTS (43 names) ----------------
+_DEC18L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["NVDA", "AVGO", "BE", "LRCX", "ORCL", "SKHY", "HPE", "IREN", "LYTE", "AMZN"]),
+ ("portfolio", "2026 Portfolio", ["ARM", "DRAM", "SPCX", "MRVL", "DOCN", "QCOM", "NBIS", "IONQ", "AMAT", "KLAC", "ASX", "SNDK", "CRDO", "INTC", "VRT", "APH", "EWT"]),
+ ("dips", "15–50% Dip", ["TER", "VICR", "NOK", "HOOD", "CRWV", "NOW", "OKLO", "SAP", "TSM", "CLS", "NCLD", "VST", "COIN", "BABA", "GLW", "BKNG"]),
+]
+_OLD18 = {t: (lab, i) for lab, ns in _DEC18L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _t not in _OLD18:
+            _h = [f"New on your lists Dec 19: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD18[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD18[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 19"]
+        elif _OLD18[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD18[_t][1]}) Dec 19"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]

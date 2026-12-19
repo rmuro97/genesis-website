@@ -47,3 +47,4 @@
 {"t": "DKS", "close": 132.28, "exp": "2027-03-19", "april": false, "dte": 94, "hv20": 76.6, "hv60": 57.3, "atmStrike": 130.0, "atmIv": 51.0, "atmCost": 1660, "ratio60": 0.89, "ratio20": 0.67, "verdict": "Cheap", "pick": {"strike": 150.0, "ask": 7.4, "bid": 6.8, "cost": 740, "breakeven": 157.4, "toBreakeven": 19.0, "otm": 13.4, "iv": 48.4, "delta": 0.36, "spread": 8.5, "oi": 1372, "vol": 2, "liquid": true, "sizes": [2]}, "earn": null, "spansEarnings": true}
 {"t": "SAP", "close": 199.71, "verdict": "No chain", "note": "option data unavailable (Nasdaq feed down Dec 18)"}
 {"t": "BKNG", "close": 153.22, "verdict": "No chain", "note": "option data unavailable (Nasdaq feed down Dec 18)"}
+{"t": "OKLO", "close": 21.89, "verdict": "No chain", "note": "option data unavailable (Nasdaq feed down since Dec 17)"}
