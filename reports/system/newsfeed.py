@@ -136,7 +136,7 @@ for _l in CV["lists"]:
         LIST_OF.setdefault(_t, _l["key"])
 LW = lambda t: LISTW.get(LIST_OF.get(t), 1.5)
 CATS = [  # (category, weight, pattern) — first match wins, checked against the headline
-    ("Earnings/Guidance", 3.0, r"earnings|results|revenue|guidance|outlook|forecast|quarter|\bQ[1-4]\b|beats?\b|miss(?:es|ed)?\b|\bEPS\b|profit"),
+    ("Earnings/Guidance", 3.0, r"earnings|results|revenue|guidance|outlook|forecast|quarter|\bQ[1-4]\b|(?:beats?|miss(?:es|ed)?|tops?|lags?) (?:estimates|expectations|forecasts|views|consensus)|\bEPS\b|profit"),
     ("Deal/Contract", 2.8, r"acqui|merger|takeover|\bdeal\b|contract|agreement|partnership|tie-up|\border|\bstake\b|invest(?:s|ment)\b|buyback|offering|supply|financing|IPO"),
     ("Analyst", 2.5, r"upgrade|downgrade|price target|initiat|overweight|underweight|outperform|underperform|\bbuy rating|top pick|reiterat|\bcuts? to\b|\braises? to\b|best idea"),
     ("Regulatory", 2.5, r"export|\bban\b|probe|antitrust|\bFTC\b|\bDOJ\b|\bSEC\b|tariff|sanction|lawsuit|sued|approv|\bNRC\b|licen[cs]e|\bbill\b|Senate|House|Congress|regulat|MATCH Act|Overwatch"),
