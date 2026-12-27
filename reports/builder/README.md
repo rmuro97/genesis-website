@@ -29,3 +29,9 @@ Run everything from this folder with `/usr/bin/python3` (needs reportlab + matpl
 
 ## Nasdaq access
 Nasdaq's CDN blocks Python's urllib but not curl, so run the Nasdaq fetch steps through `curlrun.py`, e.g. `python3 curlrun.py pdf/fetch.py`, `python3 curlrun.py rep/fetch_consensus.py`, `python3 curlrun.py rep/fetch_targets.py`, `python3 curlrun.py iv/fetch_iv.py .`. `pdf/fetch.py` and `iv/fetch_iv.py` use assetclass=etf for the names in `ETFS`.
+
+## When Nasdaq's feed is down (Dec 17, 2026 on)
+Use the second-feed fallbacks instead of steps 3–5b: `python3 alt_data.py` (closes into `pdf/hist.json`, consensus into
+`rep/consensus.json` and `rep/consensus_pt.json`), `python3 alt_iv.py` then `python3 iv/analyze.py .` and `python3 iv/exearn.py .`,
+and `python3 alt_april.py` (writes `iv/april.jsonl`). Same output formats. Label figures "single feed" in the report, never name the
+feed, and re-verify on two feeds when Nasdaq returns. `sf.py` keeps a cookie jar in `.sf_jar` (git-ignored).

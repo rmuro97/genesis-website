@@ -1,378 +1,462 @@
 {
- "AMZN": {
-  "ann": "Feb 4, 2027",
-  "eps": "2.47.",
-  "n": "14",
+ "NVDA": {
+  "ann": "Feb 24, 2027",
+  "eps": "2.87",
+  "n": "44",
   "time": "",
+  "status": "estimated",
+  "prior": "1.62",
+  "est": true,
+  "qend": "2027-01-31"
+ },
+ "AVGO": {
+  "ann": "Mar 3, 2027",
+  "eps": "3.83",
+  "n": "40",
+  "time": "AMC",
   "status": "expected",
-  "prior": "1.95."
+  "prior": "1.95",
+  "est": false,
+  "qend": "2026-10-31"
  },
  "BE": {
   "ann": "Feb 4, 2027",
-  "eps": "0.96.",
-  "n": "3",
+  "eps": "1.12",
+  "n": "17",
   "time": "",
-  "status": "expected",
-  "prior": "0.28."
+  "status": "estimated",
+  "prior": "0.45",
+  "est": true,
+  "qend": "2026-12-31"
  },
  "LRCX": {
   "ann": "Jan 27, 2027",
-  "eps": "2.34.",
-  "n": "9",
+  "eps": "2.35",
+  "n": "26",
   "time": "",
-  "status": "expected",
-  "prior": "1.27."
- },
- "AVGO": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "SPCX": {
-  "ann": "Jan 19, 2027",
-  "eps": "0.31.",
-  "n": "9",
-  "time": "",
-  "status": "expected",
-  "prior": null
+  "status": "estimated",
+  "prior": "1.27",
+  "est": true,
+  "qend": "2026-12-31"
  },
  "SKHY": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+  "ann": "Jan 27, 2027",
+  "eps": "8.95",
+  "n": "3",
   "time": "",
-  "status": "",
-  "prior": null
- },
- "NVDA": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "DRAM": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "LYTE": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "MRVL": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "NBIS": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": null,
+  "est": true,
+  "qend": "2026-12-31"
  },
  "HPE": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+  "ann": "Mar 2, 2027",
+  "eps": "1.36",
+  "n": "18",
   "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "0.65",
+  "est": true,
+  "qend": "2027-01-31"
  },
- "AMAT": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "KLAC": {
+ "AMZN": {
   "ann": "Feb 4, 2027",
-  "eps": "1.44.",
-  "n": "7",
+  "eps": "2.39",
+  "n": "45",
   "time": "",
-  "status": "expected",
-  "prior": "0.89."
+  "status": "estimated",
+  "prior": "1.95",
+  "est": true,
+  "qend": "2026-12-31"
  },
- "TER": {
-  "ann": "Feb 1, 2027",
-  "eps": "2.12.",
-  "n": "6",
+ "ORCL": {
+  "ann": "Mar 11, 2027",
+  "eps": "2.07",
+  "n": "31",
   "time": "",
-  "status": "expected",
-  "prior": "1.8."
- },
- "ASX": {
-  "ann": "Feb 4, 2027",
-  "eps": "0.45.",
-  "n": "1",
-  "time": "",
-  "status": "expected",
-  "prior": "0.21."
- },
- "DOCN": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "ARM": {
-  "ann": "Feb 3, 2027",
-  "eps": "0.29.",
-  "n": "9",
-  "time": "",
-  "status": "expected",
-  "prior": "0.21."
- },
- "VRT": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "EWT": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "APH": {
-  "ann": "Jan 27, 2027",
-  "eps": "0.82.",
-  "n": "3",
-  "time": "",
-  "status": "expected",
-  "prior": "0.49."
- },
- "CRDO": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "INTC": {
-  "ann": "Jan 28, 2027",
-  "eps": "0.15.",
-  "n": "12",
-  "time": "",
-  "status": "expected",
-  "prior": "0.04."
- },
- "IONQ": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "VICR": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "CSCO": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "ALAB": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "TSM": {
-  "ann": "Jan 21, 2027",
-  "eps": "5.17.",
-  "n": "6",
-  "time": "",
-  "status": "expected",
-  "prior": "3.14."
- },
- "CLS": {
-  "ann": "Jan 27, 2027",
-  "eps": "3.46.",
-  "n": "3",
-  "time": "",
-  "status": "expected",
-  "prior": "1.8."
- },
- "QCOM": {
-  "ann": "Feb 3, 2027",
-  "eps": "1.33.",
-  "n": "10",
-  "time": "",
-  "status": "expected",
-  "prior": "2.8."
- },
- "NOK": {
-  "ann": "Jan 28, 2027",
-  "eps": "0.17.",
-  "n": "6",
-  "time": "BMO",
-  "status": "expected",
-  "prior": "0.21."
- },
- "DDOG": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "1.79",
+  "est": true,
+  "qend": "2027-02-28"
  },
  "NOW": {
   "ann": "Jan 27, 2027",
-  "eps": "0.62.",
-  "n": "14",
+  "eps": "1.07",
+  "n": "38",
   "time": "",
-  "status": "expected",
-  "prior": "0.52."
- },
- "HOOD": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "SNDK": {
-  "ann": "Feb 4, 2027",
-  "eps": "7.02.",
-  "n": "6",
-  "time": "",
-  "status": "expected",
-  "prior": "0.73."
- },
- "CBRS": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "ORCL": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "AKAM": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
- },
- "CRWV": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "0.92",
+  "est": true,
+  "qend": "2026-12-31"
  },
  "IREN": {
   "ann": "Feb 4, 2027",
-  "eps": "-0.62.",
-  "n": "4",
+  "eps": "-1.31",
+  "n": "2",
   "time": "",
-  "status": "expected",
-  "prior": "-0.44."
+  "status": "estimated",
+  "prior": "-0.03",
+  "est": true,
+  "qend": "2026-12-31"
  },
- "NCLD": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+ "MRVL": {
+  "ann": "Mar 4, 2027",
+  "eps": "1.47",
+  "n": "29",
   "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "0.80",
+  "est": true,
+  "qend": "2027-01-31"
+ },
+ "ARM": {
+  "ann": "Feb 3, 2027",
+  "eps": "0.56",
+  "n": "31",
+  "time": "AMC",
+  "status": "expected",
+  "prior": "0.43",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "SPCX": {
+  "ann": "Feb 9, 2027",
+  "eps": "0.38",
+  "n": "25",
+  "time": "",
+  "status": "estimated",
+  "prior": null,
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "NOK": {
+  "ann": "Jan 28, 2027",
+  "eps": "0.17",
+  "n": "7",
+  "time": "BMO",
+  "status": "expected",
+  "prior": "0.19",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "DOCN": {
+  "ann": "Feb 23, 2027",
+  "eps": "0.32",
+  "n": "17",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.44",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "QCOM": {
+  "ann": "Feb 3, 2027",
+  "eps": "2.27",
+  "n": "27",
+  "time": "",
+  "status": "estimated",
+  "prior": "3.50",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "NBIS": {
+  "ann": "Feb 11, 2027",
+  "eps": "-1.06",
+  "n": "5",
+  "time": "",
+  "status": "estimated",
+  "prior": "-0.99",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "IONQ": {
+  "ann": "Feb 24, 2027",
+  "eps": "-0.82",
+  "n": "7",
+  "time": "",
+  "status": "estimated",
+  "prior": "1.93",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "AMAT": {
+  "ann": "Feb 11, 2027",
+  "eps": "4.37",
+  "n": "28",
+  "time": "",
+  "status": "estimated",
+  "prior": "2.38",
+  "est": true,
+  "qend": "2027-01-31"
+ },
+ "KLAC": {
+  "ann": "Jan 28, 2027",
+  "eps": "1.45",
+  "n": "22",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.89",
+  "est": true,
+  "qend": "2026-12-31"
  },
  "VST": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+  "ann": "Feb 25, 2027",
+  "eps": "1.89",
+  "n": "6",
   "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "0.54",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "ASX": {
+  "ann": "Feb 4, 2027",
+  "eps": "0.45",
+  "n": "2",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.21",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "SNDK": {
+  "ann": "Feb 10, 2027",
+  "eps": "7.12",
+  "n": "17",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.78",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "VRT": {
+  "ann": "Feb 10, 2027",
+  "eps": "2.29",
+  "n": "26",
+  "time": "",
+  "status": "estimated",
+  "prior": "1.36",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "CRDO": {
+  "ann": "Mar 3, 2027",
+  "eps": "1.61",
+  "n": "19",
+  "time": "",
+  "status": "estimated",
+  "prior": "1.07",
+  "est": true,
+  "qend": "2027-01-31"
+ },
+ "INTC": {
+  "ann": "Jan 28, 2027",
+  "eps": "0.25",
+  "n": "34",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.15",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "APH": {
+  "ann": "Jan 27, 2027",
+  "eps": "0.83",
+  "n": "14",
+  "time": "BMO",
+  "status": "expected",
+  "prior": "0.48",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "CLS": {
+  "ann": "Jan 27, 2027",
+  "eps": "3.43",
+  "n": "7",
+  "time": "",
+  "status": "estimated",
+  "prior": "2.31",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "CIEN": {
+  "ann": "Mar 11, 2027",
+  "eps": "1.85",
+  "n": "6",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.13",
+  "est": true,
+  "qend": "2026-10-31"
+ },
+ "DDOG": {
+  "ann": "Feb 11, 2027",
+  "eps": "0.70",
+  "n": "39",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.59",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "TER": {
+  "ann": "Jan 27, 2027",
+  "eps": "2.13",
+  "n": "15",
+  "time": "",
+  "status": "estimated",
+  "prior": "1.80",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "VICR": {
+  "ann": "Feb 16, 2027",
+  "eps": "1.23",
+  "n": "3",
+  "time": "",
+  "status": "estimated",
+  "prior": "1.10",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "HOOD": {
+  "ann": "Feb 10, 2027",
+  "eps": "0.56",
+  "n": "20",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.66",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "XE": {
+  "ann": "Mar 18, 2027",
+  "eps": "-0.15",
+  "n": "5",
+  "time": "",
+  "status": "estimated",
+  "prior": null,
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "CRWV": {
+  "ann": "Feb 25, 2027",
+  "eps": "-0.88",
+  "n": "20",
+  "time": "",
+  "status": "estimated",
+  "prior": "-0.89",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "OKLO": {
+  "ann": "Mar 16, 2027",
+  "eps": "-0.28",
+  "n": "14",
+  "time": "",
+  "status": "estimated",
+  "prior": "-0.27",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "SAP": {
+  "ann": "Jan 28, 2027",
+  "eps": "2.17",
+  "n": "5",
+  "time": "BMO",
+  "status": "expected",
+  "prior": "1.93",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "TSM": {
+  "ann": "Jan 14, 2027",
+  "eps": "5.16",
+  "n": "8",
+  "time": "BMO",
+  "status": "expected",
+  "prior": "3.14",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "BAC": {
+  "ann": "Jan 15, 2027",
+  "eps": "1.08",
+  "n": "13",
+  "time": "BMO",
+  "status": "expected",
+  "prior": "0.98",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "C": {
+  "ann": "Jan 14, 2027",
+  "eps": "2.23",
+  "n": "8",
+  "time": "BMO",
+  "status": "expected",
+  "prior": "1.24",
+  "est": false,
+  "qend": "2026-12-31"
+ },
+ "COIN": {
+  "ann": "Feb 11, 2027",
+  "eps": "-0.11",
+  "n": "21",
+  "time": "",
+  "status": "estimated",
+  "prior": "-2.49",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "BABA": {
+  "ann": "Feb 17, 2027",
+  "eps": "15.01",
+  "n": "17",
+  "time": "",
+  "status": "estimated",
+  "prior": "7.09",
+  "est": true,
+  "qend": "2026-12-31"
  },
  "GLW": {
   "ann": "Jan 27, 2027",
-  "eps": "0.98.",
-  "n": "5",
-  "time": "",
+  "eps": "0.98",
+  "n": "12",
+  "time": "BMO",
   "status": "expected",
-  "prior": "0.72."
+  "prior": "0.72",
+  "est": false,
+  "qend": "2026-12-31"
  },
- "COIN": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+ "BKNG": {
+  "ann": "Feb 24, 2027",
+  "eps": "2.12",
+  "n": "23",
   "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "1.95",
+  "est": true,
+  "qend": "2026-12-31"
  },
- "CRCL": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+ "BMNR": {
+  "ann": "Jan 12, 2027",
+  "eps": "-3.92",
+  "n": "1",
   "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "-15.98",
+  "est": true,
+  "qend": "2026-11-30"
  },
- "BABA": {
-  "ann": "",
-  "eps": null,
-  "n": null,
+ "MSTR": {
+  "ann": "Feb 4, 2027",
+  "eps": "-13.79",
+  "n": "4",
   "time": "",
-  "status": "",
-  "prior": null
- },
- "DKS": {
-  "ann": "",
-  "eps": null,
-  "n": null,
-  "time": "",
-  "status": "",
-  "prior": null
+  "status": "estimated",
+  "prior": "-42.93",
+  "est": true,
+  "qend": "2026-12-31"
  }
 }

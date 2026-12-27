@@ -29,16 +29,19 @@ H = json.load(open(os.path.join(HERE, "hist.json")))
 PX = {t["ticker"]: t for t in P["tickers"]}
 MK = {m["key"]: m for m in P["market"]}
 # EDIT EACH MONTH: TODAY = the edition date (the Monday after the build Sunday); NEXT_SESSION = first trading day.
-TODAY = dt.date(2026, 12, 19)
-NEXT_SESSION = dt.date(2026, 12, 21)
+TODAY = dt.date(2026, 12, 28)
+NEXT_SESSION = dt.date(2026, 12, 28)
 LAST = max(dt.date.fromisoformat(r[-1][0]) for r in H.values())  # last official close in pdf/hist.json
 LIVE_AT = os.environ.get("LIVE_AT", "")  # intraday build: the last row in hist.json is a live, cross-checked price at this time, not a close
 PXLAB = (f"LIVE {LIVE_AT.replace(' PT', '')}" if LIVE_AT else f"CLOSE {LAST:%b} {LAST.day}").upper()
 # EDIT EACH MONTH: Rule 3 data days (FOMC, CPI, PCE, PPI, jobs, GDP) and market holidays for the next ~2 months
 RULE3_DAYS = {dt.date(2026, 10, 28), dt.date(2026, 10, 29), dt.date(2026, 11, 6), dt.date(2026, 11, 10), dt.date(2026, 11, 13),
               dt.date(2026, 11, 25), dt.date(2026, 12, 4), dt.date(2026, 12, 9), dt.date(2026, 12, 10), dt.date(2026, 12, 15),
-              dt.date(2026, 12, 23)}  # Dec: jobs 4th, FOMC 9th, CPI 10th, PPI 15th (one calendar; confirm), PCE 23rd
-HOLIDAYS = {dt.date(2026, 11, 26), dt.date(2026, 12, 25), dt.date(2027, 1, 1)}
+              dt.date(2026, 12, 23),
+              dt.date(2027, 1, 8), dt.date(2027, 1, 13), dt.date(2027, 1, 14), dt.date(2027, 1, 27), dt.date(2027, 1, 28), dt.date(2027, 1, 29),
+              dt.date(2027, 2, 5), dt.date(2027, 2, 10), dt.date(2027, 2, 11), dt.date(2027, 2, 25), dt.date(2027, 2, 26)}
+# Jan: jobs 8th, CPI 13th, PPI 14th (BLS schedule), FOMC 27th, Q4 GDP 28th (BEA), PCE 29th (est.); Feb: jobs 5th, CPI 10th, PPI 11th, GDP/PCE 25th-26th (est.; confirm)
+HOLIDAYS = {dt.date(2026, 11, 26), dt.date(2026, 12, 25), dt.date(2027, 1, 1), dt.date(2027, 1, 18), dt.date(2027, 2, 15)}
 # EDIT EACH MONTH: names that reported after the last close in hist.json: their option prices predate the report
 PRE_REPORT = set()
 POST_LIVE = {}
@@ -189,9 +192,9 @@ def stats(t):
 
 ST = {t: stats(t) for t in H}
 IVF = json.load(open(os.path.join(ROOT, "iv/final.json")))
-PT = json.load(open(os.path.join(ROOT, "rep/consensus_pt.json")))  # Nasdaq analyst consensus
-# Nasdaq's consensus lags a stock split (it mixes pre- and post-split targets), so it is withheld until it catches up
-SPLIT_NOTE = {"SNDK": "Nasdaq's consensus isn't adjusted yet for the 8-for-1 split of Nov 20 (it mixes pre- and post-split targets), so it isn't shown. Named targets below are divided by 8."}
+PT = json.load(open(os.path.join(ROOT, "rep/consensus_pt.json")))  # analyst consensus (second data feed while Nasdaq is down)
+# A consensus feed can lag a stock split; withhold it here when it does (none now)
+SPLIT_NOTE = {}  # SNDK: the current consensus feed is split-adjusted; named targets on its page are divided by 8
 
 
 def pt_named(t, short=False):
@@ -217,12 +220,12 @@ def pt_cons(t, last):
         return SPLIT_NOTE[t]
     c = PT.get(t)
     if not c and t in getattr(C, "NOFEED", ()):
-        return "Nasdaq consensus not pulled yet: Nasdaq's data feed has been down since Dec 17, the day before this name joined your lists. Named targets below."
+        return "Consensus not pulled yet. Named targets below."
     if not c:
-        return "No Nasdaq consensus yet (recent U.S. listing)."
+        return "No analyst consensus yet. Named targets below, where reported."
     up = (c["priceTarget"] / last - 1) * 100
     return (f'Consensus <b>${c["priceTarget"]:,.0f}</b> ({pc(up, False)} vs {"price" if LIVE_AT else "close"}) · range ${c["lowPriceTarget"]:,.0f}–${c["highPriceTarget"]:,.0f} · '
-            f'{c["buy"]} buy / {c["hold"]} hold / {c["sell"]} sell (Nasdaq)')
+            f'{c["buy"]} buy / {c["hold"]} hold / {c["sell"]} sell ({c.get("n") or c["buy"] + c["hold"] + c["sell"]} analysts; single feed)')
 VCOL = {"Cheap": "#13804a", "Normal": "#1c1d21", "Expensive": "#b42318", "Blocked": "#62656e", "Error": "#62656e"}
 
 
@@ -235,12 +238,12 @@ def iv_rows(t, ei):
             txt += (f' <b>After the report:</b> <font color="{VCOL[x["verdict"]]}"><b>{x["verdict"]}</b></font> · IV without the earnings move about {x["iv"]:.0f}% vs {v["hv"]:.0f}% '
                     f'actual 20-day movement (ratio {x["ratio"]:.2f}). <b>First day you can buy: {fmt_d(fb)}.</b>')
     elif v["verdict"] == "Error":
-        txt = (f'<font color="#62656e">No option quotes yet: Nasdaq’s options feed has been down since Dec 17, before {t} joined your lists. '
+        txt = (f'<font color="#62656e">No option quotes for {t} at the last close. '
                f'Actual 20-day movement is {v["hv"]:.0f}%. IV and earnings date will be filled in on the next refresh.</font>')
     else:
         ed = dt.date.fromisoformat(v["exp"])
         txt = (f'<font color="{VCOL[v["verdict"]]}"><b>{v["verdict"]}</b></font> · IV {v["iv"]:.0f}% vs {v["hv"]:.0f}% actual 20-day movement '
-               f'(ratio {v["ratio"]:.2f}) on the {fmt_d(ed, False)} expiry, {v["dte"]} DTE (quotes from the Mon Dec 14 close; options feed down since Dec 17).')
+               f'(ratio {v["ratio"]:.2f}) on the {fmt_d(ed, False)} expiry, {v["dte"]} DTE (quotes at the Thu Dec 24 close, a holiday-shortened session; single feed).')
         if t in POST_LIVE:
             txt += f' <font color="#8a5a00">IV from {POST_LIVE[t]} (stock near ${v["S"]:,.2f}); recheck live before buying.</font>'
         elif t in PRE_REPORT:
@@ -352,17 +355,17 @@ def box(flows, bg, pad=8, border=None):
 story += [Paragraph("MURO'S INVESTING ANALYSIS · MONTHLY REPORT", S_LAB), Spacer(1, 4),
           Paragraph(X(TITLE), S_T), Spacer(1, 2),
           Paragraph(X(EDITION), st("sub", fontName="DVB", fontSize=15, leading=19, textColor=ACC)), Spacer(1, 6),
-          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your Dec 19 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: NVDA, AVGO, BE, LRCX, ORCL, SKHY, HPE, IREN, LYTE, AMZN</b> (Dec 19: Oracle up from the Dip to #5; IREN and Amazon up from the Portfolio; Nebius, DigitalOcean and Marvell moved to the Portfolio). <b>2026 Portfolio (17)</b> now led by Arm, DRAM and SpaceX, with SanDisk up from the Dip. <b>15–50% Dip (16)</b> led by Teradyne and Vicor, with Oklo new at #7. <b>This week:</b> Monday's selloff and Tuesday's hot core PPI (+0.4%) took the S&amp;P 500 below 7,000, then chips staged their best two days since 2002 (SOX +15%, CNBC): Wednesday on Samsung's $133B and TSMC's $22.6B Texas fab plans and the Apple–Micron deal, Thursday on Anthropic's ~$17B Nvidia-chip financing and Lutnick saying Huang should not be indicted (S&amp;P +3.19%, Nasdaq +4.14%), when all 43 of your names rose. <b>Friday</b> extended the gains (S&amp;P 500 +1.46%, Nasdaq +1.92%, the best 3-day run since April 2025, MarketWatch) even as memory fell after Micron's narrow guide beat (SK hynix −3.3%, DRAM −5.5%). For the week the S&amp;P rose 3.3% and the Nasdaq 5.5% (CNBC). <b>Next clear days: Mon Dec 21 and Tue Dec 22; Wed Dec 23 is PCE and GDP (Rule 3).</b> <b>Your orders:</b> AMZN $330 and BE $350 April 2027 calls open; Broadcom planned Monday (page 7). <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live Nasdaq trades at {LIVE_AT} (cross-checked on a second feed). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (Nasdaq's data feed has been down since Thursday's close, so Friday's closes are the settled official prints from a single feed and will be re-verified on two feeds when it returns); IV checks and April calls use the last full option quotes, from the Mon Dec 14 close, so recheck live before buying. SAP and Booking Holdings (added Dec 18) and Oklo (added Dec 19) have no option data, Nasdaq consensus or confirmed earnings date yet; their named analyst targets are on their pages. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
+          Paragraph(f"All {sum(len(n) for _, _, n in C.LISTS)} names on your lists, in your broker's order (your Dec 21 lists), each with a company summary, Wall Street price targets, 2026 capex, latest results and guidance, catalysts, partnerships, risks and a 3-month chart. <b>Top 10: NVDA, AVGO, BE, LRCX, SKHY, HPE, AMZN, DRAM, ORCL, LYTE</b> (Dec 21: DRAM up from the Portfolio to #8 and Amazon up to #7; Oracle down to #9; IREN moved to the Portfolio). <b>2026 Portfolio (19)</b> now led by ServiceNow (up from the Dip) and IREN, with Nokia and Vistra also up from the Dip. <b>15–50% Dip (21)</b> led by Celestica, with seven names new to your lists: Ciena, Datadog, X-Energy, Bank of America, Citigroup, Bitmine and Strategy; EWT moved down from the Portfolio. <b>The holiday week:</b> Congress sent the AI-chip export bill to Trump (House 331–0) and chips fell Tuesday (Lam −5.8%, Teradyne −8.4%, LYTE −9.8% as Coherent slid 14%), the day S&amp;P cut Nvidia to AA-; Wednesday brought a hotter November PCE (3.8% vs 3.7%), the US–China truce extension to Jul 10, 2027 and a Dow close above 50,000; Thursday's early close ended higher (S&amp;P 500 7,430.93, +0.71%) after Trump said he won't veto the chip bill (CNBC). For the week the S&amp;P 500 rose about 1.8%, the Nasdaq 1.2% and the Dow 1.9%. <b>This week: Mon Dec 28 to Thu Dec 31 are all clear under your rules</b> (Fed minutes Wed 11:00 AM PT; Fri Jan 1 closed). <b>Your orders:</b> at Thursday's bids your AMZN and BE April calls were worth about $1,260 and $1,400, inside Rule 1's take-profit zone if each cost about $1,000; the Broadcom Jan 15 $360/$380 spread now costs about $1,610 because both strikes are in the money (page 7). <b>April 2027 calls</b> sized your way (2–5 contracts for $500–$2,000) are on pages 4–5. " + (f"Prices are live trades at {LIVE_AT} (cross-checked on two feeds). " if LIVE_AT else f"Prices are official closes through {LAST:%A} {fmt_d(LAST, False)} (a 1:00 PM ET early close; markets were shut on Christmas Day). Nasdaq's data feed has been down since Dec 17, so prices, consensus, earnings dates and option quotes come from a single second feed and will be re-verified on two feeds when it returns; option quotes from the holiday session are often wide, so recheck live before buying. TSMC's report is confirmed for Thu Jan 14 (company), not Jan 21 as earlier posts said. ") + "SanDisk split 8-for-1 on Nov 20: its history, highs and targets are split-adjusted. All figures are in US dollars (SK hynix and Alibaba at ECB reference rates; ASE at its own NT$31.96 rate). Times are Pacific.", S_BL),
           Spacer(1, 5),
-          Paragraph("Price targets: Nasdaq consensus (mean, low–high, buy/hold/sell count) for every name, plus named firm targets from your outlets. 2026 capex: spending to date from company SEC filings, with guidance from your outlets where companies give it. Charts show 3 months of daily closes, which shows each stock's trend and how far it has pulled back; the shaded band is the last month. Decision support, not advice. News facts come from CNBC, Bloomberg, Seeking Alpha and Fox Business, plus company releases and SEC filings. Consensus EPS is from Nasdaq. Earnings dates marked \"est.\" are not confirmed by the company.", S_M),
+          Paragraph("Price targets: analyst consensus (mean, low–high, buy/hold/sell count) for every name, from a second data feed while Nasdaq's is down, plus named firm targets from your outlets. 2026 capex: spending to date from company SEC filings, with guidance from your outlets where companies give it. Charts show 3 months of daily closes, which shows each stock's trend and how far it has pulled back; the shaded band is the last month. Decision support, not advice. News facts come from CNBC, Bloomberg, Seeking Alpha, Barron's, WSJ, FT, NYTimes, Fox Business, Nikkei Asia, Euronews and Al Jazeera, plus company releases and SEC filings. Consensus EPS and earnings dates come from the same second feed; dates marked \"est.\" are not confirmed by the company.", S_M),
           ]
 # EDIT EACH MONTH (editorial: verified facts only)
 WEEK = [
-    ("Mon Dec 21", "ok", "Clear for trading: your next buy day (AVGO plan). Nasdaq-100 changes take effect (CoreWeave out). Starship Flight 16 result from Sunday (SPCX)."),
-    ("Tue Dec 22", "ok", "Clear for trading. Last clear day before PCE/GDP and the holiday."),
-    ("Wed Dec 23", "bad", "No new trades: November PCE and Q3 GDP at 5:30 AM (Rule 3)."),
-    ("Thu Dec 24", "warn", "Christmas Eve: early close at 10:00 AM PT; thin trading."),
-    ("Fri Dec 25", "bad", "Christmas: markets closed."),
+    ("Mon Dec 28", "ok", "Clear for trading. Singapore charges Megaspeed (NVDA). First session after Christmas: Thursday's holiday quotes were wide, so price everything live."),
+    ("Tue Dec 29", "ok", "Clear for trading. No Rule 3 data."),
+    ("Wed Dec 30", "ok", "Clear for trading. FOMC minutes at 11:00 AM PT: not a Rule 3 day, but they can move yields."),
+    ("Thu Dec 31", "ok", "Clear for trading: the last session of 2026. Jobless claims 5:30 AM PT. Trump's deadline on the chip bill is about Jan 1 (Al Jazeera)."),
+    ("Fri Jan 1", "bad", "New Year's Day: markets closed."),
 ]
 TONE = {"ok": (OK, OKBG), "bad": (BAD, BADBG), "warn": (WARN, WARNBG)}
 
@@ -406,7 +409,7 @@ story += [Spacer(1, 8), Paragraph("Where to buy options: IV check", S_H1),
                          '<font color="#13804a"><b>Cheap</b></font> = options cost less than the stock has actually been moving (IV below 20-day movement): the better time to buy. '
                          'Normal = fair. Expensive = wait. The expiry shown is the allowed one nearest 30 days (7–60 DTE and ending before the next report); take profit at +25% to +100% (Rule 1).', S_B)], OKBG, border=OK),
           Spacer(1, 4), bt, Spacer(1, 3),
-          Paragraph(("Quotes are Nasdaq delayed option prices taken intraday; " if LIVE_AT else "Quotes are Nasdaq delayed option prices at the Mon Dec 14 close (the options feed has been down since Dec 17), so expiries and DTE are as of Dec 14; ") + "recheck live before buying. A cheap reading is not a buy signal on its own.", S_M),
+          Paragraph(("Quotes are delayed option prices taken intraday; " if LIVE_AT else "Quotes are delayed option prices at the Thu Dec 24 close (a 1:00 PM ET early close, so many quotes are wide; single feed: Nasdaq's feed has been down since Dec 17); DTE counts from Mon Dec 28; ") + "recheck live before buying. A cheap reading is not a buy signal on its own.", S_M),
           Spacer(1, 8)]
 # the names blocked by earnings: earnings-adjusted IV and the first day each can be bought
 SHUT_T.sort(key=lambda t: (first_buy(t, earn_info(t)) or dt.date.max, t))
@@ -436,7 +439,7 @@ if SHUT_T:
               Spacer(1, 12), Paragraph("The next 5 sessions: when you can trade", S_H1)]
 else:
     story += [PageBreak(), Paragraph("No names blocked by earnings", S_H1),
-              Paragraph("Every name on your lists has at least one allowed expiry (7–60 DTE, ending before its next report), so nothing is shut out by Rule 3 this week. Oracle reported Dec 14; its first buy day is Wed Dec 16.", S_M),
+              Paragraph("Every name on your lists has at least one allowed expiry (7–60 DTE, ending before its next report), so nothing is shut out by Rule 3 this week. First reports: Bitmine about Jan 12 (est.), Citigroup and TSMC Jan 14, Bank of America Jan 15: their expiry checked is Jan 8.", S_M),
               Spacer(1, 12), Paragraph("The next 5 sessions: when you can trade", S_H1)]
 wt = Table([[Paragraph(f"<b>{a}</b>", S_B), Paragraph(X(b), S_B)] for a, _, b in WEEK], colWidths=[1.05 * inch, CW - 1.05 * inch])
 ws = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
@@ -446,7 +449,7 @@ for i, (_, tone, _) in enumerate(WEEK):
 wt.setStyle(TableStyle(ws)); story.append(wt)
 
 # April 2027 calls, sized his way (Nov 24): 2–5 contracts for $500–$2,000 in total, i.e. $100–$1,000 per contract at the ask.
-# Data: iv/april.py -> iv/april.jsonl (Nasdaq option chain at the last close; price = verified price used for the screen)
+# Data: alt_april.py -> iv/april.jsonl (second-feed option chain at the last close; price = the close used for the screen)
 AP = {}
 for _ln in open(os.path.join(ROOT, "iv/april.jsonl")):
     try:
@@ -498,28 +501,28 @@ _px = "the official close " + fmt_d(LAST, False) if not LIVE_AT else "live " + L
 story += [PageBreak(), Paragraph("April 2027 calls: 2–5 contracts for $500 to $2,000", S_H1),
           box([Paragraph(f"<b>Expiry Fri Apr 16, 2027 ({(APEXP - LAST).days} days from the {fmt_d(LAST, False)} close). Your size: 2–5 contracts totaling $500–$2,000, so each contract costs $100–$1,000 at the ask.</b> "
                          "For each name: the call nearest the money in that range, preferring liquid strikes (open interest 100+, bid/ask spread 15% or less); the 2–5 column lists every count that keeps the total inside $500–$2,000. "
-                         "PRICE, strikes, costs and IV = the Mon Dec 14 close (the last full option quotes; Nasdaq's feed has been down since Dec 17). Stocks have moved since then (AVGO closed Friday near $390), so recheck every line live before buying. "
+                         "PRICE, strikes, costs and IV = the Thu Dec 24 close (a holiday-shortened session with wide quotes; single feed while Nasdaq's is down), so recheck every line live before buying. "
                          "<font color=\"#13804a\"><b>Cheap</b></font> = at-the-money April IV below the stock's actual movement over the last 60 trading days. Breakeven = strike + premium at expiry. "
                          "Names with no April expiry use May 21 if listed, otherwise March 19 (marked). Green rows: Cheap, liquid and needing +35% or less. "
                          "<b>Your rules:</b> outside Rule 4 (7–60 DTE) and held through at least one report (Rule 3; ETFs have none): a separate long-dated bucket. Rule 1 still applies: take profit at +25% to +100%; no new trades Fridays (Rule 2).", S_B)], WARNBG, border=WARN),
           Spacer(1, 4), apt, Spacer(1, 3),
           Paragraph(f"Best value now (green): {X(', '.join(_best)) or 'none'}. " + (f"No call in budget: {X(_out)}. " if AP_OUT else "")
                     + f"<b>Your open April 16, 2027 calls:</b> AMZN $330 (the stock needs +{(330 / PX['AMZN']['price'] - 1) * 100:.0f}% to reach the strike) and BE $350 (needs +{(350 / PX['BE']['price'] - 1) * 100:.0f}%). "
-                    + "Rows marked thin trade little: you would give up much of the premium to the bid/ask spread. Option quotes are Nasdaq delayed prices at the Mon Dec 14 close (feed down since Dec 17); recheck live before buying (the morning analysis in chat reruns this screen every trading day). Decision support, not advice.", S_M)]
+                    + "Rows marked thin trade little: you would give up much of the premium to the bid/ask spread. Option quotes are delayed prices at the Thu Dec 24 close (single feed); recheck live before buying (the morning analysis in chat reruns this screen every trading day). Decision support, not advice.", S_M)]
 
 story += [PageBreak(), Paragraph("Market backdrop", S_H1),
-          box([Paragraph("<font color=\"#13804a\"><b>What held up.</b></font> Chips staged their best two-day run since 2002 (SOX +15%, Deutsche Bank via CNBC). Thursday the S&amp;P 500 rose 3.19% and the Nasdaq 4.14% (MarketWatch) on Anthropic's ~$17B Nvidia-chip financing talks (Bloomberg) and Lutnick telling the Senate Huang should not be indicted (CNBC); Nvidia +11.8%, its best day since November. Samsung's up-to-$133B and TSMC's $22.6B Texas fabs plus Micron's $25B New York site lifted chip equipment (Bloomberg, NYTimes, WSJ). Wells Fargo named Broadcom a top 2027 pick (MarketWatch). Friday extended the gains: S&amp;P 500 7,301 (+1.5%), Nasdaq 24,888 (+1.9%), Dow 49,575 (+1.2%). <font color=\"#b42318\"><b>Headwinds.</b></font> Bonds did not confirm the rally: the 10-year ended the week near 4.98% (4.977% Friday, −0.9 bp) as the ECB hiked to 2.75%, the BOJ to 1.5% (a 31-year high) and Fed officials called for more hikes (Bloomberg, FT). Micron beat but its Q2 guide only narrowly topped estimates, and memory sold off Friday (CNBC). Lutnick said Nvidia risks penalties and senators want its board to testify by Jan 29 (Bloomberg). Oil rose about 5% on the week on Hormuz tanker attacks (The National). Nike missed on sales (Bloomberg).", S_B)], WARNBG),
+          box([Paragraph("<font color=\"#13804a\"><b>What held up.</b></font> Thursday's shortened session closed higher: S&amp;P 500 7,430.93 (+0.71%), Nasdaq 25,187.15 (+0.63%), Dow 50,539.15 (+0.86%) (CNBC), after the Dow closed above 50,000 Wednesday as the US and China extended their trade truce to Jul 10, 2027 (CNBC, Seeking Alpha). Nvidia won back Tuesday's 4.6% drop on a NYTimes report that SpaceX is on track to buy about $250B of its chips in 2027 (CNBC). Amazon held near its high on its first outside AI-shopping deal (CNBC), and SpaceX caught both Starship stages for the first time (CNBC). <font color=\"#b42318\"><b>Headwinds.</b></font> The House passed the chip-export package 331–0 and Trump says he will sign it; it tightens chip-tool sales to China and Beijing promises countermeasures (CNBC, Nikkei Asia). Equipment and optics fell hardest on the week (TER −10.2%, AMAT −9.4%, KLAC −9.3%, LYTE −12.6%). November PCE ran hotter (3.8% vs 3.7% expected, core 3.4%), the 10-year closed Thursday at 5.03%, and markets price about 85% odds of a January hike (CNBC). S&amp;P cut Nvidia to AA- (CNBC). Bitcoin is near $48,400, down about half this year (CNBC).", S_B)], WARNBG),
           Spacer(1, 6)]
 spx, comp, y10, y30, btc = MK["SPX"], MK["COMP"], MK["US10Y"], MK["US30Y"], MK["BTC"]
 # EDIT EACH MONTH (editorial: verified facts only; the Headwind box above too)
-TILES = [("FED FUNDS", "4.00–4.25%", "Hiked Dec 9; 83% odds of another hike Jan 27 (CME FedWatch via CNBC)", BAD),
-         ("NOV CPI", "3.7% y/y", "Core 2.9%, both as expected; −0.1% m/m on gas (CNBC)", WARN),
-         ("NOV PAYROLLS", "−6K", "vs +86K expected; unemployment 4.0% (CNBC)", WARN),
-         ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · Fri 2:00 PM PT", WARN),
-         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · Lutnick: no indictment, but penalty risk", INK),
+TILES = [("FED FUNDS", "4.00–4.25%", "Hiked Dec 9; about 85% odds of another hike Jan 27 (CNBC)", BAD),
+         ("NOV PCE", "3.8% y/y", "Core 3.4%; headline above the 3.7% expected (CNBC)", WARN),
+         ("Q3 GDP", "4.3%", "Claims 181K; durable goods −1.6% vs −0.6% expected (CNBC)", WARN),
+         ("10-YR YIELD", f"{y10['price']:.2f}%", f"30-yr {y30['price']:.2f}% · Thu Dec 24 close", WARN),
+         ("NVIDIA", f"${PX['NVDA']['price']:,.2f}", f"{PX['NVDA']['chg']:+.1f}% " + ("live" if LIVE_AT else "close") + " · chip bill to be signed; Megaspeed charged Mon", INK),
          ("S&P 500", f"{spx['price']:,.0f}", f"{spx['chg']:+.2f}% " + ("live" if LIVE_AT else f"{LAST:%a}") + f" · Nasdaq {comp['chg']:+.2f}%", INK),
-         ("BITCOIN", f"${btc['price']:,.0f}", "Fri 2:12 PM PT · weak despite the stock rally", INK),
-         ("NEXT BIG EVENTS", "Dec 21–24", "Nasdaq-100 changes Dec 21 · PCE & GDP Dec 23 · early close Dec 24 · closed Dec 25", INK)]
+         ("BITCOIN", f"${btc['price']:,.0f}", "Thu 1:13 PM PT · down about half this year (CNBC)", INK),
+         ("NEXT BIG EVENTS", "Dec 30–Jan 14", "Fed minutes Dec 30 · jobs Jan 8 · CPI Jan 13 · PPI, Citi and TSMC Jan 14", INK)]
 cells = [[Paragraph(X(a), S_LAB), Paragraph(f'<font name="DVB" size="14" color="{c.hexval().replace("0x", "#")}">{X(b)}</font>', st("tv", leading=18)), Paragraph(X(s_), S_M)] for a, b, s_, c in TILES]
 tw = (CW - 3 * 6) / 4
 tt = Table([cells[0:4], cells[4:8]], colWidths=[tw] * 4, rowHeights=None)
@@ -538,12 +541,12 @@ story += [tt, PageBreak()]
 story += [Paragraph(f"{NEXT_SESSION:%A} {fmt_d(NEXT_SESSION, False)} game plan", S_H1),
           Paragraph("What changed last week, what you can and can't trade, and when the system reports in. Facts from CNBC, Bloomberg, Seeking Alpha, Barron's, MarketWatch and Fox Business, plus company releases; " + ("prices are live (" + LIVE_AT + ")." if LIVE_AT else f"prices are {LAST:%A}'s official closes."), S_M), Spacer(1, 6)]
 WKND = [
-    ('Rules', '<b>Next clear days: Mon Dec 21 and Tue Dec 22.</b> Wed Dec 23 is November PCE and Q3 GDP at 5:30 AM PT (Rule 3); Dec 24 closes early at 10:00 AM PT and Dec 25 is closed. No name on your lists reports before Jan 19 (SpaceX). Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket.'),
-    ('Your lists', '<b>Dec 19, 43 names.</b> Top 10: NVDA, AVGO, BE, LRCX, ORCL, SKHY, HPE, IREN, LYTE, AMZN. 2026 Portfolio (17): ARM, DRAM, SPCX, MRVL, DOCN, QCOM, NBIS, IONQ, AMAT, KLAC, ASX, SNDK, CRDO, INTC, VRT, APH, EWT. 15–50% Dip (16): TER, VICR, NOK, HOOD, CRWV, NOW, OKLO (new), SAP, TSM, CLS, NCLD, VST, COIN, BABA, GLW, BKNG.'),
-    ('Your orders', "Open: AMZN $330 calls (3) and BE $350 calls (2), both Apr 16, 2027, about $1,000 each. AMZN closed Friday at $264.38 (needs +24.8% to the strike); BE at $212.87 (needs +64.4%). Rule 1: sell if either is up 25–100%; check the live option prices Monday. Planned: Broadcom on Mon Dec 21 after payday, your preferred structure a Jan 15 call debit spread (25 DTE Monday; AVGO's next report is about March). The $360/$380 spread cost about $775 at the Dec 14 close with AVGO at $348; AVGO closed Friday at $391.05, so both strikes are now in the money and it will cost far more. Your entry zones ($338–344, then $324–328; setup fails below $316) are well below the price: reprice live Monday before deciding. AVGO goes ex-dividend Dec 21 (CNBC)."),
-    ('Nvidia', "#1 on your Top 10. Thursday +11.8%, its best day since Huang's November reinstatement, after Lutnick told the Senate he does not think Huang should be indicted (CNBC); Friday +2.5% as Commerce blacklisted 47 more entities including Megaspeed's Indonesia affiliate (CNBC). Lutnick said Nvidia faces big fines if its vetting fell short (Bloomberg); its board told Congress why it brought Huang back (NYTimes). Anthropic is seeking about $17B to buy Nvidia chips (Bloomberg)."),
-    ('Your book', 'The week: CRWV +36.2%, IONQ +26.6%, NBIS +26.0%, ARM +24.4%, NCLD +24.2%, ORCL +24.0%, BE +21.0%, OKLO +20.7%. Laggards: EWT −4.6% (includes its ~$7.45 year-end distribution Dec 15), BABA −4.1%, COIN −4.0%, BKNG −1.4%. Friday: IONQ +11.1%, OKLO +8.3%, CRWV +7.6%, IREN +7.5%; DRAM −5.5%, CRDO −4.4%, SNDK −4.4%, TER −3.8%, SKHY −3.3% after Micron.'),
-    ('Macro', 'Fed funds 4.00–4.25% after the Dec 9 hike; markets price about 80% odds of a January hike (CNBC), and Williams said demand-driven inflation calls for tighter policy (Reuters, CNBC). UMich sentiment hit a 10-month high of 56.4 with 1-year inflation expectations at 3.5%, (WSJ). The 10-year closed Friday at 4.98% (−0.9 bp), near its highs. The BOJ hiked to 1.5%. Oil ended the week higher on tanker attacks (WSJ). Next FOMC Jan 26–27.'),
+    ('Rules', '<b>Mon Dec 28 through Thu Dec 31 are all clear</b> (no Rule 3 data; Fed minutes Wed 11:00 AM PT). Fri Jan 1 is closed. Next Rule 3 days: jobs Fri Jan 8 (a Friday anyway), CPI Wed Jan 13 and PPI Thu Jan 14, all 5:30 AM PT; Mon Jan 18 is closed (MLK Day). First reports on your lists: Bitmine about Jan 12 (est.), Citigroup and TSMC Jan 14, Bank of America Jan 15. No name reports within 7 days. Rule 1 every day: up 25–100%? Sell. April calls (pages 4–5) are a separate long-dated bucket.'),
+    ('Your lists', '<b>Dec 21, 50 names.</b> Top 10: NVDA, AVGO, BE, LRCX, SKHY, HPE, AMZN, DRAM, ORCL, LYTE. 2026 Portfolio (19): NOW, IREN, MRVL, ARM, SPCX, NOK, DOCN, QCOM, NBIS, IONQ, AMAT, KLAC, VST, ASX, SNDK, VRT, CRDO, INTC, APH. 15–50% Dip (21): CLS, CIEN (new), DDOG (new), TER, VICR, HOOD, EWT, XE (new), CRWV, OKLO, SAP, TSM, NCLD, BAC (new), C (new), COIN, BABA, GLW, BKNG, BMNR (new), MSTR (new).'),
+    ('Your orders', "Open: AMZN $330 calls (3) and BE $350 calls (2), both Apr 16, 2027, about $1,000 each. Thursday's close: AMZN $274.21 (needs +20.3% to the strike), BE $212.42 (needs +64.8%). At Thursday's bids the AMZN calls were worth about $1,260 ($4.20 × 300) and the BE calls about $1,400 ($7.00 × 200): +26% and +40% if each cost about $1,000, inside Rule 1's take-profit zone (+25% to +100%). Check your actual fills and the live bids Monday. Planned: Broadcom, your Jan 15 $360/$380 call debit spread (18 DTE Monday; AVGO reports Mar 3). With AVGO at $398.38 it cost about $16.10 ($1,610) at Thursday's midpoints for a $20-wide spread, so the most it can gain is about $390: both strikes are now in the money. Your entry zones ($338–344, then $324–328; setup fails below $316) are 14–18% below the price, so wait for a pullback or reprice live."),
+    ('Nvidia', "#1 on your Top 10. Congress sent the chip-export bill to Trump (House 331–0, Dec 21), and S&P cut Nvidia to AA- with a negative outlook on Dec 22 (−4.6%). It won that back Dec 23 (+4.36%) on the NYTimes report of a ~$250B SpaceX order in 2027 (CNBC). Trump says he will sign but keep selling older chips (Euronews); Fox Business notes the Justice Department said it had no evidence Nvidia or Huang committed a crime. Singapore charges Megaspeed Monday; Nvidia is not charged (Bloomberg)."),
+    ('Your book', 'The week (Dec 18 to Dec 24 closes): XE +13.0%, MSTR +11.4%, COIN +8.6%, BMNR +8.1%, VST +6.3%, HPE +5.4%, HOOD +4.8%, AMZN +3.7%. Laggards: IONQ −15.5%, LYTE −12.6%, NBIS −10.4%, TER −10.2%, VICR −10.0%, AMAT −9.4%, KLAC −9.3%. Thursday: IREN +8.6%, XE +7.4%, MSTR +7.3%, all with no company news found.'),
+    ('Macro', 'Fed funds 4.00–4.25%; markets price about 85% odds of a January hike (CNBC). November PCE 3.8% (core 3.4%), Q3 GDP 4.3%, jobless claims 181K (CNBC). The 10-year closed Thursday at 5.03% and the 30-year at 5.44%. The US–China truce now runs to Jul 10, 2027. Next FOMC Jan 26–27, decision Wed Jan 27 at 11:00 AM PT.'),
 ]
 wk = Table([[Paragraph(f'<font name="DVB">{X(a)}</font>', S_SM), Paragraph(b, S_B)] for a, b in WKND], colWidths=[0.9 * inch, CW - 0.9 * inch])
 wk.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
@@ -603,15 +606,16 @@ story += [KeepTogether([Paragraph("Daily schedule (PT)", S_H2), sc]), PageBreak(
 
 # EDIT EACH MONTH (editorial: verified facts only)
 THEMES = [
-    ('The Fed keeps hiking', 'The Fed raised rates to 4.00–4.25% Dec 9, its second hike of 2026. Markets price about 80% odds of another in January (CNBC); Williams backed tighter policy (Reuters, CNBC), and the 10-year sits near 4.98%. Long-duration, pre-profit names fall hardest when yields jump.', 'All 43; hit hardest: OKLO, IONQ, CRWV, NBIS, IREN, NCLD, NOW'),
-    ("Chips' best two days since 2002", "SOX +15% Wednesday–Thursday (CNBC) on Samsung's up-to-$133B and TSMC's $22.6B Texas fab plans, Micron's $25B New York site (Bloomberg, NYTimes, WSJ), and Anthropic's ~$17B Nvidia-chip financing (Bloomberg). All 43 of your names rose Thursday.", 'NVDA, AVGO, LRCX, AMAT, KLAC, ARM, MRVL, CRDO, TSM, ASX, EWT'),
-    ('Memory after Micron', "Micron beat (revenue $63.61B) but guided Q2 to about $68B vs about $67.3B expected, a narrow beat; Wells Fargo cut it to equal weight and memory fell Friday (CNBC). Micron says HBM is sold out and supply stays tight into 2028; Barron's called the drop a healthy sign of no froth.", 'SKHY, DRAM, SNDK, TER, LRCX'),
-    ("Nvidia's legal overhang", "Lutnick's testimony sparked Thursday's rally, but the probe is widening: 47 more entities blacklisted, possible fines, and senators want Nvidia's board to testify by Jan 29 (CNBC, Bloomberg).", 'NVDA, HPE, SKHY, ASX, EWT, ARM'),
-    ('Neoclouds and AI power', "CoreWeave left the Nasdaq-100 at Friday's close (Anthropic joins Monday); the forced selling is done and the group rallied (CRWV +7.6%, IREN +7.5%). IREN won base-load status for 3.2 GW in Texas (Seeking Alpha); Oklo expanded its Lightbridge fuel work (Seeking Alpha).", 'CRWV, NBIS, NCLD, IREN, DOCN, OKLO, VST, BE, VRT'),
-    ('Custom chips and optics', "Broadcom's AI chip sales rose 245% and it targets $125B of fiscal 2027 AI revenue (Bloomberg); Wells Fargo named it a top 2027 chip pick (Seeking Alpha). Marvell and Lumentum expect an FTC second request on their deal, a longer review (Seeking Alpha).", 'AVGO, MRVL, CRDO, LYTE, GLW, APH, CLS, NOK'),
-    ('Oracle and software', 'Oracle beat Dec 14 (revenue $22.1B, cloud +80%, OCI +146%) though its RPO backlog ($638B) missed (CNBC, WSJ); it rose 24% this week and Wells Fargo named it a top 2027 software pick (Seeking Alpha). AI-agent fears still weigh on seat-based software.', 'ORCL, NOW, SAP, AMZN'),
-    ('Quantum and encryption', 'Post-quantum deadlines were pulled in (Microsoft to 2027; JPMorgan aims for July, per Reuters via CNBC), and IonQ rose 26.6% on the week.', 'IONQ, COIN, HOOD'),
-    ('April 2027 calls: size small', "Sized your way (2–5 contracts, $500–$2,000), the liquid picks are on pages 4–5, priced at the Dec 14 close because Nasdaq's options feed is down: most stocks are higher now, so strikes are further in the money and costs higher. Next buy days are Mon Dec 21 and Tue Dec 22; these calls ride through January–February earnings.", 'All 43'),
+    ('The chip-export bill', "Congress passed the AI Overwatch, Chip Security and MATCH Acts (House 331–0); Trump told NBC he won't veto and will keep selling older chips (CNBC, Euronews). The MATCH Act limits chip-tool sales and servicing to China, where equipment makers get roughly 25–35% of sales (Seeking Alpha); rules are not due until about May 2027. Beijing promises countermeasures, and lawmakers are drafting tougher rules for next year (Seeking Alpha).", 'LRCX, AMAT, KLAC, TER, NVDA, ASX, TSM, EWT, BABA, INTC'),
+    ('The Fed and 5% yields', 'November PCE ran hot (3.8%) and the 10-year closed above 5%; markets price about 85% odds of a hike Jan 27 (CNBC). Long-duration, pre-profit names fall hardest when yields jump.', 'All 50; most: XE, OKLO, IONQ, CRWV, NBIS, IREN, NCLD, NOW, DDOG'),
+    ("Nvidia: overhang vs demand", "S&P's cut to AA-, federal probes and Monday's Megaspeed charges, against a reported ~$250B SpaceX chip order for 2027 (NYTimes via CNBC). Burry sold Nvidia and bought Broadcom (CNBC).", 'NVDA, AVGO, HPE, SKHY, DRAM, SPCX'),
+    ('Optics break down', "Coherent −14% and Lumentum −10% on Dec 22 as Washington moved to stop Chinese firms using US data centers (CNBC, Seeking Alpha); Barron's says China could target Marvell's $115B Lumentum deal.", 'LYTE, CIEN, CRDO, MRVL, GLW, APH, CLS, NOK'),
+    ('Memory', "SK Hynix fell after committing $10B to an outside-managed AI fund (Bloomberg), and memory fell with chips on the bill (CNBC).", 'SKHY, DRAM, SNDK'),
+    ('Nuclear and AI power', "Amazon, Vistra and X-Energy plan up to 12 Xe-100 reactors (960 MW) at Beaver Valley, Pennsylvania (Seeking Alpha); X-Energy rose 13% on the week, and Barron's calls the deal a lifeline for beaten-down nuclear names. UBS keeps Bloom at Buy, $350 (CNBC).", 'XE, VST, OKLO, BE, AMZN, VRT'),
+    ('Neoclouds', "Cantor cut Nebius to Neutral and IREN's target to $24 but named CoreWeave a 2027 top pick; Altimeter's Gerstner bought back into CoreWeave (CNBC). The export bill also limits Chinese remote access to US cloud chips.", 'CRWV, NBIS, IREN, NCLD, DOCN'),
+    ('Crypto', "Bitcoin rebounded toward $50K Thursday, then slipped to about $48,400; it is down about half this year (CNBC). Strategy holds 855,000 BTC at an average $75,340, Bitmine reached 5% of all ether (SEC 8-Ks), and KBW cut Coinbase (CNBC).", 'MSTR, BMNR, COIN, HOOD'),
+    ('Banks open Q4 earnings', "Citigroup (Jan 14) and Bank of America (Jan 15) report first; Evercore named BofA a top 2027 pick and Oppenheimer upgraded Citi (CNBC). Higher rates help lending margins but raise credit risk.", 'BAC, C, HOOD'),
+    ('April 2027 calls: size small', "Sized your way (2–5 contracts, $500–$2,000), the picks are on pages 4–5, priced at Thursday's holiday-shortened close with wide quotes: recheck live. All four sessions this week are clear; these calls ride through January–February earnings.", 'All 50'),
 ]
 story.append(Paragraph("Market themes that can move your stocks", S_H1))
 for a, b, c in THEMES:
@@ -620,24 +624,34 @@ for a, b, c in THEMES:
 # Key dates
 # EDIT EACH MONTH (editorial: verified facts only)
 MACRO = [
-    ("2026-12-21", "all day", "Nasdaq-100 reconstitution takes effect (CoreWeave out) → CRWV, NBIS, NCLD", "r", ""),
-    ("2026-12-21", "TBD", "SpaceX Starship Flight 16 (targeted Sun Dec 20, pending approval) → SPCX", "r", ""),
-    ("2026-12-23", "5:30 AM", "November PCE and Q3 GDP", "m", "rule3"),
-    ("2026-12-24", "all day", "Christmas Eve: early close 10:00 AM PT", "m2", ""),
-    ("2026-12-25", "all day", "Christmas: markets closed", "m2", ""),
+    ("2026-12-28", "all day", "Singapore court: Megaspeed charges (Nvidia not charged) → NVDA", "r", ""),
+    ("2026-12-30", "11:00 AM", "FOMC minutes (Dec 8–9 meeting)", "m2", ""),
+    ("2026-12-31", "5:30 AM", "Weekly jobless claims; last trading day of 2026", "m2", ""),
     ("2027-01-01", "all day", "New Year's Day: markets closed", "m2", ""),
+    ("2027-01-01", "TBD", "About the deadline for Trump to sign the AI-chip export bill (Al Jazeera) → NVDA, LRCX, AMAT, KLAC, TER", "r", ""),
+    ("2027-01-05", "all week", "CES Las Vegas: Intel and AMD Jan 5, Nvidia from Jan 6 → INTC, NVDA", "r", ""),
+    ("2027-01-08", "5:30 AM", "December jobs report", "m", "rule3"),
+    ("2027-01-13", "5:30 AM", "December CPI", "m", "rule3"),
+    ("2027-01-14", "5:30 AM", "December PPI", "m", "rule3"),
+    ("2027-01-18", "all day", "Martin Luther King Jr. Day: markets closed", "m2", ""),
+    ("2027-01-27", "11:00 AM", "FOMC decision (Jan 26–27 meeting)", "m", "rule3"),
+    ("2027-01-28", "5:30 AM", "Q4 GDP, advance estimate", "m", "rule3"),
+    ("2027-01-29", "5:30 AM", "December PCE (est. date)", "m", "rule3"),
+    ("2027-02-05", "5:30 AM", "January jobs report", "m", "rule3"),
+    ("2027-02-10", "5:30 AM", "January CPI (est. date)", "m", "rule3"),
+    ("2027-02-11", "5:30 AM", "January PPI (est. date)", "m", "rule3"),
 ]
 rows = [dict(date=d(a), time=b, what=c, kind=k, flag=f, t=None) for a, b, c, k, f in MACRO]
 for key, label, names in C.LISTS:
     for t in names:
         ei = earn_info(t)
-        if ei["nxt"] and ei["nxt"] <= dt.date(2027, 1, 8):
+        if ei["nxt"] and ei["nxt"] <= dt.date(2027, 2, 12):
             short = "~5:00 PM" if t == "SKHY" else {"AMC": "after close", "BMO": "before open"}.get(K.get(t, {}).get("time") or "", "time TBA")
             eps = f" · est. EPS {eps_s(ei['eps'])}" if ei["eps"] is not None else ""
             rows.append(dict(date=ei["nxt"], time=short, what=f"{C.S[t]['name']} earnings{' (est. date)' if ei['est'] else ''}{eps}", kind="e", flag="earn", t=t))
 TRANK = {"all day": 0, "all week": 0, "5:30 AM": 1, "before open": 2, "7:00 AM": 3, "10:00 AM": 3.5, "11:00 AM": 4, "after close": 5, "~5:00 PM": 6, "time TBA": 7, "TBD": 7}
 rows.sort(key=lambda r: (r["date"], TRANK[r["time"]], {"m": 0, "m2": 1, "e": 2, "r": 3}[r["kind"]]))
-story += [PageBreak(), Paragraph("Key dates through Jan 8 (Pacific Time)", S_H1),
+story += [PageBreak(), Paragraph("Key dates through Feb 12 (Pacific Time)", S_H1),
           Paragraph('"No new X options" means none that would be held into that report (Rule 3). Your names\' earnings, the Rule 3 data days, and outside reports that move your names. "Before open" = before 6:30 AM PT; "after close" = after 1:00 PM PT.', S_M), Spacer(1, 6)]
 data = [[Paragraph("DATE", S_LAB), Paragraph("TIME", S_LAB), Paragraph("EVENT", S_LAB), Paragraph("YOUR RULES", S_LAB)]]
 sty = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 2.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2),
@@ -664,7 +678,7 @@ ct.setStyle(TableStyle(sty)); story.append(ct)
 
 # At a glance
 story += [PageBreak(), Paragraph(f"All {len(ALL)} at a glance", S_H1),
-          Paragraph((f"Prices are live Nasdaq trades at {LIVE_AT} {fmt_d(LAST)}, cross-checked on a second feed; DAY = change from the previous session's official close. " if LIVE_AT else f"Official closes {fmt_d(LAST)}. ") + f"1M = since {fmt_d(ST['AVGO']['m1_from'], False)}; 3M = since {fmt_d(ST['AVGO']['m3_from'], False)}. Sparkline = 3 months, shaded = last month. IV check: see the next page. Red earnings dates are within 21 days.", S_M)]
+          Paragraph((f"Prices are live trades at {LIVE_AT} {fmt_d(LAST)}, cross-checked on two feeds; DAY = change from the previous session's official close. " if LIVE_AT else f"Official closes {fmt_d(LAST)}. ") + f"1M = since {fmt_d(ST['AVGO']['m1_from'], False)}; 3M = since {fmt_d(ST['AVGO']['m3_from'], False)}. Sparkline = 3 months, shaded = last month. IV check: see the next page. Red earnings dates are within 21 days.", S_M)]
 for key, label, names in C.LISTS:
     data = [[Paragraph(x, S_LAB) for x in ("TICKER", "PRICE" if LIVE_AT else "CLOSE", "DAY", "1M", "3M", "FROM HIGH", "3-MONTH TREND", "IV CHECK", "NEXT EARNINGS")]]
     for t in names:
@@ -700,7 +714,7 @@ for key, label, names in C.LISTS:
     story += [ptb, Spacer(1, 8)]
 
 story += [PageBreak(), Paragraph("Wall Street price targets", S_H1),
-          Paragraph("Consensus = Nasdaq analyst consensus (average, low–high, buy/hold/sell count). Named targets are the most recent ones reported by your outlets "
+          Paragraph("Consensus = analyst consensus (average, low–high, buy/hold/sell count) from a second data feed while Nasdaq's is down. Named targets are the most recent ones reported by your outlets "
                     "(CNBC, Seeking Alpha; \"via TipRanks\" = headline on CNBC's quote page). <b>Bold</b> = JPMorgan, BofA, Morgan Stanley, Goldman Sachs, Oppenheimer, Mizuho. "
                     "Dates and sources are on each stock page. Many targets were set before October's selloff, so the upside looks large; watch for cuts after earnings.", S_M), Spacer(1, 4)]
 S_T7 = st("t7", fontSize=7.4, leading=9.2)
@@ -726,7 +740,7 @@ IVP_START = PageBreak()
 story += [IVP_START, Paragraph("Options IV check: are the options you're allowed to buy cheap?", S_H1),
           Paragraph(f"For each name, I took the expiry your rules allow (7–60 DTE from {fmt_d(NEXT_SESSION)}, ending before the next report) closest to 30 days. Its at-the-money implied volatility (IV) is compared with how much the stock has actually moved over the last 20 trading days (HV).", S_B), Spacer(1, 3),
           Paragraph('<font color="#13804a"><b>Cheap</b></font>: IV below actual movement (ratio under 1.0); the better time to buy. <b>Normal</b>: ratio 1.0–1.5. <font color="#b42318"><b>Expensive</b></font>: ratio 1.5 or more; you pay up and need a bigger move. <b>after earn.</b> = every allowed expiry runs into earnings, so no new options yet (Rule 3); the verdict and IV marked * are estimated without the earnings move, from two expiries after the report (term structure), so you know where each name stands once it has reported.', S_B), Spacer(1, 3),
-          Paragraph((f"Source: Nasdaq delayed option quotes taken intraday {LAST:%A} ({LIVE_AT}), priced off the live stock price (mid of bid/ask)" if LIVE_AT else "Source: Nasdaq delayed option quotes at the Mon Dec 14 close (mid of bid/ask; the options feed has been down since Dec 17)") + f", IV solved with Black-Scholes; HV from official closes. This compares IV with actual movement, not a true IV rank, because I don't have a verified year of IV history. Earnings move = straddle price on the first expiry after the report. Quotes change daily; check live before trading.", S_M), Spacer(1, 8)]
+          Paragraph((f"Source: delayed option quotes taken intraday {LAST:%A} ({LIVE_AT}), priced off the live stock price (mid of bid/ask)" if LIVE_AT else "Source: delayed option quotes at the Thu Dec 24 close (mid of bid/ask; single feed while Nasdaq's has been down since Dec 17)") + f", IV solved with Black-Scholes; HV from official closes. This compares IV with actual movement, not a true IV rank, because I don't have a verified year of IV history. Earnings move = straddle price on the first expiry after the report. Quotes change daily; check live before trading.", S_M), Spacer(1, 8)]
 data = [[Paragraph(x, S_LAB) for x in ("TICKER", "IV CHECK", "IV", "HV (20D)", "RATIO", "EXPIRY USED", "EARNINGS MOVE", "NOTE")]]
 sty = [("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 1.1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.1), ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE)]
 S_T8 = st("t8", fontSize=8, leading=10)

@@ -7,8 +7,9 @@ PX = {t["ticker"]: t for t in json.load(open(ROOT + "/p2/final/prices/latest.jso
 K = json.load(open(ROOT + "/rep/consensus.json"))
 H = json.load(open(ROOT + "/pdf/hist.json"))
 MON = dt.date.fromisoformat(max(r[-1][0] for r in H.values())) + dt.timedelta(days=1)
-while MON.weekday() > 4:
-    MON += dt.timedelta(days=1)  # next trading session (holidays not handled)
+HOL = {dt.date(2026, 12, 25), dt.date(2027, 1, 1), dt.date(2027, 1, 18), dt.date(2027, 2, 15)}
+while MON.weekday() > 4 or MON in HOL:
+    MON += dt.timedelta(days=1)  # next trading session (NYSE holidays skipped)
 out = {}
 for t, v in V.items():
     nxt = PX[t].get("earn"); tm = K.get(t, {}).get("time") or ""

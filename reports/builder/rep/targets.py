@@ -194,3 +194,14 @@ T["OKLO"] = [("Guggenheim", "Buy (upgraded)", 38, "Nov 20", "CNBC", CN + "2026/1
 T["BKNG"] = [("Guggenheim", "Buy (initiated)", 195, "Dec 8", "CNBC", CN + "2026/12/08/booking-holdings-guggenheim-ai-travel.html"),
              ("Jefferies", "", 170, "Dec 14 (from $180)", "CNBC via TipRanks", CN + "quotes/BKNG")]
 T["SAP"] = [("BofA", "Buy, top pick", 282, "Dec 7: EUR 247 (from EUR 244), about $282", "CNBC via TipRanks", CN + "quotes/SAP")]
+# ---- Jan edition (week of Dec 21–24; new list names XE, BMNR, BAC, C, MSTR, DDOG, CIEN) ----
+T["SPCX"] = [("Yorkville (Ives)", "", 250, "Dec 23 (from $225)", "Seeking Alpha", SA_ + "4686066-spacex-in-spotlight-as-yorkville-ives-ups-price-target-on-ai-prospects"),
+             ("Stifel", "Buy", 225, "Dec 23 (from $190)", "CNBC", CN + "2026/12/23/wednesdays-biggest-street-analyst-calls.html"),
+             ("BofA", "Buy", 275, "Dec 22", "CNBC", CN + "2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html")] + T.get("SPCX", [])[:2]
+T["BE"] = [("UBS", "Buy", 350, "Dec 21", "CNBC", CN + "2026/12/20/stock-market-today-live-updates.html")] + T.get("BE", [])[:3]
+T["IREN"] = [("Cantor Fitzgerald", "", 24, "Dec 21 (from $47)", "CNBC via TipRanks", CN + "quotes/IREN")] + T.get("IREN", [])[:3]
+T["BAC"] = [("JPMorgan", "", 56.5, "Dec 17 (from $59.50)", "CNBC via TipRanks", CN + "quotes/BAC")] + T.get("BAC", [])[:3]
+T["C"] = [("Oppenheimer", "Outperform (upgraded)", 156, "Dec 18", "CNBC", CN + "2026/12/18/bank-stocks-get-upgrade-after-record-losing-streak-makes-them-cheap.html"),
+          ("Baird", "Outperform (initiated)", 145, "Dec 3", "CNBC", CN + "2026/12/03/citigroup-baird-outperform-price-target.html")] + T.get("C", [])[:2]
+T["XE"] = [("UBS", "", 18, "Oct 21 (from $34)", "CNBC via TipRanks", CN + "quotes/XE")]
+T["NOK"] = [("BofA", "", 13.25, "Dec 14: EUR 11.60 (from EUR 13.50), about $13.25", "CNBC via TipRanks", CN + "quotes/NOK")] + T.get("NOK", [])[:3]

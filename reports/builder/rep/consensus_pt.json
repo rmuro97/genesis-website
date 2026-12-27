@@ -1,336 +1,420 @@
 {
- "AMZN": {
-  "lowPriceTarget": 230.0,
-  "highPriceTarget": 390.0,
-  "priceTarget": 325.68,
-  "buy": 42,
-  "sell": 0,
-  "hold": 2
- },
- "BE": {
-  "lowPriceTarget": 182.0,
-  "highPriceTarget": 351.0,
-  "priceTarget": 284.31,
-  "buy": 10,
-  "sell": 0,
-  "hold": 8
- },
- "LRCX": {
-  "lowPriceTarget": 220.0,
-  "highPriceTarget": 500.0,
-  "priceTarget": 347.33,
-  "buy": 20,
-  "sell": 0,
-  "hold": 2
+ "NVDA": {
+  "lowPriceTarget": 135.0,
+  "highPriceTarget": 360.0,
+  "priceTarget": 233.39,
+  "buy": 51,
+  "hold": 12,
+  "sell": 2,
+  "n": 59
  },
  "AVGO": {
   "lowPriceTarget": 350.0,
   "highPriceTarget": 690.0,
-  "priceTarget": 487.89,
-  "buy": 27,
+  "priceTarget": 502.07,
+  "buy": 48,
+  "hold": 3,
   "sell": 0,
-  "hold": 2
+  "n": 47
  },
- "SPCX": null,
- "SKHY": null,
- "NVDA": {
-  "lowPriceTarget": 130.0,
-  "highPriceTarget": 350.0,
-  "priceTarget": 220.56,
-  "buy": 35,
-  "sell": 1,
-  "hold": 9
+ "BE": {
+  "lowPriceTarget": 102.0,
+  "highPriceTarget": 354.0,
+  "priceTarget": 274.68,
+  "buy": 16,
+  "hold": 10,
+  "sell": 2,
+  "n": 25
  },
- "DRAM": null,
- "LYTE": null,
- "MRVL": {
-  "lowPriceTarget": 145.0,
-  "highPriceTarget": 433.0,
-  "priceTarget": 266.66,
-  "buy": 26,
+ "LRCX": {
+  "lowPriceTarget": 204.0,
+  "highPriceTarget": 435.0,
+  "priceTarget": 327.23,
+  "buy": 30,
+  "hold": 4,
   "sell": 0,
-  "hold": 5
+  "n": 30
  },
- "NBIS": {
-  "lowPriceTarget": 125.0,
-  "highPriceTarget": 399.0,
-  "priceTarget": 253.18,
-  "buy": 10,
-  "sell": 1,
-  "hold": 2
+ "SKHY": {
+  "lowPriceTarget": 129.0,
+  "highPriceTarget": 400.0,
+  "priceTarget": 238.14,
+  "buy": 14,
+  "hold": 1,
+  "sell": 0,
+  "n": 14
  },
  "HPE": {
   "lowPriceTarget": 50.0,
   "highPriceTarget": 88.0,
-  "priceTarget": 63.67,
-  "buy": 8,
-  "sell": 0,
-  "hold": 8
- },
- "AMAT": {
-  "lowPriceTarget": 370.0,
-  "highPriceTarget": 850.0,
-  "priceTarget": 544.3,
-  "buy": 22,
-  "sell": 0,
-  "hold": 3
- },
- "KLAC": {
-  "lowPriceTarget": 145.0,
-  "highPriceTarget": 260.0,
-  "priceTarget": 208.29,
+  "priceTarget": 63.81,
   "buy": 14,
+  "hold": 10,
   "sell": 0,
-  "hold": 4
+  "n": 21
  },
- "TER": {
-  "lowPriceTarget": 275.0,
-  "highPriceTarget": 550.0,
-  "priceTarget": 409.08,
-  "buy": 10,
+ "AMZN": {
+  "lowPriceTarget": 230.0,
+  "highPriceTarget": 405.0,
+  "priceTarget": 327.2,
+  "buy": 60,
+  "hold": 3,
   "sell": 0,
-  "hold": 3
+  "n": 61
  },
- "ASX": {
-  "lowPriceTarget": 58.0,
-  "highPriceTarget": 58.0,
-  "priceTarget": 58.0,
-  "buy": 1,
+ "DRAM": null,
+ "ORCL": {
+  "lowPriceTarget": 100.0,
+  "highPriceTarget": 400.0,
+  "priceTarget": 204.25,
+  "buy": 37,
+  "hold": 5,
+  "sell": 1,
+  "n": 41
+ },
+ "LYTE": null,
+ "NOW": {
+  "lowPriceTarget": 70.0,
+  "highPriceTarget": 266.0,
+  "priceTarget": 147.78,
+  "buy": 44,
+  "hold": 2,
+  "sell": 2,
+  "n": 45
+ },
+ "IREN": {
+  "lowPriceTarget": 20.0,
+  "highPriceTarget": 80.0,
+  "priceTarget": 48.15,
+  "buy": 18,
+  "hold": 4,
   "sell": 0,
-  "hold": 0
+  "n": 21
+ },
+ "MRVL": {
+  "lowPriceTarget": 145.0,
+  "highPriceTarget": 370.0,
+  "priceTarget": 254.86,
+  "buy": 37,
+  "hold": 5,
+  "sell": 0,
+  "n": 38
+ },
+ "ARM": {
+  "lowPriceTarget": 125.0,
+  "highPriceTarget": 500.0,
+  "priceTarget": 264.9,
+  "buy": 30,
+  "hold": 13,
+  "sell": 1,
+  "n": 40
+ },
+ "SPCX": {
+  "lowPriceTarget": 70.0,
+  "highPriceTarget": 800.0,
+  "priceTarget": 254.1,
+  "buy": 34,
+  "hold": 6,
+  "sell": 3,
+  "n": 40
+ },
+ "NOK": {
+  "lowPriceTarget": 8.4,
+  "highPriceTarget": 20.5,
+  "priceTarget": 13.91,
+  "buy": 11,
+  "hold": 2,
+  "sell": 0,
+  "n": 12
  },
  "DOCN": {
   "lowPriceTarget": 100.0,
   "highPriceTarget": 220.0,
-  "priceTarget": 156.46,
-  "buy": 14,
-  "sell": 0,
-  "hold": 2
- },
- "ARM": {
-  "lowPriceTarget": 175.0,
-  "highPriceTarget": 480.0,
-  "priceTarget": 283.41,
-  "buy": 17,
-  "sell": 0,
-  "hold": 2
- },
- "VRT": {
-  "lowPriceTarget": 187.0,
-  "highPriceTarget": 376.0,
-  "priceTarget": 299.78,
+  "priceTarget": 154.27,
   "buy": 15,
-  "sell": 1,
-  "hold": 3
- },
- "EWT": null,
- "APH": {
-  "lowPriceTarget": 90.0,
-  "highPriceTarget": 122.0,
-  "priceTarget": 106.8,
-  "buy": 11,
+  "hold": 2,
   "sell": 0,
-  "hold": 1
+  "n": 15
  },
- "CRDO": {
-  "lowPriceTarget": 105.0,
-  "highPriceTarget": 300.0,
-  "priceTarget": 192.31,
-  "buy": 13,
-  "sell": 0,
-  "hold": 1
+ "QCOM": {
+  "lowPriceTarget": 100.0,
+  "highPriceTarget": 305.0,
+  "priceTarget": 188.86,
+  "buy": 10,
+  "hold": 24,
+  "sell": 3,
+  "n": 29
  },
- "INTC": {
-  "lowPriceTarget": 60.0,
-  "highPriceTarget": 145.0,
-  "priceTarget": 89.07,
-  "buy": 8,
+ "NBIS": {
+  "lowPriceTarget": 84.0,
+  "highPriceTarget": 380.0,
+  "priceTarget": 218.27,
+  "buy": 16,
+  "hold": 7,
   "sell": 1,
-  "hold": 23
+  "n": 22
  },
  "IONQ": {
   "lowPriceTarget": 40.0,
   "highPriceTarget": 70.0,
-  "priceTarget": 54.62,
-  "buy": 12,
+  "priceTarget": 53.46,
+  "buy": 13,
+  "hold": 2,
   "sell": 0,
-  "hold": 1
+  "n": 15
+ },
+ "AMAT": {
+  "lowPriceTarget": 370.0,
+  "highPriceTarget": 800.0,
+  "priceTarget": 539.69,
+  "buy": 33,
+  "hold": 7,
+  "sell": 0,
+  "n": 35
+ },
+ "KLAC": {
+  "lowPriceTarget": 145.0,
+  "highPriceTarget": 260.0,
+  "priceTarget": 206.81,
+  "buy": 21,
+  "hold": 8,
+  "sell": 0,
+  "n": 26
+ },
+ "VST": {
+  "lowPriceTarget": 109.0,
+  "highPriceTarget": 270.0,
+  "priceTarget": 198.92,
+  "buy": 23,
+  "hold": 1,
+  "sell": 1,
+  "n": 23
+ },
+ "ASX": {
+  "lowPriceTarget": 49.1,
+  "highPriceTarget": 58.0,
+  "priceTarget": 52.99,
+  "buy": 3,
+  "hold": 0,
+  "sell": 0,
+  "n": 3
+ },
+ "SNDK": {
+  "lowPriceTarget": 85.0,
+  "highPriceTarget": 375.0,
+  "priceTarget": 220.45,
+  "buy": 21,
+  "hold": 4,
+  "sell": 0,
+  "n": 24
+ },
+ "VRT": {
+  "lowPriceTarget": 190.0,
+  "highPriceTarget": 416.0,
+  "priceTarget": 306.89,
+  "buy": 27,
+  "hold": 5,
+  "sell": 0,
+  "n": 30
+ },
+ "CRDO": {
+  "lowPriceTarget": 105.0,
+  "highPriceTarget": 310.0,
+  "priceTarget": 197.01,
+  "buy": 21,
+  "hold": 2,
+  "sell": 0,
+  "n": 21
+ },
+ "INTC": {
+  "lowPriceTarget": 50.0,
+  "highPriceTarget": 160.0,
+  "priceTarget": 86.81,
+  "buy": 14,
+  "hold": 33,
+  "sell": 1,
+  "n": 42
+ },
+ "APH": {
+  "lowPriceTarget": 85.0,
+  "highPriceTarget": 170.0,
+  "priceTarget": 109.68,
+  "buy": 17,
+  "hold": 2,
+  "sell": 0,
+  "n": 19
+ },
+ "CLS": {
+  "lowPriceTarget": 340.0,
+  "highPriceTarget": 535.0,
+  "priceTarget": 450.29,
+  "buy": 23,
+  "hold": 0,
+  "sell": 0,
+  "n": 21
+ },
+ "CIEN": {
+  "lowPriceTarget": 262.0,
+  "highPriceTarget": 550.0,
+  "priceTarget": 373.21,
+  "buy": 18,
+  "hold": 4,
+  "sell": 0,
+  "n": 21
+ },
+ "DDOG": {
+  "lowPriceTarget": 168.75,
+  "highPriceTarget": 330.0,
+  "priceTarget": 267.51,
+  "buy": 45,
+  "hold": 3,
+  "sell": 1,
+  "n": 48
+ },
+ "TER": {
+  "lowPriceTarget": 240.0,
+  "highPriceTarget": 500.0,
+  "priceTarget": 376.81,
+  "buy": 14,
+  "hold": 4,
+  "sell": 0,
+  "n": 16
  },
  "VICR": {
   "lowPriceTarget": 250.0,
   "highPriceTarget": 450.0,
   "priceTarget": 353.33,
   "buy": 3,
+  "hold": 0,
   "sell": 0,
-  "hold": 0
- },
- "CSCO": {
-  "lowPriceTarget": 109.0,
-  "highPriceTarget": 150.0,
-  "priceTarget": 127.75,
-  "buy": 11,
-  "sell": 0,
-  "hold": 6
- },
- "ALAB": {
-  "lowPriceTarget": 200.0,
-  "highPriceTarget": 500.0,
-  "priceTarget": 343.65,
-  "buy": 12,
-  "sell": 0,
-  "hold": 5
- },
- "TSM": {
-  "lowPriceTarget": 440.0,
-  "highPriceTarget": 670.0,
-  "priceTarget": 550.0,
-  "buy": 9,
-  "sell": 0,
-  "hold": 1
- },
- "CLS": {
-  "lowPriceTarget": 340.0,
-  "highPriceTarget": 535.0,
-  "priceTarget": 446.87,
-  "buy": 15,
-  "sell": 0,
-  "hold": 0
- },
- "QCOM": {
-  "lowPriceTarget": 150.0,
-  "highPriceTarget": 300.0,
-  "priceTarget": 189.24,
-  "buy": 4,
-  "sell": 2,
-  "hold": 12
- },
- "NOK": {
-  "lowPriceTarget": 14.0,
-  "highPriceTarget": 20.5,
-  "priceTarget": 16.0,
-  "buy": 5,
-  "sell": 0,
-  "hold": 0
- },
- "DDOG": {
-  "lowPriceTarget": 171.0,
-  "highPriceTarget": 335.0,
-  "priceTarget": 277.92,
-  "buy": 32,
-  "sell": 1,
-  "hold": 1
- },
- "NOW": {
-  "lowPriceTarget": 80.0,
-  "highPriceTarget": 266.0,
-  "priceTarget": 160.0,
-  "buy": 30,
-  "sell": 1,
-  "hold": 1
+  "n": 3
  },
  "HOOD": {
-  "lowPriceTarget": 70.0,
+  "lowPriceTarget": 59.0,
   "highPriceTarget": 170.0,
-  "priceTarget": 119.0,
-  "buy": 20,
-  "sell": 0,
-  "hold": 4
- },
- "SNDK": {
-  "lowPriceTarget": 162.5,
-  "highPriceTarget": 375.0,
-  "priceTarget": 244.88,
-  "buy": 14,
-  "sell": 0,
-  "hold": 3
- },
- "CBRS": {
-  "lowPriceTarget": 105.0,
-  "highPriceTarget": 280.0,
-  "priceTarget": 203.82,
-  "buy": 10,
-  "sell": 0,
-  "hold": 1
- },
- "ORCL": {
-  "lowPriceTarget": 110.0,
-  "highPriceTarget": 400.0,
-  "priceTarget": 219.62,
-  "buy": 27,
+  "priceTarget": 115.81,
+  "buy": 26,
+  "hold": 7,
   "sell": 1,
-  "hold": 2
+  "n": 32
  },
- "AKAM": {
-  "lowPriceTarget": 73.0,
-  "highPriceTarget": 225.0,
-  "priceTarget": 134.68,
-  "buy": 13,
+ "EWT": null,
+ "XE": {
+  "lowPriceTarget": 9.0,
+  "highPriceTarget": 42.0,
+  "priceTarget": 19.54,
+  "buy": 8,
+  "hold": 3,
   "sell": 1,
-  "hold": 7
+  "n": 11
  },
  "CRWV": {
   "lowPriceTarget": 39.0,
-  "highPriceTarget": 180.0,
-  "priceTarget": 102.97,
-  "buy": 21,
+  "highPriceTarget": 268.0,
+  "priceTarget": 105.68,
+  "buy": 32,
+  "hold": 8,
   "sell": 3,
-  "hold": 7
+  "n": 41
  },
- "IREN": {
-  "lowPriceTarget": 30.0,
-  "highPriceTarget": 79.0,
-  "priceTarget": 55.1,
-  "buy": 8,
+ "OKLO": {
+  "lowPriceTarget": 12.0,
+  "highPriceTarget": 100.0,
+  "priceTarget": 46.78,
+  "buy": 15,
+  "hold": 9,
+  "sell": 2,
+  "n": 23
+ },
+ "SAP": {
+  "lowPriceTarget": 263.0,
+  "highPriceTarget": 333.0,
+  "priceTarget": 283.75,
+  "buy": 13,
+  "hold": 3,
   "sell": 0,
-  "hold": 3
+  "n": 12
+ },
+ "TSM": {
+  "lowPriceTarget": 440.0,
+  "highPriceTarget": 1000.0,
+  "priceTarget": 592.09,
+  "buy": 20,
+  "hold": 1,
+  "sell": 0,
+  "n": 20
  },
  "NCLD": null,
- "VST": {
-  "lowPriceTarget": 166.0,
-  "highPriceTarget": 228.0,
-  "priceTarget": 192.63,
-  "buy": 16,
+ "BAC": {
+  "lowPriceTarget": 54.0,
+  "highPriceTarget": 71.0,
+  "priceTarget": 61.2,
+  "buy": 21,
+  "hold": 5,
   "sell": 0,
-  "hold": 0
+  "n": 23
+ },
+ "C": {
+  "lowPriceTarget": 127.0,
+  "highPriceTarget": 170.0,
+  "priceTarget": 147.6,
+  "buy": 22,
+  "hold": 3,
+  "sell": 0,
+  "n": 24
+ },
+ "COIN": {
+  "lowPriceTarget": 85.0,
+  "highPriceTarget": 280.0,
+  "priceTarget": 169.02,
+  "buy": 26,
+  "hold": 11,
+  "sell": 2,
+  "n": 35
+ },
+ "BABA": {
+  "lowPriceTarget": 77.83423,
+  "highPriceTarget": 204.82208,
+  "priceTarget": 154.18,
+  "buy": 37,
+  "hold": 2,
+  "sell": 1,
+  "n": 40
  },
  "GLW": {
   "lowPriceTarget": 120.0,
   "highPriceTarget": 220.0,
-  "priceTarget": 169.83,
-  "buy": 10,
+  "priceTarget": 169.94,
+  "buy": 15,
+  "hold": 4,
   "sell": 0,
-  "hold": 4
+  "n": 18
  },
- "COIN": {
-  "lowPriceTarget": 85.0,
-  "highPriceTarget": 330.0,
-  "priceTarget": 176.31,
-  "buy": 18,
-  "sell": 2,
-  "hold": 6
- },
- "CRCL": {
-  "lowPriceTarget": 34.0,
-  "highPriceTarget": 243.0,
-  "priceTarget": 94.85,
-  "buy": 13,
-  "sell": 2,
-  "hold": 7
- },
- "BABA": {
-  "lowPriceTarget": 96.0,
-  "highPriceTarget": 207.0,
-  "priceTarget": 167.38,
-  "buy": 16,
+ "BKNG": {
+  "lowPriceTarget": 150.0,
+  "highPriceTarget": 267.0,
+  "priceTarget": 213.43,
+  "buy": 30,
+  "hold": 7,
   "sell": 0,
-  "hold": 1
+  "n": 35
  },
- "DKS": {
-  "lowPriceTarget": 120.0,
-  "highPriceTarget": 210.0,
-  "priceTarget": 171.33,
-  "buy": 11,
-  "sell": 2,
-  "hold": 6
+ "BMNR": {
+  "lowPriceTarget": 27.0,
+  "highPriceTarget": 63.6,
+  "priceTarget": 45.3,
+  "buy": 2,
+  "hold": 0,
+  "sell": 0,
+  "n": 2
+ },
+ "MSTR": {
+  "lowPriceTarget": 75.0,
+  "highPriceTarget": 435.0,
+  "priceTarget": 204.67,
+  "buy": 15,
+  "hold": 1,
+  "sell": 0,
+  "n": 15
  }
 }

@@ -1962,3 +1962,217 @@ for _key, _lab, _names in LISTS:
         else:
             _h = []
         S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]
+
+# ================= JANUARY EDITION (built Dec 27; data at the Thu Dec 24 close) =================
+NOFEED = set()  # consensus, option data and dates now come from the second data feed for every name
+SECX = "https://www.sec.gov/Archives/edgar/data/"
+
+# ---------------- XE (new on his Dip list Dec 21) ----------------
+SEC_XE = SECX + "2088896/000119312526456633/xe-ex99_1.htm"
+SEC_XEQ = SECX + "2088896/000119312526456659/xe-20260930.htm"
+S["XE"] = dict(
+ name="X-Energy", what="Advanced-nuclear developer: the Xe-100 high-temperature gas-cooled small modular reactor (80 MWe units, usually built in packs of four) and its own TRISO-X fuel. Backed by Amazon; listed in April 2026.",
+ results="Q3 2026 (reported Nov 12): revenue and grant income $66.3M vs $30.4M a year ago; net loss $83.7M ($59.4M attributable, $0.21 a Class A share). Liquidity about $1.8B (cash $1.0B, short-term investments $0.5B, long-term $0.3B) with no debt (SEC 8-K).",
+ guide="No revenue or earnings guidance: it is pre-commercial. Key dates are licensing and construction steps, not quarterly numbers. Next report about Mar 18 (est.).",
+ capex="2026: $178.1M of property, plant and equipment in the first 9 months (SEC 10-Q cash-flow statement), mainly the TX-1 fuel plant in Oak Ridge, Tennessee, where vertical construction is complete (SEC 8-K).",
+ partners=["Amazon: investor and customer; Dec 21 plan with Vistra for up to 12 Xe-100s (up to 960 MW) at Beaver Valley, Pennsylvania (Bloomberg, Seeking Alpha)",
+           "Dow: NRC construction permit for the Long Mott plant at Seadrift, Texas, issued ahead of schedule (SEC 8-K)",
+           "AEP: joint development agreement for a 960 MW Indiana project supported by Amazon; Fluor chosen for its second Xe-100 project (SEC 8-K)",
+           "Centrica (UK Hartlepool project; UK design-assessment entry), Doosan and Alleima on reactor parts (SEC 8-K)"],
+ catalysts=["Dec 21: up as much as 19% intraday on the Amazon/Vistra 12-reactor Pennsylvania plan, a study-stage agreement (Bloomberg)",
+            "Dec 24: +7.39% to $10.75, extending a monthly gain of nearly 26%, with UK support for Hartlepool in the background (Seeking Alpha)",
+            "UBS cut its target to $18 from $34 (Oct 21, CNBC via TipRanks); consensus $19.54 from 11 analysts",
+            "Q4 report about Mar 18 (est.)"],
+ macro="AI data-center power demand, NRC licensing speed, federal nuclear support and interest rates: a long-dated, pre-revenue story.",
+ risks="No commercial power revenue until its first plants late this decade: first-of-a-kind cost and schedule risk, fuel supply and likely further share sales. About 71% below its post-IPO high.",
+ src=[("SEC 8-K · Q3 2026 results", SEC_XE), ("SEC 10-Q · Q3 2026", SEC_XEQ),
+      ("Bloomberg · X-Energy jumps on Amazon deal for 12 reactors (Dec 21)", "https://www.bloomberg.com/news/articles/2026-12-21/x-energy-surges-on-deal-to-power-amazon-s-ai-with-12-reactors"),
+      ("Seeking Alpha · X-Energy advances 9% (Dec 24)", "https://seekingalpha.com/news/4686649-x-energy-advances-9-extending-strong-monthly-gains")])
+S["XE"]["profile"] = "X-Energy (Rockville, Maryland) designs the Xe-100, a small high-temperature gas-cooled nuclear reactor, and makes its own TRISO-X pebble fuel. Amazon is an investor and anchor customer; Dow, AEP, Vistra and Centrica are project partners. It has no power revenue yet and lives on its $1.8B of cash."
+
+# ---------------- BMNR (new on his Dip list Dec 21) ----------------
+SEC_BMNR = SECX + "1829311/000149315226057580/ex99-1.htm"
+SEC_BMNRK = SECX + "1829311/000162828026072846/bmnr-20260831.htm"
+S["BMNR"] = dict(
+ name="Bitmine Immersion", what="An ether-treasury company: it raises money by selling stock and buys and stakes ether (ETH), aiming to own 5% of the supply.",
+ results="Fiscal 2026 (year to Aug 31; 10-K filed Nov 10): revenue $124.8M vs $6.1M, digital assets $14.58B at fair value, cash $545M, equity $15.12B (SEC 10-K). Dec 21 update: 6,115,953 ETH (5.00% of supply) plus 216 BTC, $211M of cash and securities and $285M of other stakes: $9.8B in total at $1,518 per ETH (SEC 8-K).",
+ guide="No earnings guidance: value moves with ether. 5,227,037 ETH is staked ($7.9B), earning staking income through its MAVAN validator network (SEC 8-K). Next report about Jan 12 (est.).",
+ capex="Negligible property spending ($0.4M in Sep 2025–May 2026, SEC 10-Q). Its real 'capex' is ether: holdings grew to 6.12M ETH by Dec 20 from the stock it sells (SEC 8-K).",
+ partners=["Investors named by the company: ARK's Cathie Wood, Founders Fund, Pantera, Galaxy Digital, Kraken, DCG, Bill Miller III (SEC 8-K)",
+           "MAVAN (Made in America Validator Network) staking operation",
+           "Stakes in Beast Industries ($180M) and Eightco (ORBS, $54M) (SEC 8-K)"],
+ catalysts=["Dec 21: reached its goal of 5% of all ether 17 months after starting; bought back 10,276 BMNP preferred shares ($0.97M) (SEC 8-K)",
+            "Dec 23–24: chairman Tom Lee defended a $188M pay package (75% incentive-based) with shares down about 51% this year and about $11B of unrealized ether losses (CNBC)",
+            "Dec 24: +3.40% with ether (+1.92%) (CNBC)",
+            "Fiscal Q1 report about Jan 12 (est.); weekly Monday holdings 8-Ks"],
+ macro="The ether price, crypto risk appetite, rates and the dollar.",
+ risks="Ether volatility (about $1,518 at the Dec 20 count); a discount to net assets that can widen; share sales dilute holders; heavy pay for the chairman; only two analysts cover it (consensus $45.30). About 59% below its January high.",
+ src=[("SEC 8-K · ETH holdings update (Dec 21)", SEC_BMNR), ("SEC 10-K · fiscal 2026", SEC_BMNRK),
+      ("CNBC · Tom Lee defends $188M Bitmine pay package (Dec 23)", "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html")])
+S["BMNR"]["profile"] = "Bitmine Immersion Technologies (Norwalk, Connecticut), chaired by Tom Lee, turned from bitcoin mining into an ether treasury in mid-2025. It owns about 6.1M ETH, 5% of the supply, stakes most of it for income, and funds purchases by selling stock. Its share price trades with ether."
+
+# ---------------- Results refresh (filed since the December edition) ----------------
+SEC_HPE = SECX + "1645590/000164559026000097/ex-991x11232026x8k.htm"
+S["HPE"]["results"] = "Fiscal Q4 2026 (Nov 23; quarter to Oct 31): revenue $14.5B, +50%; non-GAAP EPS $1.43 above its $1.20–1.30 outlook (GAAP $1.26); non-GAAP operating margin 16.9%; free cash flow $1.9B. Cloud & AI $11.3B (+68.6%; servers $8.8B, +94.7%; storage $1.5B, +33.8%); networking $3.1B (+12.3%) (SEC 8-K)."
+S["HPE"]["guide"] = "Fiscal Q1 2027: revenue $14.0–14.6B (+51–57%), GAAP EPS $0.88–0.98; it said it is raising fiscal 2027 guidance (SEC 8-K). Memory costs are the margin swing. Next report about Mar 2 (est.)."
+S["HPE"]["capex"] = "Fiscal 2026 (Oct year-end): $2.70B vs $2.29B in fiscal 2025 (SEC 10-K, filed Dec 14). It builds AI racks to order."
+S["HPE"]["src"] = [("SEC 8-K · fiscal Q4 2026 results", SEC_HPE)] + S["HPE"]["src"][:3]
+SEC_CIEN = SECX + "936395/000162828026078279/ex9912026q4earningspressre.htm"
+S["CIEN"]["results"] = "Fiscal Q4 2026 (Dec 10): revenue $1.80B, +33%; fiscal 2026 revenue $6.47B, +36%. Adjusted EPS $1.89 vs about $2.07 expected (GAAP $1.47); adjusted gross margin 41.5% after an inventory charge of about 3.4 points (SEC 8-K, Seeking Alpha). Shares fell 6–11% that day (Seeking Alpha, CNBC)."
+S["CIEN"]["guide"] = "Raised fiscal 2027 revenue guidance to $8.60B ±$200M (+33%); fiscal Q1 $1.85B ±$50M. New $5B buyback (SEC 8-K). Next report about Mar 11 (est.)."
+S["CIEN"]["capex"] = "Fiscal 2026 (Oct year-end): $259.8M vs $140.8M in fiscal 2025 (SEC 10-K, filed Dec 11), adding optical capacity for AI demand. It also launched a $200M venture fund."
+S["CIEN"]["catalysts"] = ["Dec 22: −7.4% as Coherent (−14%) and Lumentum (−10%) broke down; no Ciena news (Seeking Alpha)",
+                          "Dec 10: fiscal Q4 missed on EPS (inventory charge) but raised fiscal 2027 revenue to $8.6B and added a $5B buyback (SEC 8-K)",
+                          "Peer read: the Marvell–Lumentum deal review (Barron's: a possible China retaliation target)",
+                          "Next report about Mar 11 (est.)"]
+S["CIEN"]["src"] = [("SEC 8-K · fiscal Q4 2026 results", SEC_CIEN), ("Seeking Alpha · Ciena sinks amid mixed Q4 (Dec 10)", "https://seekingalpha.com/news/4681155-ciena-sinks-amid-mixed-q4-results-company-announces-new-5b-buyback"),
+                    ("Seeking Alpha · Coherent slides 14% (Dec 22)", "https://seekingalpha.com/news/4685825-coherent-slides-14-amid-sector-retreat")]
+SEC_BABA = SECX + "1577552/000110465926130115/tm2630263d1_ex99-1.htm"
+S["BABA"]["results"] = "September quarter (Nov 19, 6-K): revenue RMB271.52B (US$40.50B), +10%; AI Cloud & Compute +53% (external cloud +64%), cloud EBITA margin 14.5%; net income RMB64.42B (US$9.61B), +213%; non-GAAP net income RMB19.91B (US$2.97B); free cash outflow RMB34.47B (US$5.14B) (SEC 6-K)."
+S["BABA"]["guide"] = "Keeps spending beyond its 3-year AI plan; launched the T-Head Zhenwu V900 chip. CEO Wu expects cloud growth to slow to 30–45% before returning to 50%+ in 2028 (Bloomberg). Next report about Feb 17 (est.)."
+S["BABA"]["capex"] = "September quarter: RMB50.48B (US$7.53B), +60% (SEC 6-K), mostly AI data centers and chips. As a foreign filer it reports quarterly via 6-K."
+S["BABA"]["catalysts"] = ["Dec 23: the US–China trade truce was extended to Jul 10, 2027, removing the Jan 10 deadline (Seeking Alpha)",
+                          "Dec 23–24: WSJ report of banned Nvidia hardware inside China; Megaspeed records include an Alibaba unit Washington blacklisted last month, which Alibaba disputes (Nikkei Asia)",
+                          "Trump to sign the AI-chip export bill; Beijing threatens countermeasures (Nikkei Asia)",
+                          "Next report about Feb 17 (est.)"]
+S["BABA"]["src"] = [("SEC 6-K · September-quarter results", SEC_BABA), ("Seeking Alpha · US, China extend trade truce (Dec 23)", "https://seekingalpha.com/news/4686476-us-china-agree-to-extend-trade-truce-by-six-months")] + S["BABA"]["src"][:2]
+
+# ---------------- Back on his lists Dec 21: BAC, C, MSTR, DDOG, CIEN (content refresh) ----------------
+S["BAC"]["guide"] = "Expects 2027 net interest income up 8% or more (Seeking Alpha). Q4 report Fri Jan 15, before the open (confirmed)."
+S["BAC"]["catalysts"] = ["Dec 23: Evercore named it a top financial pick for 2027, a value play with improving returns, 28% off its August high (CNBC)",
+                         "Dec 22: the Fed kept its 2027 capital surcharge at the 2026 level (WSJ); Moynihan is raising AI-defense spending by $200M a quarter (Bloomberg)",
+                         "Dec 17: JPMorgan cut its target to $56.50 from $59.50 (CNBC via TipRanks)",
+                         "Q4 report Fri Jan 15, before the open: no options held into it"]
+S["BAC"]["src"] = [("CNBC · Evercore 2027 picks, live updates (Dec 23)", "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"),
+                   ("WSJ · BofA, JPMorgan capital requirements left unchanged (Dec 22)", "https://www.wsj.com/finance/regulation/bank-of-america-jpmorgan-capital-requirements-left-unchanged-ahead-of-new-rule-75ce5c1f")] + S["BAC"]["src"][:2]
+S["BAC"]["capex"] = "Not a driver for a bank: it doesn't break out capex in its cash-flow statement. Moynihan says AI-defense (cyber) spending is rising by $200M a quarter (Bloomberg, Dec 22)."
+S["C"]["guide"] = "Expects 2026 RoTCE above 11% with an efficiency ratio below 60% (Seeking Alpha). Q4 report Thu Jan 14, before the open (confirmed)."
+S["C"]["catalysts"] = ["Dec 18: Oppenheimer upgraded to Outperform with a $156 target, calling it cheap near tangible book (CNBC)",
+                       "Dec 3: Baird started it at Outperform, $145 (CNBC)",
+                       "Bank stocks came off a record losing streak in mid-December (CNBC); the 10-year yield is above 5%",
+                       "Q4 report Thu Jan 14, before the open: no options held into it"]
+S["C"]["src"] = [("CNBC · Bank stocks get another upgrade (Dec 18)", "https://www.cnbc.com/2026/12/18/bank-stocks-get-upgrade-after-record-losing-streak-makes-them-cheap.html"),
+                 ("CNBC · Baird starts Citigroup at Outperform (Dec 3)", "https://www.cnbc.com/2026/12/03/citigroup-baird-outperform-price-target.html")] + S["C"]["src"][:2]
+SEC_MSTR = SECX + "1050446/000119312526504333/mstr-20261221.htm"
+S["MSTR"]["capex"] = "Negligible property spending ($3.2M Jan–Sep, SEC 10-Q). Its real 'capex' is bitcoin: 855,000 BTC held at Dec 20, bought for $64.42B ($75,340 each). Week of Dec 14–20: bought 1,500 BTC for $68.3M and sold 10.9M MSTR shares for $629.5M, using $328.3M to buy back STRC preferred (SEC 8-K)."
+S["MSTR"]["catalysts"] = ["Dec 24: +7.31% as bitcoin rebounded toward $50K; it later slipped to about $48,400 (Seeking Alpha)",
+                          "Dec 22: +6.1% as bitcoin rallied on Anthropic research easing quantum-computing fears (CNBC)",
+                          "Dec 21: 855,000 BTC at an average $75,340, above bitcoin's price, so the holdings sit at a loss; $1.0B of MSTR buyback room remains (SEC 8-K)",
+                          "Q4 report about Feb 4 (est.); weekly Monday 8-Ks"]
+S["MSTR"]["src"] = [("SEC 8-K · ATM and BTC update (Dec 21)", SEC_MSTR), ("Seeking Alpha · Strategy climbs 7% (Dec 24)", "https://seekingalpha.com/news/4686671-strategy-climbs-7-as-bitcoin-rebounds"),
+                    ("CNBC · Bitcoin rallies on Anthropic research (Dec 22)", "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html")] + S["MSTR"]["src"][:1]
+S["DDOG"]["catalysts"] = ["Dec 22: −3.8% with software and tech; no company news found",
+                          "Dec 16: Mizuho cut its target to $275",
+                          "Q4 report about Feb 11 (est.)",
+                          "The AI-agents-vs-software-seats debate (see NOW, SAP)"]
+
+# ---------------- The week of Dec 21–25 (his 16 outlets) ----------------
+_W = [
+ ("NVDA", ["Dec 21–24: Congress passed the chip-export package (House 331–0); S&P cut Nvidia to AA- (negative outlook); Trump told NBC 'I'm not going to do a veto' and will keep selling older chips (CNBC, Bloomberg, Euronews)",
+           "Dec 23: +4.36% on a NYTimes report that SpaceX is on track to buy about $250B of Nvidia chips in 2027 (CNBC, Seeking Alpha); UBS reiterated Buy; Gerstner bought back in; Burry exited",
+           "Mon Dec 28: Singapore charges Megaspeed (Nvidia is not charged) (Bloomberg, Nikkei Asia)"],
+  [("CNBC · Nvidia credit rating cut by S&P (Dec 22)", "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"), ("Seeking Alpha · SpaceX on track to buy $250B of Nvidia chips (Dec 23)", "https://seekingalpha.com/news/4686028-spacex-on-track-to-buy-250b-nvidia-chips-next-year"), ("Bloomberg · Trump tells NBC he will sign chip export measure (Dec 24)", "https://www.bloomberg.com/news/articles/2026-12-24/trump-to-sign-new-export-controls-legislation-soon-nbc-reports")]),
+ ("AVGO", ["Dec 23–24: Erste upgraded to Buy, UBS reiterated Buy; Michael Burry bought shares and long-dated calls; Wedbush says validating Samsung packaging gives it leverage (CNBC, Seeking Alpha)",
+           "Dec 21–24: CEO Hock Tan sold about $17.2M of stock (Seeking Alpha); management did not reaffirm its $230B fiscal-2028 AI target (Seeking Alpha author)",
+           "Dec 21: Morgan Stanley sees positive signs for the OpenAI 'Jalapeño' chip; JPMorgan named it a top 2027 chip pick (Seeking Alpha)"],
+  [("CNBC · Burry buys Broadcom (Dec 24)", "https://www.cnbc.com/2026/12/24/michael-burry-buys-broadcom-says-it-is-natural-winner-as-nvidias-reign-fades.html"), ("Seeking Alpha · Erste upgrade (Dec 23)", "https://seekingalpha.com/news/4686109-broadcom-upgraded-to-buy-as-revenue-surges-margins-remain-stable-erste")]),
+ ("BE", ["Dec 24: Barron's: an analyst calls Bloom his 'single best idea' for 2027; the stock still fell 2.34%",
+         "Dec 21: UBS kept Buy and a $350 target, calling Oracle's Project Jupiter start-up an important catalyst (CNBC)",
+         "Dec 23: +5.03% with no company news found"],
+  [("Barron's · Bloom Energy 'single best idea' for 2027 (Dec 24)", "https://www.barrons.com/articles/bloom-energy-stock-2027-ai-nvidia-ed3f8cd4")]),
+ ("LRCX", ["Dec 21–22: −3.1% then −5.8% as the MATCH Act would block chip-tool sales and servicing to China; Citi turned cautious and cut estimates 5–10% (Seeking Alpha, CNBC)",
+           "Dec 24: Trump says he will sign; Seeking Alpha ranks Lam the most exposed tool maker (China about 35% of sales); rules not due until about May 2027",
+           "Dec 23: ASML is lobbying for case-by-case licenses instead of a blanket ban (CNBC)"],
+  [("Seeking Alpha · Lam sheds 7% on chip-export legislation (Dec 22)", "https://seekingalpha.com/news/4685932-lam-research-sheds-7-percent-amid-new-u-s-chip-export-legislation"), ("CNBC · ASML lobbying push (Dec 23)", "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html")]),
+ ("SKHY", ["Dec 24: −2.40% after committing about $10B (₩13.4T) to an outside-managed AI and semiconductor fund in 2027 (Bloomberg, CNBC)",
+           "Dec 22: −4.6% after a 5.17% fall in Seoul on the export bill (CNBC)",
+           "Korea's early-December exports stayed strong on AI chip demand (Bloomberg)"],
+  [("Bloomberg · SK Hynix to commit $10B to AI fund (Dec 23)", "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund")]),
+ ("HPE", ["Dec 24: +1.94% with no company news; it held up far better than chips during the Dec 22 selloff",
+          "Nov 23: fiscal Q4 beat ($1.43 adjusted EPS) and it is raising fiscal 2027 guidance (SEC 8-K)"], []),
+ ("AMZN", ["Dec 21: Instinct deal lets an outside AI agent shop Amazon; the FT says Meta and OpenAI tie-ins are being discussed, a possible threat to ad revenue (CNBC, FT)",
+           "Dec 21: joined the X-Energy/Vistra plan for up to 12 reactors in Pennsylvania (Seeking Alpha); BofA and UBS reiterated Buy (CNBC)",
+           "Dec 22: a judge blocked NYC's delivery-driver law (CNBC); near its 52-week high"],
+  [("CNBC · Amazon strikes AI shopping deal with Instinct (Dec 21)", "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"), ("FT · Amazon opens door to AI shopping assistants", "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191")]),
+ ("ORCL", ["Dec 21: Evercore ISI named Oracle a best 2027 idea after a +24% week (CNBC); the Project Jupiter gas pipeline slipped to May 2027",
+           "Dec 24: +1.88% on a year-end return to tech (CNBC); debt ($163B) and OpenAI exposure stay the risks (Seeking Alpha)"],
+  [("CNBC · Monday's biggest analyst calls (Dec 21)", "https://www.cnbc.com/2026/12/21/monday-big-wall-street-calls-from-stocks-like-nvidia.html")]),
+ ("DRAM", ["Dec 22: −4.3% with SK Hynix and SanDisk on the export bill (CNBC); Dec 24: −1.27% with SK Hynix's fund news"], []),
+ ("LYTE", ["Dec 22: −9.8% as Coherent (−14%) and Lumentum (−10%) broke down on curbs on Chinese use of US data centers (Seeking Alpha, CNBC)"],
+  [("Seeking Alpha · Coherent slides 14% (Dec 22)", "https://seekingalpha.com/news/4685825-coherent-slides-14-amid-sector-retreat")]),
+ ("NOW", ["Dec 24: +2.6% in the year-end tech bid; two Seeking Alpha authors disagree (one Strong Buy, one Hold); no company news"], []),
+ ("IREN", ["Dec 21: Cantor cut its target to $24 from $47 (CNBC via TipRanks) as it downgraded neocloud peers; −4.8%",
+           "Dec 24: +8.62% with no company news, after falling almost 11% in five days (Seeking Alpha)"],
+  [("Seeking Alpha · IREN climbs 8% (Dec 24)", "https://seekingalpha.com/news/4686650-iren-limited-climbs-8-as-it-hopes-to-extend-its-gain")]),
+ ("MRVL", ["Dec 22: −7.6% with Lumentum (−10%); Dec 23: Barron's says China could retaliate against the $115B Lumentum deal"],
+  [("Barron's · China's retaliation target might be Marvell's Lumentum deal (Dec 23)", "https://www.barrons.com/articles/marvell-stock-lumentum-china-chip-exports-b06148a4")]),
+ ("ARM", ["Dec 22: −5.1% with chips after the House passed the export package; no company news (CNBC)"], []),
+ ("SPCX", ["Dec 22: first full Starship recovery (booster and ship caught) on Flight 16 (CNBC); BofA reiterated Buy, $275",
+           "Dec 23: Stifel raised its target to $225 from $190 and Yorkville Ives to $250 from $225; CNBC lists six firms at $210–$300; +3.03%",
+           "SpaceX confirmed it throttled Starlink in Ukraine; a House bill would pause its federal funds (CNBC, Barron's)"],
+  [("CNBC · SpaceX double catch: what analysts say (Dec 23)", "https://www.cnbc.com/2026/12/23/spacex-historic-double-catch-analyst-reaction.html"), ("Seeking Alpha · Yorkville Ives ups target (Dec 23)", "https://seekingalpha.com/news/4686066-spacex-in-spotlight-as-yorkville-ives-ups-price-target-on-ai-prospects")]),
+ ("NBIS", ["Dec 21: Cantor cut it to Neutral on capacity limits, the second downgrade in a week after Baird; −6.4% (CNBC)",
+           "Dec 22: Reuters reported a $780M six-year AI-computing deal with Israel; the stock fell with neoclouds anyway"],
+  [("Seeking Alpha · Nebius downgraded by Cantor (Dec 21)", "https://seekingalpha.com/news/4685054")]),
+ ("IONQ", ["Dec 22: −9.0% after filing to register 3,450,179 shares for resale, following a 41% one-month gain (Seeking Alpha)"],
+  [("Seeking Alpha · IonQ retreats on prospectus supplement (Dec 22)", "https://seekingalpha.com/news/4685841-ionq-retreats-about-8-amid-prospectus-supplement-filing")]),
+ ("AMAT", ["Dec 21–22: −3.2% then −5.6% on the MATCH Act's tool-export limits and Citi's late-cycle caution; China is about 25% of sales (Seeking Alpha)"],
+  [("Seeking Alpha · Applied retreats 6% (Dec 22)", "https://seekingalpha.com/news/4685931-applied-materials-retreats-6-percent-amid-citis-semiconductor-caution-and-chip-export-vote")]),
+ ("KLAC", ["Dec 21–22: −3.8% then −5.9% on the same export bill and Citi's caution; China is about 35% of sales (Seeking Alpha)"],
+  [("Seeking Alpha · Citi turns defensive on semiconductors (Dec 22)", "https://seekingalpha.com/news/4685691-citi-turns-defensive-on-semiconductors-as-cycle-enters-late-innings")]),
+ ("VST", ["Dec 21: joint development agreement with Amazon and X-Energy for up to 12 Xe-100 reactors (960 MW) at Beaver Valley, Pennsylvania; CNBC had it up more than 6%"],
+  [("Seeking Alpha · X-energy, Amazon, Vistra team up (Dec 21)", "https://seekingalpha.com/news/4684950-x-energy-amazon-vistra-team-up-on-960-mw-nuclear-project-in-pennsylvania")]),
+ ("ASX", ["Dec 22: −4.6% with chips; packaging peer Amkor fell 7% (Seeking Alpha)"], []),
+ ("SNDK", ["Dec 22: −6.0% with memory on the export bill; Micron recovered to −3.3% (CNBC)"], []),
+ ("VRT", ["Dec 21: Trane agreed to buy cooling-tower maker Baltimore Aircoil for $6.75B, a data-center cooling read-through (Seeking Alpha); Dec 22: −6.9% with tech"],
+  [("Seeking Alpha · Trane to buy Baltimore Aircoil (Dec 21)", "https://seekingalpha.com/news/4685020-trane-technologies-to-buy-baltimore-aircoil-in-6_75b-deal")]),
+ ("CRDO", ["Dec 22: −7.5% in the optics selloff; Dec 23: +3.94%, and it named Jeff Richardson an independent director"], []),
+ ("INTC", ["Dec 22: Reuters reported non-binding Chinese commitments (ByteDance, Alibaba, Tencent) for more than 2M Crescent Island AI chips, worth up to $22B; the stock fell anyway on the export bill (Seeking Alpha)"],
+  [("Seeking Alpha · Intel wins China commitments up to $22B (Dec 22)", "https://seekingalpha.com/news/4685615-intel-wins-china-purchase-commitments-for-ai-chips-worth-up-to-22b-report")]),
+ ("CLS", ["Dec 22: −6.9% with AI hardware, now more than 50% off its high; a Seeking Alpha author cut it to Hold on SB Energy and OpenAI schedules"], []),
+ ("TER", ["Dec 22: −8.4%, among the largest drops on your lists, now 53.7% off its high, on the export bill (Seeking Alpha)"],
+  [("Seeking Alpha · Teradyne slides 9% (Dec 22)", "https://seekingalpha.com/news/4685750-teradyne-slides-9-percent-amid-pressure-on-technology-and-semiconductor-shares")]),
+ ("HOOD", ["Dec 21: the House cleared a ban on prediction contracts tied to war or death (Bloomberg); Dec 24: Barron's reports a Tesla-style CEO pay plan; November equity volume +7%, crypto −12% (Seeking Alpha)"], []),
+ ("EWT", ["Dec 22: −4.1% as TSMC, its largest holding, fell about 3% in New York on the export bill"], []),
+ ("CRWV", ["Dec 21: Cantor named it a top 2027 neocloud pick as it left the Nasdaq-100 (CNBC)",
+           "Dec 23: +6.64% after Altimeter's Brad Gerstner said he bought back in after a 75% fall (CNBC)"],
+  [("CNBC · Gerstner back into Nvidia and CoreWeave (Dec 23)", "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html")]),
+ ("OKLO", ["Dec 21: Barron's says Amazon's X-Energy project throws beaten-down nuclear names a lifeline; Dec 22: −6.8% with no news"],
+  [("Barron's · Amazon throws X-Energy, Oklo a lifeline (Dec 21)", "https://www.barrons.com/articles/x-energy-stock-amazon-vistra-nuclear-bf8e5bab")]),
+ ("SAP", ["Dec 22: in exclusive talks to buy AI planning startup Pigment for about $3B, its biggest deal under CEO Klein; closing expected in the first half of 2027 (CNBC, Bloomberg)"],
+  [("CNBC · SAP looks to catch up in AI with Pigment deal (Dec 22)", "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html")]),
+ ("TSM", ["Q4 report confirmed for Thu Jan 14, 2027 (2:00 PM Taiwan, 1:00 AM ET); quiet period Jan 4–13; Q4 revenue guide $52.3–54.3B (company IR)",
+          "Dec 22: −3.1% on the export package (CNBC)"], []),
+ ("NCLD", ["Dec 21–22: −5.5% and −4.3% with Nebius, IREN and CoreWeave; Dec 23: +4.03% as its holdings rebounded"], []),
+ ("COIN", ["Dec 22: KBW cut it to Market Perform on valuation and prefers Bullish (CNBC)",
+           "Dec 24: +3.4% as bitcoin rose about 5.5% toward $49,750; it published a 2027 outlook on tokenization and stablecoins (CNBC, Seeking Alpha)"],
+  [("CNBC · KBW downgrades Coinbase (Dec 22)", "https://www.cnbc.com/2026/12/22/kbw-downgrades-coinbase.html")]),
+ ("GLW", ["Dec 22: −3.4% with optics after Coherent and Lumentum fell; no company news. Q4 report Tue Jan 27, before the open"], []),
+ ("BKNG", ["No company news in the outlets Dec 21–24; travel demand and the Middle East remain the swing factors"], []),
+]
+for _t, _items, _srcs in _W:
+    _news3(_t, _items, _srcs)
+
+# ---------------- DEC 21 LISTS (50 names) ----------------
+_DEC19L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["NVDA", "AVGO", "BE", "LRCX", "SKHY", "HPE", "AMZN", "DRAM", "ORCL", "LYTE"]),
+ ("portfolio", "2026 Portfolio", ["NOW", "IREN", "MRVL", "ARM", "SPCX", "NOK", "DOCN", "QCOM", "NBIS", "IONQ", "AMAT", "KLAC", "VST", "ASX", "SNDK", "VRT", "CRDO", "INTC", "APH"]),
+ ("dips", "15–50% Dip", ["CLS", "CIEN", "DDOG", "TER", "VICR", "HOOD", "EWT", "XE", "CRWV", "OKLO", "SAP", "TSM", "NCLD", "BAC", "C", "COIN", "BABA", "GLW", "BKNG", "BMNR", "MSTR"]),
+]
+_OLD19 = {t: (lab, i) for lab, ns in _DEC19L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _t not in _OLD19:
+            _h = [f"New on your lists Dec 21: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD19[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD19[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 21"]
+        elif _OLD19[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD19[_t][1]}) Dec 21"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]
+
+S["NOK"]["risks"] = S["NOK"]["risks"].split(" Nasdaq's consensus target")[0]
+S["TER"]["catalysts"] = [x.replace("(Nasdaq estimate, not confirmed)", "(est., not confirmed)") for x in S["TER"]["catalysts"]]
