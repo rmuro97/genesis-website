@@ -1,0 +1,4 @@
+pdf/charts/
+pdf/*.pdf
+__pycache__/
+.sf_jar
