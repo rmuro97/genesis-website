@@ -416,5 +416,23 @@
   "hold": 1,
   "sell": 0,
   "n": 15
+ },
+ "ALAB": {
+  "lowPriceTarget": 200.0,
+  "highPriceTarget": 465.0,
+  "priceTarget": 326.3,
+  "buy": 21,
+  "hold": 7,
+  "sell": 0,
+  "n": 24
+ },
+ "BIDU": {
+  "lowPriceTarget": 58.39,
+  "highPriceTarget": 208.43,
+  "priceTarget": 114.05,
+  "buy": 24,
+  "hold": 4,
+  "sell": 2,
+  "n": 31
  }
 }

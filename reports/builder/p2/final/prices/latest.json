@@ -654,9 +654,33 @@
    "hiDate": "May 11, 2026",
    "offHi": -66.4,
    "earn": "2027-02-04"
+  },
+  {
+   "chg": -2.32,
+   "name": "Astera Labs",
+   "price": 207.05,
+   "ticker": "ALAB",
+   "v": false,
+   "hi": 499.48,
+   "hiDate": "Jun 30, 2026",
+   "offHi": -58.5,
+   "earnLast": "2026-11-03",
+   "earn": "2027-02-09"
+  },
+  {
+   "chg": 0.91,
+   "name": "Baidu",
+   "price": 63.41,
+   "ticker": "BIDU",
+   "v": false,
+   "hi": 165.3,
+   "hiDate": "Jan 22, 2026",
+   "offHi": -61.6,
+   "earnLast": "2026-11-16",
+   "earn": "2027-02-25"
   }
  ],
- "total": 50,
+ "total": 52,
  "updated": "Thu Dec 24 close (1:00 PM ET early close) \u00b7 single feed",
  "verified": 0
 }

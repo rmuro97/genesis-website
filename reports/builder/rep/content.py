@@ -2176,3 +2176,54 @@ for _key, _lab, _names in LISTS:
 
 S["NOK"]["risks"] = S["NOK"]["risks"].split(" Nasdaq's consensus target")[0]
 S["TER"]["catalysts"] = [x.replace("(Nasdaq estimate, not confirmed)", "(est., not confirmed)") for x in S["TER"]["catalysts"]]
+
+# ---------------- DEC 30 LISTS (51 names) ----------------
+# BIDU new on his Dip list; ALAB back on it; BKNG not on his Dec 30 screenshots (removed pending his confirmation).
+SEC_BIDU = SEC_ + "1329099/000119312526462286/d767848dex991.htm"
+SEC_BIDUD = SEC_ + "1329099/000119312526492626/d187459dex991.htm"
+S["BIDU"] = dict(
+ name="Baidu", what="China's search leader turned full-stack AI company: ERNIE models, AI Cloud Infra (GPU cloud, Qianfan model platform), its own Kunlunxin AI chips and the Apollo Go robotaxi; also owns most of iQIYI.",
+ results="Q3 2026 (Nov 16, SEC 6-K): revenue RMB30.8B ($4.60B), −1%; Baidu General Business RMB25.0B, +1%, back to growth. AI Cloud Infra RMB8.2B, +94% (GPU Cloud +191%); online marketing RMB11.9B, −22%. Operating margin 2% (non-GAAP 6%); non-GAAP EPS RMB6.78 ($1.01) per ADS; operating cash flow RMB2.8B ($414M).",
+ guide="No numeric guidance. Management will keep 'investing decisively' in AI with a focus on returns; Kunlunxin's M100 inference chip is due for volume production by the end of 2026. Next report about Feb 25 (est.).",
+ capex="2026: Q3 capex RMB7.3B ($1.10B) vs RMB3.4B a year ago, after RMB11.4B in Q2 (SEC 6-K cash-flow table), so free cash flow was −RMB4.6B in Q3. Spending is AI data centers and chips; as a foreign filer it reports quarterly via 6-K.",
+ partners=["Qianfan MaaS: external token usage +1,159% y/y; Token Exchange marketplace for AI model providers launched at Baidu World (Nov)",
+           "Apollo Go robotaxi: Shenzhen driverless rides +170% q/q, Dubai fleet doubled, open-road testing in London (Q3 release)"],
+ catalysts=["New on your lists Dec 30: 15–50% Dip #19 of 22",
+            "Dec 10: first-ever cash dividend, about $150M or $0.44 per ADS, record date Dec 31, ADS payment about Feb 3 (SEC 6-K); shares rose 8% the next day (Seeking Alpha)",
+            "Buybacks continuing through December (HKEX returns filed as 6-Ks Dec 16, 22 and 30); $373M returned in 2026 through Q3",
+            "Q4 report about Feb 25 (est.)"],
+ macro="China's economy and ad market, US–China chip policy (the Jan 1 US export law; China expected to retaliate in small steps, Bloomberg) and access to AI chips, which is why it builds its own.",
+ risks="Online marketing is shrinking fast (−22%), margins are thin while AI spending runs ahead of cash flow, and US export rules limit its chip supply. At its Dec 24 close it was about 62% below its Jan 2026 high and set a new 52-week low on Dec 29 (CNBC quote page).",
+ src=[("SEC 6-K · Q3 2026 results", SEC_BIDU), ("SEC 6-K · inaugural cash dividend (Dec 10)", SEC_BIDUD),
+      ("Seeking Alpha · Baidu climbs 8% after inaugural dividend", "https://seekingalpha.com/news/4681723-baidu-climbs-8-percent-a-day-after-announcing-inaugural-cash-dividend"),
+      ("Seeking Alpha · Baidu and Alibaba: from breakouts to breakdowns", "https://seekingalpha.com/article/4968899-baidu-alibaba-from-breakouts-to-breakdowns")])
+S["BIDU"]["profile"] = "Baidu (Beijing) runs China's largest search engine and has rebuilt itself around AI: its ERNIE foundation models, AI Cloud Infra (GPU cloud rental and the Qianfan model platform), in-house Kunlunxin AI chips and Apollo Go, one of the world's largest robotaxi services. It also controls the iQIYI video platform."
+PROFILE["BIDU"] = S["BIDU"]["profile"]
+CAPEX26["BIDU"] = S["BIDU"]["capex"]
+
+_news3("ALAB", ["Dec 15–16: Piper Sandler started it at Overweight with a $220 target and it jumped 12% in a tech rally; a four-day run took it to $240.62 on Dec 18 (Seeking Alpha)",
+                "Dec 21: fell 8%, giving back part of that run (Seeking Alpha); closed $207.05 Dec 24"],
+       [("Seeking Alpha · Piper Sandler initiation, +12% (Dec 16)", "https://seekingalpha.com/news/4683544-astera-labs-gains-12-amid-tech-rally-piper-sandler-coverage-initiation"),
+        ("Seeking Alpha · Astera Labs retreats 8% (Dec 21)", "https://seekingalpha.com/news/4685188-astera-labs-retreats-8-giving-back-part-of-recent-four-day-gain")])
+S["ALAB"]["risks"] = "Customer concentration; insider selling (directors sold Dec 1–4, Seeking Alpha); a high valuation; about 59% below its June high, and it swings 5–15% a day with AI-hardware sentiment (20-day realized volatility near 100%)."
+S["ALAB"]["guide"] = S["ALAB"]["guide"].replace("Aries 7 sampling in Q4.", "Aries 7 sampling in Q4. Next report about Feb 9 (est.).")
+
+_DEC21L = {lab: list(ns) for _, lab, ns in LISTS}
+LISTS = [
+ ("top5", "Top 10", ["NVDA", "AVGO", "BE", "SPCX", "AMZN", "MRVL", "HPE", "LRCX", "SKHY", "DRAM"]),
+ ("portfolio", "2026 Portfolio", ["INTC", "IREN", "AMAT", "ARM", "LYTE", "ORCL", "NOW", "DOCN", "NBIS", "VRT", "VST", "NOK", "QCOM", "IONQ", "SNDK", "KLAC", "ASX", "CRDO", "APH"]),
+ ("dips", "15–50% Dip", ["ALAB", "EWT", "DDOG", "CLS", "CIEN", "TSM", "TER", "VICR", "HOOD", "OKLO", "CRWV", "XE", "SAP", "NCLD", "BAC", "C", "COIN", "BABA", "BIDU", "GLW", "BMNR", "MSTR"]),
+]
+_OLD21 = {t: (lab, i) for lab, ns in _DEC21L.items() for i, t in enumerate(ns, 1)}
+for _key, _lab, _names in LISTS:
+    for _i, _t in enumerate(_names, 1):
+        _cats = [x for x in S[_t].get("catalysts", []) if not x.startswith(_NOTE)]
+        if _t not in _OLD21:
+            _h = [f"{'Back' if _t == 'ALAB' else 'New'} on your lists Dec 30: {_lab} #{_i} of {len(_names)}"]
+        elif _OLD21[_t][0] != _lab:
+            _h = [f"Moved from the {_OLD21[_t][0]} to your {_lab} (#{_i} of {len(_names)}) Dec 30"]
+        elif _OLD21[_t][1] != _i:
+            _h = [f"Moved within your {_lab} to #{_i} of {len(_names)} (from #{_OLD21[_t][1]}) Dec 30"]
+        else:
+            _h = []
+        S[_t]["catalysts"] = _h + _cats[: 5 - len(_h)]

@@ -35,3 +35,11 @@ Use the second-feed fallbacks instead of steps 3–5b: `python3 alt_data.py` (cl
 `rep/consensus.json` and `rep/consensus_pt.json`), `python3 alt_iv.py` then `python3 iv/analyze.py .` and `python3 iv/exearn.py .`,
 and `python3 alt_april.py` (writes `iv/april.jsonl`). Same output formats. Label figures "single feed" in the report, never name the
 feed, and re-verify on two feeds when Nasdaq returns. `sf.py` keeps a cookie jar in `.sf_jar` (git-ignored).
+
+## 2027 upgrade (Dec 30, 2026)
+- `rep/rules2027.json`: the verified 2027 rule calendar (FOMC decisions, CPI, PPI, jobs, GDP/PCE, NYSE holidays; Fed, BLS, BEA and NYSE schedules).
+  `pdf/mkpdf.py` loads it for `RULE3_DAYS` / `HOLIDAYS` and prints it as "Your 2027 rule calendar". Same data in the app DB at `calendar/rules2027`.
+- `rep/playbook_top10.json`: the Top 10 Playbook (levels, Street targets, bull/bear, catalysts, confirm/break triggers, rule-compliant setup,
+  open positions). Same data in the app DB at `playbook/top10`; the scheduled scans grade every Top 10 name against it, and the Monday
+  morning delivery refreshes the levels from one year of daily bars. Printed as the "Top 10 Playbook" pages after the game plan.
+- Names added mid-month can carry live IV/April quotes: set `"asof"` on their `iv/final.json` entry and the stock page labels them.

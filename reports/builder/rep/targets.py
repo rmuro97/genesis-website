@@ -107,7 +107,8 @@ T["HPE"] = [("Citi", "", 92, "Oct", "Seeking Alpha", SA_ + "4648988-hpe-in-spotl
             ("Loop Capital", "Buy", 75, "Jun 2", "CNBC", CN + "2026/06/02/hewlett-packard-is-surging-on-big-beat-loop-capital-sees-more-upside.html"),
             ("Morgan Stanley", "Equal-weight", 69, "Aug 10", "CNBC", CN + "2026/08/10/hpe-will-gain-ground-on-sky-high-hardware-demand-morgan-stanley-says.html")]
 T["CSCO"] = [("Morgan Stanley", "", 135, "Aug 13", "CNBC", CN + "2026/08/13/cisco-shares-slide-9percent-despite-earnings-beat-and-strong-guidance.html")]
-T["ALAB"] = [("Jefferies", "", 350, "recent (from $450)", "CNBC via TipRanks", CN + "quotes/ALAB"),
+T["ALAB"] = [("Piper Sandler", "Overweight", 220, "Dec 15 (initiation)", "Seeking Alpha", SA_ + "4683544-astera-labs-gains-12-amid-tech-rally-piper-sandler-coverage-initiation"),
+             ("Jefferies", "", 350, "recent (from $450)", "CNBC via TipRanks", CN + "quotes/ALAB"),
              ("JPMorgan", "Overweight", 280, "May", "Seeking Alpha", SA_ + "4586856-asteras-strong-q1-results-see-bullish-views-from-analysts")]
 T["NBIS"] = [("BofA", "Buy", 310, "Aug 13", "CNBC", CN + "2026/08/13/nebius-has-tripled-in-2026-but-it-can-rise-more-bank-of-america-says.html"),
              ("Freedom Capital", "Buy", 200, "Jul 20", "Seeking Alpha", SA_ + "4615238-nebius-in-focus-as-freedom-capital-upgrades-boosts-price-target")]

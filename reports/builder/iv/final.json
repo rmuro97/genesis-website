@@ -878,5 +878,37 @@
    "e1": "2027-02-05",
    "e2": "2027-02-19"
   }
+ },
+ "ALAB": {
+  "S": 198.34,
+  "hv": 99.6,
+  "exp": "2027-01-29",
+  "dte": 29,
+  "iv": 82.6,
+  "spread": 14.7,
+  "ratio": 0.83,
+  "verdict": "Cheap",
+  "hv_has_earn": false,
+  "wide": false,
+  "em": null,
+  "n_allowed": 5,
+  "ex": null,
+  "asof": "taken live Wed Dec 30, the day it joined your lists"
+ },
+ "BIDU": {
+  "S": 58.52,
+  "hv": 42.9,
+  "exp": "2027-01-29",
+  "dte": 29,
+  "iv": 44.2,
+  "spread": 12.5,
+  "ratio": 1.03,
+  "verdict": "Normal",
+  "hv_has_earn": false,
+  "wide": false,
+  "em": null,
+  "n_allowed": 5,
+  "ex": null,
+  "asof": "taken live Wed Dec 30, the day it joined your lists"
  }
 }

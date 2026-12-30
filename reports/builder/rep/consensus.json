@@ -411,13 +411,14 @@
  },
  "BABA": {
   "ann": "Feb 17, 2027",
-  "eps": "15.01",
+  "eps": null,
   "n": "17",
   "time": "",
   "status": "estimated",
-  "prior": "7.09",
+  "prior": null,
   "est": true,
-  "qend": "2026-12-31"
+  "qend": "2026-12-31",
+  "epsNote": "feed reports EPS in RMB per ADS; dropped to avoid a $ mislabel"
  },
  "GLW": {
   "ann": "Jan 27, 2027",
@@ -458,5 +459,26 @@
   "prior": "-42.93",
   "est": true,
   "qend": "2026-12-31"
+ },
+ "ALAB": {
+  "ann": "Feb 9, 2027",
+  "eps": "1.65",
+  "n": "25",
+  "time": "",
+  "status": "estimated",
+  "prior": "0.58",
+  "est": true,
+  "qend": "2026-12-31"
+ },
+ "BIDU": {
+  "ann": "Feb 25, 2027",
+  "eps": null,
+  "n": "15",
+  "time": "",
+  "status": "estimated",
+  "prior": null,
+  "est": true,
+  "qend": "2026-12-31",
+  "epsNote": "feed reports EPS in RMB per ADS; dropped to avoid a $ mislabel"
  }
 }
